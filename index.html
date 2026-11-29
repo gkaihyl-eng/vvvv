@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>人格测试</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f2f2f4;--fg:#1d1d1f;--mut:#86868b;--line:#dcdce0;--surf:#f8f8fa;--ink:#1d1d1f;--on:#f2f2f4;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161618;--fg:#e8e8ea;--mut:#8e8e93;--line:#2e2e31;--surf:#1f1f21;--ink:#e8e8ea;--on:#161618;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#161618;--fg:#e8e8ea;--mut:#8e8e93;--line:#2e2e31;--surf:#1f1f21;--ink:#e8e8ea;--on:#161618;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.47 -apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Helvetica Neue","Noto Sans SC",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:12;background:var(--bg)}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+.m{position:relative}.m span{display:inline-block;white-space:pre}span.m{display:inline-block}
+.screen{max-width:720px;margin:0 auto;padding:0 28px;text-align:center}
+h1{font-size:clamp(44px,10.5vw,88px);line-height:1.1;letter-spacing:-.035em;font-weight:600;margin:0 0 22px;min-height:1.1em}
+.hero{padding:22vh 0 8vh}
+.sub{font-size:clamp(19px,3.4vw,23px);color:var(--mut);margin:0 auto 44px;max-width:480px;line-height:1.45;min-height:2.9em}
+.btn{appearance:none;border:0;border-radius:1323px;background:var(--ink);color:var(--on);font:inherit;font-weight:500;padding:14px 34px;cursor:pointer;transition:transform .5s cubic-bezier(.34,1.45,.5,1)}
+.btn:hover{transform:scale(1.04)}.btn:active{transform:scale(.96);transition-duration:.15s}
+.link{appearance:none;background:none;border:0;color:var(--mut);font:inherit;font-size:15px;cursor:pointer;padding:8px 0;transition:color .2s}.link:hover{color:var(--fg)}
+.meta{margin:32px 0 0;color:var(--mut);font-size:14px}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--bg)}
+.bar .row{max-width:720px;margin:0 auto;padding:12px 28px;display:flex;justify-content:space-between;align-items:center;font-size:15px;color:var(--mut)}
+.prog{height:2px;background:var(--line)}.prog i{display:block;height:100%;width:0;background:var(--ink);transition:width .9s cubic-bezier(.32,.72,0,1)}
+.q{padding:15vh 0 48px}
+h2{font-size:clamp(26px,6vw,42px);line-height:1.3;letter-spacing:-.015em;font-weight:600;margin:0 auto;max-width:620px;min-height:2.6em}
+.spk{appearance:none;display:inline-grid;place-items:center;width:36px;height:36px;margin:-8px 0 -8px 12px;vertical-align:middle;padding:0;border-radius:50%;border:1px solid var(--line);background:none;color:var(--mut);cursor:pointer;transition:background-color .3s,color .3s,border-color .3s,transform .5s cubic-bezier(.34,1.45,.5,1)}
+.spk:hover{color:var(--fg);border-color:var(--mut)}.spk:active{transform:scale(.9)}
+.spk[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--on)}
+.spk path{transition:opacity .3s}.spk .w{opacity:0}.spk[aria-pressed=true] .w{opacity:1}.spk[aria-pressed=true] .x{opacity:0}
+.sc{position:relative;display:grid;grid-template-columns:repeat(5,1fr);height:64px;max-width:460px;margin:52px auto 16px;padding:5px;border-radius:43px;background:var(--surf);border:1px solid var(--line)}
+.sc button{position:relative;z-index:1;appearance:none;border:0;background:none;cursor:pointer;padding:0;display:grid;place-items:center;border-radius:36px;-webkit-tap-highlight-color:transparent}
+.sc button::after{content:"";width:var(--d);height:var(--d);border-radius:50%;background:var(--mut);opacity:.5;transition:transform .45s cubic-bezier(.34,1.56,.64,1),opacity .3s,background-color .3s}
+.sc button:hover::after{transform:scale(1.4);opacity:.9}
+.sc button.on::after{background:var(--on);opacity:1}
+.sc b{position:absolute;z-index:0;top:5px;bottom:5px;left:5px;width:calc((100% - 10px)/5);border-radius:36px;background:var(--ink);opacity:0;transform:translateX(calc(var(--k,0)*100%)) scale(.6);transition:transform .6s cubic-bezier(.34,1.45,.5,1),opacity .3s}
+.sc b.on{opacity:1;transform:translateX(calc(var(--k,0)*100%)) scale(1)}
+.ends{display:flex;justify-content:space-between;max-width:460px;margin:0 auto;padding:0 16px;color:var(--mut);font-size:14px}
+.res{padding:14vh 0 72px}
+.code{font-size:clamp(64px,19vw,132px);font-weight:600;letter-spacing:.03em;padding-left:.03em;line-height:1.05;margin:0 0 12px;min-height:1.05em}
+.tname{font-size:clamp(24px,5vw,32px);font-weight:600;margin:0 0 14px;min-height:1.5em}
+.desc{color:var(--mut);font-size:19px;max-width:480px;margin:0 auto 48px;min-height:3em}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:32px;padding:30px;text-align:left;max-width:540px;margin:0 auto 36px}
+.dim+.dim{margin-top:28px}
+.lab{display:flex;justify-content:space-between;font-size:15px;color:var(--mut);margin-bottom:12px}
+.lab b{color:var(--fg);font-weight:600}
+.track{height:4px;border-radius:3px;background:var(--line);overflow:hidden}
+.track i{display:block;height:100%;width:0;background:var(--ink);border-radius:3px;transition:width 1.5s cubic-bezier(.16,1,.3,1)}
+.note{color:var(--mut);font-size:13px;margin:24px auto 0;max-width:420px}
+.tests{display:grid;gap:12px;max-width:520px;margin:0 auto 20px;text-align:left}
+.tr{appearance:none;font:inherit;color:inherit;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 24px;border-radius:30px;border:1px solid var(--line);background:var(--surf);cursor:pointer;transition:transform .5s cubic-bezier(.34,1.45,.5,1),border-color .2s}
+.tr:hover{border-color:var(--mut);transform:scale(1.015)}.tr:active{transform:scale(.98);transition-duration:.15s}
+.tr b{display:block;font-size:19px;font-weight:600}.tr span{color:var(--mut);font-size:14px}.tr em{font-style:normal;color:var(--mut);font-size:14px;white-space:nowrap}
+.ana{max-width:540px;margin:0 auto 36px;text-align:left}
+.ana p{margin:0 0 16px;color:var(--mut);font-size:16px;line-height:1.65}.ana b{color:var(--fg);font-weight:600}
+.hero{position:relative;isolation:isolate}
+.hero::before{content:"";position:absolute;z-index:-1;left:50%;top:2vh;width:min(130vw,860px);aspect-ratio:1;margin-left:calc(min(130vw,860px)/-2);border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--fg) 8%,transparent),transparent);filter:blur(24px);animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(7%,9%) scale(1.14)}}
+@keyframes rise{from{opacity:0;transform:translateY(26px) scale(.97);filter:blur(10px)}}
+@keyframes fill{from{width:0}}
+.tests{max-width:540px;gap:14px}
+.tr{position:relative;overflow:hidden;isolation:isolate;padding:26px 28px;border-radius:38px;animation:rise 1s cubic-bezier(.32,.72,0,1) backwards;animation-delay:calc(var(--n)*100ms + .6s)}
+.tr::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .4s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,0),color-mix(in srgb,var(--fg) 10%,transparent),transparent 70%)}
+.tr:hover::before{opacity:1}
+.tr b{font-size:22px;letter-spacing:-.01em;margin-bottom:4px}
+.tr em{padding:7px 14px;border-radius:1323px;background:var(--ink);color:var(--on);font-size:13px;font-weight:500}
+.tr i{position:absolute;left:0;bottom:0;height:3px;width:var(--p);background:var(--ink);animation:fill 1.6s cubic-bezier(.16,1,.3,1) backwards;animation-delay:calc(var(--n)*100ms + 1.2s)}
+.dim,.ana p{animation:rise .9s cubic-bezier(.32,.72,0,1) backwards;animation-delay:.9s}
+html{overflow-x:hidden;overscroll-behavior-x:none}body{overflow-x:clip;max-width:100%}html,body{touch-action:pan-y}.hero::before{position:fixed;top:-8vh}
+#pick{position:fixed;inset:0;z-index:30;display:flex;align-items:flex-end;justify-content:center;background:color-mix(in srgb,var(--bg) 55%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);animation:fade .35s both}
+@keyframes fade{from{opacity:0}}
+.sheet{width:calc(100% - 24px);max-width:540px;margin-bottom:calc(12px + env(safe-area-inset-bottom,0px));padding:26px 20px 14px;border-radius:40px;background:var(--surf);border:1px solid var(--line);text-align:center;animation:up .6s cubic-bezier(.32,.72,0,1) both}
+@keyframes up{from{transform:translateY(60px);opacity:0}}
+#pt{margin:0 0 18px;font-size:19px;font-weight:600}
+#po{display:grid;gap:10px;margin-bottom:6px}
+#po button{appearance:none;font:inherit;color:inherit;display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-radius:27px;border:1px solid var(--line);background:var(--bg);cursor:pointer;transition:transform .4s cubic-bezier(.34,1.45,.5,1)}
+#po button:active{transform:scale(.97)}#po b{font-size:18px}#po span{color:var(--mut);font-size:14px}
+.aibox{white-space:pre-wrap;text-align:left;margin-top:20px;padding:22px;border-radius:30px;background:var(--surf);border:1px solid var(--line);color:var(--fg);font-size:16px;line-height:1.7}
+.cmp{color:var(--mut);font-size:14px;margin:-4px 0 22px}
+.bcw{margin:-6px 0 22px}
+.pl{max-width:520px;margin:0 auto;padding:12px 0 40px}
+.ptop{display:flex;justify-content:space-between;align-items:center;color:var(--mut);font-size:15px}
+.cover{width:min(52vw,200px);aspect-ratio:1;margin:24px auto 20px;border-radius:24%;background:var(--surf);border:1px solid var(--line);display:grid;place-items:center}
+.cover{box-shadow:0 0 0 0 transparent;transition:transform .8s cubic-bezier(.32,.72,0,1),box-shadow .8s}
+.cover svg{width:38%;height:38%;transition:transform .8s cubic-bezier(.32,.72,0,1)}
+
+.lyr{height:34vh;overflow-y:auto;scroll-behavior:smooth;padding:calc(17vh - 25px) 0;-webkit-mask-image:linear-gradient(transparent,#000 25%,#000 75%,transparent);mask-image:linear-gradient(transparent,#000 25%,#000 75%,transparent)}
+.lyr p{margin:0 0 20px;color:var(--mut);font-size:18px;line-height:1.5;cursor:pointer;transition:opacity .55s cubic-bezier(.32,.72,0,1),filter .55s cubic-bezier(.32,.72,0,1),color .45s,transform .6s cubic-bezier(.32,.72,0,1);text-wrap:balance}
+.lyr p.on{color:var(--fg);font-weight:600}
+.cc{display:grid;gap:6px;justify-items:center;text-align:center}.cc b{font-size:clamp(28px,8vw,44px);letter-spacing:.02em}.cc span{color:var(--mut);font-size:15px}
+#seek{width:100%;margin:18px 0 6px;accent-color:var(--ink)}
+.ctl{display:flex;justify-content:space-between;align-items:center;color:var(--mut);font-size:14px}
+.mini{transition:transform .6s cubic-bezier(.32,.72,0,1),opacity .45s ease;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:516px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:27px;background:var(--surf);border:1px solid var(--line);z-index:20}
+.mini.off{transform:translateY(calc(100% + 40px));opacity:0;pointer-events:none}
+.mbody{flex:1;min-width:0;cursor:pointer;text-align:left}
+#mt{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px}
+.mtrack{height:3px;margin-top:8px;border-radius:3px;background:var(--line);overflow:hidden}
+.mtrack i{display:block;height:100%;width:0;background:var(--ink);transition:width .4s}
+.hist{max-width:520px;margin:28px auto 8px;display:grid;gap:10px;text-align:left}
+.hrow{display:flex;align-items:center;gap:6px;padding:8px 10px 8px 16px;border-radius:27px;border:1px solid var(--line);background:var(--surf);transition:border-color .4s,transform .5s cubic-bezier(.32,.72,0,1)}
+.hrow.sel{border-color:var(--ink);transform:scale(1.01)}
+.hrow button{appearance:none;border:0;background:none;font:inherit;color:var(--mut);cursor:pointer;padding:8px 10px;border-radius:19px;transition:background .3s,color .3s}
+.hrow button:hover{background:var(--line);color:var(--fg)}
+.hrow .hname{flex:1;text-align:left;color:var(--fg)}
+.hmerge{width:100%;margin-top:6px}
+.hmerge:disabled{opacity:.35;cursor:default}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+@supports (corner-shape:squircle){*{corner-shape:squircle}}
+.devw{max-width:560px;margin:0 auto;padding:12vh 0 48px;text-align:left}
+.devh{font-size:clamp(30px,7vw,44px);font-weight:600;letter-spacing:-.02em;margin:0 0 10px;text-align:center}
+.devw>.meta{text-align:center;margin-top:0}
+.devsec{font-size:15px;color:var(--mut);margin:38px 0 16px;font-weight:600}
+.dvr{margin:0 0 22px}
+.dvr .lab{margin-bottom:8px}
+.dvr input[type=range]{width:100%;margin:0;accent-color:var(--ink)}
+.devbtns{text-align:center;margin-top:44px}
+.dvprev{margin:8px 0 6px;padding:22px 24px;border-radius:30px;background:var(--surf);border:1px solid var(--line);text-align:left;line-height:1.7}.dvprev p{margin:0 0 10px;color:var(--fg)}.dvprev .dvpt{font-size:22px;font-weight:600;margin:0 0 6px}.dvprev .dvpd{color:var(--mut)}
+.devw{padding-top:8vh}
+.dvprev{position:sticky;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:10;text-align:center;padding:16px 20px;margin:0 0 4px}
+.dvprev .dvpt{font-size:clamp(24px,6vw,32px);margin:0}
+.devsec{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.devsec b{color:var(--fg);font-weight:600;text-align:right}
+.devsw{appearance:none;width:100%;display:flex;justify-content:space-between;align-items:center;font:inherit;font-weight:600;color:var(--fg);background:var(--surf);border:1px solid var(--line);border-radius:30px;padding:16px 22px;margin:0 0 14px;cursor:pointer}
+.devsw i{position:relative;width:52px;height:30px;border-radius:15px;background:var(--line);transition:background .3s}
+.devsw i::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:var(--bg);transition:transform .45s cubic-bezier(.34,1.45,.5,1)}
+.devsw.on i{background:var(--ink)}.devsw.on i::after{transform:translateX(22px)}
+.qp{color:var(--mut);font-size:14px;margin:20px auto 0;max-width:460px}
+.vx{max-width:460px;margin:40px auto 0;text-align:left}.vxr{display:flex;gap:8px}
+.vx input{flex:1;min-width:0;font:inherit;font-size:16px;color:var(--fg);background:var(--surf);border:1px solid var(--line);border-radius:30px;padding:12px 18px}
+.vxb{padding:10px 18px;font-size:15px}.vxh{color:var(--mut);font-size:13px;margin:10px 4px}
+.vc{display:inline-block;margin:3px 4px 3px 0;padding:4px 12px;border-radius:20px;background:var(--surf);border:1px solid var(--line);font-size:14px}.vc sup{color:var(--mut);margin-left:2px}
+#vxs{color:var(--fg);font-size:16px;font-weight:600}.sc button.sg::before{content:"";position:absolute;inset:3px;border-radius:36px;border:2px dashed var(--mut)}
+.vxb.rec{box-shadow:0 0 0 2px var(--mut) inset}.vb{max-width:540px;margin:0 auto 36px;text-align:left}.vb h3{font-size:19px;margin:0 0 6px}.vb p{color:var(--mut);font-size:15px;margin:8px 0}.vb h4{font-size:14px;margin:16px 0 4px;color:var(--mut);font-weight:600}
+
+/* 播放器 v2 */
+.bcw{display:flex;justify-content:center}.bcb{width:40px;height:40px;margin:0;background:none}
+.cover{width:min(40vw,150px);border-radius:24%;background:var(--surf);box-shadow:none}
+.lyr p{font-size:19px}.lyr p.on{font-size:23px;letter-spacing:.01em}
+#seek{-webkit-appearance:none;appearance:none;display:block;height:4px;border-radius:4px;background:linear-gradient(var(--ink),var(--ink)) 0/var(--p,0%) 100% no-repeat,var(--line);outline:none;margin:24px 0 12px}
+#seek::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 5px var(--bg);transition:transform .25s}
+#seek:active::-webkit-slider-thumb{transform:scale(1.3)}#seek::-moz-range-thumb{width:14px;height:14px;border:0;border-radius:50%;background:var(--ink)}
+.ctl{flex-direction:column;gap:20px}
+#play,#mp{appearance:none;border:0;border-radius:50%;background:var(--ink);font-size:0;padding:0;cursor:pointer;display:grid;place-items:center;transition:transform .5s cubic-bezier(.34,1.45,.5,1)}
+#play{width:60px;height:60px}#mp{width:40px;height:40px;flex:none}
+#play:active,#mp:active{transform:scale(.92)}
+#play::before,#mp::before{content:"";width:34%;height:38%;margin-left:6%;background:var(--on);clip-path:polygon(0 0,100% 50%,0 100%)}
+#play[data-on="1"]::before,#mp[data-on="1"]::before{width:30%;margin:0;clip-path:none;background:linear-gradient(90deg,var(--on) 0 34%,transparent 34% 66%,var(--on) 66%)}
+.mini{background:var(--surf);border-radius:34px;padding:10px 12px 10px 20px;box-shadow:none}
+.mtrack{height:2px}
+#mx{font-size:0;width:32px;height:32px;padding:0;border-radius:50%;position:relative;flex:none}
+#mx::before{content:"";position:absolute;inset:0;margin:auto;width:12px;height:12px;background:linear-gradient(45deg,transparent 44%,var(--mut) 44% 56%,transparent 56%),linear-gradient(-45deg,transparent 44%,var(--mut) 44% 56%,transparent 56%)}
+.dvbody{max-height:42vh;overflow:auto;text-align:left;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:15px}.dvbody p{margin:0 0 10px}.dvprev .dvpd{color:var(--mut);font-size:14px;margin:6px 0 0}
+</style>
+</head>
+<body>
+<header class="bar" id="bar" hidden>
+  <div class="row"><button class="link" id="back">‹ 返回</button><span id="cnt" class="m"></span></div>
+  <div class="prog"><i id="pi"></i></div>
+</header>
+<section class="screen" id="home" hidden>
+  <div class="hero">
+    <h1 id="h1" class="m"></h1>
+    <p class="sub m" id="sub"></p>
+    <p class="cmp" id="cmp"></p>
+    <div class="tests" id="tests"></div>
+    <button class="link" id="reset" hidden>清除全部进度</button>
+    <p class="meta" id="bank"></p>
+    <p class="meta"><button class="link" id="modebtn"></button> · <button class="link" id="devbtn">开发者</button></p>
+  </div>
+</section>
+<section class="screen" id="quiz" hidden>
+  <div class="q">
+    <h2 id="qt" class="m"><button class="spk" id="spk" data-k="1" aria-pressed="false" aria-label="语音播报"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="w" d="M15.5 9a4 4 0 0 1 0 6"/><path class="w" d="M18 6.5a8 8 0 0 1 0 11"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></h2>
+    <p class="qp" id="qp"></p>
+    <div class="sc" id="sc"><b id="th"></b></div>
+    <div class="ends"><span id="e1">不同意</span><span id="e2">同意</span></div>
+    <div class="vx" id="vx"><div class="vxr"><input id="vxi" type="text" autocomplete="off"><button class="btn vxb" id="vxm"></button><button class="btn vxb" id="vxg"></button></div><p class="vxh" id="vxh"></p><div id="vxc"></div><button class="link" id="vxs" hidden></button></div>
+  </div>
+</section>
+<section class="screen" id="result" hidden>
+  <div class="res">
+    <div class="code m" id="code"></div>
+    <p class="tname m" id="tname"></p>
+    <p class="desc m" id="desc"></p>
+    <div class="card" id="dims"></div>
+    <div class="ana" id="ana"></div>
+    <div class="bcw"><button class="spk bcb" id="bc" aria-pressed="false" aria-label="播报"></button></div>
+    
+    <button class="btn" id="more" hidden>追加题目</button><br>
+    <button class="btn" id="again">重新测试</button><br>
+    <button class="link" id="other">选择其他测试</button>
+    <div class="mini off" id="mini" hidden><div class="mbody" id="mbody"><span id="mt"></span><div class="mtrack"><i id="mprog"></i></div></div><button class="link" id="mp"></button><button class="link" id="mx">关闭</button></div>
+    <div id="hl"></div>
+    <p class="note" id="note"></p>
+  </div>
+</section>
+<section class="screen" id="player" hidden><div class="pl"><div class="ptop"><button class="link" id="plback">‹ 返回</button><span id="pltitle"></span><button class="link" id="plclose">关闭</button></div><div class="cover" id="cov"><div class="cc"><b id="cc1"></b><span id="cc2"></span></div></div><div id="lyr" class="lyr"></div><input type="range" id="seek" min="0" max="0" value="0"><div class="ctl"><span id="pos"></span><button class="btn" id="play">播放</button></div></div></section>
+<section class="screen" id="dev" hidden>
+  <div class="devw">
+    <h1 class="devh">开发者设定</h1>
+    <div class="dvprev" id="devprev"></div>
+    <div id="devlist"></div>
+    <div class="devbtns"><button class="btn" id="devdone">完成</button><br><button class="link" id="devclear">清除所有设定</button></div>
+  </div>
+</section>
+<div id=pick hidden><div class=sheet><p id=pt></p><div id=po></div><button class=link id=pc>取消</button></div></div>
+<script>
+const D=[
+["E","I","外向","内向",["在聚会上，我会主动和身边的陌生人聊天。","忙碌一天后，我最想要的是一个人安静待着。","我说话的时候，常常会一边想一边讲出来。","参加大型聚会后，我通常需要一段时间独处恢复。","一群人讨论时，我通常愿意先开口。","我更愿意和少数几个老朋友深聊，而不是泛泛地社交。","认识新朋友对我来说是件让人兴奋的事。","发消息前，我习惯先在心里把话想清楚。","周末我更喜欢约朋友出去，而不是待在家里。","陌生场合里，我往往会先观察，而不是主动靠近。","遇到开心或烦心的事，我很想马上找人说。","我常常觉得社交结束后很耗能。","在热闹的环境里，我的精神反而更好。","比起被关注，我更喜欢在角落里安静地做自己的事。","我很容易和刚认识的人熟络起来。","我很少主动联系别人，除非有明确的事。","出门前我常临时决定去哪里、见谁。","独处时，我的思路反而最清楚。","我喜欢在人前表达自己的想法。","别人一直围着我说话，我会觉得有压力。","团队里我常是带动气氛的那一个。","我的朋友不多，但彼此都很了解。","一天下来不和人说话，我会觉得有点闷。","我更享受一本好书或一部电影带来的安静时光。","比起独自工作，我更喜欢和别人一起做事。"]],
+["S","N","实感","直觉",["我更相信亲眼看到、亲手试过的东西。","我常常从一件小事联想到很多别的可能。","学一样新东西时，我需要先看到具体的例子。","我喜欢思考事物背后的规律和意义。","做计划时，我会先列出具体的步骤和时间。","我会突然想到一个很新的点子，然后兴奋很久。","我记得住具体的日期、数字和细节。","我更感兴趣未来会怎样，而不是现在怎么样。","我更关心眼前能解决的问题，而不是遥远的设想。","别人描述一件事时，我常常已经猜到结局。","购买物品前，我会仔细对比参数和价格。","比起具体的细节，我更在意整体的感觉。","我做事习惯按照已经验证过的方法来。","我喜欢设想“如果……会怎样”这类问题。","讲故事时，我会按照发生的先后顺序讲。","规则和流程在我看来，可以不断被改写。","我会留意身边的具体事物，比如材质、味道和声音。","读一本书时，我更在意它想表达的思想。","对于没有实际用途的理论，我兴趣不大。","我经常同时想到好几种解决问题的办法。","我更相信经验积累，而不是灵光一现。","我对艺术、隐喻和象征有很强的感受。","修东西或组装时，我会严格按照说明来。","我常常在不经意间有灵感冒出来。","我觉得务实的建议，比有远景的规划更有用。"]],
+["T","F","思考","情感",["做重要决定时，我会先看利弊和逻辑。","朋友难过时，我会先陪着他，而不是急着给建议。","争论时，我习惯指出对方论证里的漏洞。","我很在意自己的话会不会伤到别人。","做事应该讲原则，我不会因人情而变通。","看到别人受苦的故事，我会很难受，甚至忍不住掉眼泪。","别人向我求助时，我会先帮他分析问题的根源。","做决定时，我会先考虑这件事对身边人的影响。","批评别人时，我更看重说得准确，而不是说得好听。","我很容易察觉到别人情绪的细微变化。","我很少因为感动而改变原本的判断。","我常常因为不忍心拒绝别人而答应下来。","评价一件作品时，我会先看它是否严谨、有效。","送礼物时，我会花很多心思，想对方会不会喜欢。","解决矛盾时，我会先找出谁对谁错。","我觉得人与人之间的温度，比对错更重要。","我觉得“公平”比“体谅”更重要。","看到动人的电影或音乐，我很容易被打动。","面对冲突，我更倾向于冷静分析，而不是先安抚情绪。","同事情绪低落时，我会主动关心他最近怎么样。","我不太容易被别人的眼泪打动，从而改变立场。","我常常为了维护气氛而退让一步。","我看新闻时，更关心事件的原因和数据。","我更在意别人是否感受到了被理解。","我认为坦率地说出问题，比顾及面子更有价值。"]],
+["J","P","判断","感知",["我习惯把待办事项写下来，并逐项完成。","我常常临时改变计划，并且觉得这样更有意思。","出门旅行前，我通常会提前做好行程。","我不太喜欢被时间表束缚。","我会按时完成任务，很少拖到最后一刻。","很多事情到最后一刻才会让我进入状态。","我的物品和文件都有固定的位置。","同时进行几件事，对我来说没什么问题。","事情定下来以后，我才会觉得踏实。","我喜欢保留一些空白，让事情自然发生。","我会为一个长期目标制定清晰的阶段计划。","我的桌面和房间常常有点乱，但我知道东西在哪里。","答应别人的事，我一定会按时做到。","遇到突发变化，我反而觉得有点兴奋。","我希望每天的作息大致固定。","我更愿意先体验，再决定要不要做计划。","做事前，我习惯先想好备选方案。","我更享受还没确定下来的那种感觉。","我喜欢把手头的事情尽快收尾，然后再开始新的事。","别人催我做决定时，我会觉得有压力。","面对一个新任务，我会先拆分成几个步骤。","我经常在半路上发现更好的做法，然后改变方向。","我会在截止日期前提前完成，留出检查的时间。","我觉得有计划的生活，比随机应变更让人安心。","我会提前把需要的东西准备好，不喜欢临时抱佛脚。"]]
+];
+const TR=[
+["依赖型","你习惯把决定和安全感托付给亲近的人，很需要被陪伴、被认可。优点是重视关系、愿意付出；要留意的是遇到分歧时容易压抑自己。可以从独立做一些小决定开始，练习相信自己的判断。",["做重要决定前，我一定要先问过身边的人。","独自一人时，我常常感到不安或无助。","即使我不同意，也很难当面对亲近的人说“不”。","我担心被重要的人离开，宁愿迁就也不想失去他们。","我可以毫不费力地独自做决定并承担后果。","一个人生活或出行，我完全不会觉得不自在。",'我常常需要别人告诉我该怎么选。','被亲近的人冷落，我会觉得整个人都没了着落。','即使身边没人支持，我也能坚持自己的决定。','为了不被讨厌，我常常答应自己并不想答应的事。','我习惯自己照顾自己，很少依赖别人的帮助。','我总觉得没有一个可靠的人在身边，就做不好事情。','我很少因为怕被抛下而改变自己的想法。']],
+["报复型","你对被伤害、被不公对待的记忆很深，倾向于讨回公道。这份敏锐能让你守住底线，但长期的怨恨会消耗你自己。试着把“让对方付出代价”换成“清楚地划清界线”。",["被人伤害后，我会记很久，并想让对方付出代价。","我会默默等待机会，让伤害过我的人也尝尝滋味。","“以牙还牙”在我看来是公平的。","别人对我不公时，我会在心里反复回放并怨恨。","被冒犯后，我通常很快就能放下，不想追究。","即使被背叛，我也不愿报复，只想远离。",'我会把别人对我的伤害一条一条记在心里。','看到伤害过我的人倒霉，我会觉得解气。','我觉得原谅别人，比让他们付出代价更重要。','如果被骗了，我一定会让对方付出代价。','被人得罪后，我更愿意把精力放在自己的生活上。','我会为了“扳回一局”，等上很久。','过去的恩怨，我很少再去想。']],
+["回避型","你很在意被评价，宁可退后也不愿冒被拒绝的风险。这让你谨慎、细腻，但也可能错过机会。可以每周做一件“有点怕但可承受”的小事，慢慢积累被接纳的经验。",["我很怕被人批评或嘲笑，所以尽量不引人注意。","除非确定对方喜欢我，否则我不敢主动靠近。","我经常因为担心出丑，而放弃新的尝试或社交机会。","我觉得自己不如别人，所以很少表达真实想法。","被人评价时，我基本不会感到紧张。","在陌生人面前，我也能自然地表现自己。",'我常常觉得别人在暗暗评价我。','犯了小错，我会懊恼很久，觉得很丢人。','在人多的场合发表意见，我不会太紧张。','我宁可待在熟悉的小圈子，也不想结识新的人。','被拒绝对我来说不是什么大事。','我常常因为害怕被笑话，而不敢展示自己的特长。','我很愿意在陌生环境里认识新朋友。']],
+["强迫型","你重视标准、秩序和责任，做事认真可靠。但对完美的坚持会带来疲惫，也让你难以放手。试着给一部分事情设定“够好就行”的线，并允许自己真正休息。",["事情没按我定的标准做，我会很难受，宁愿自己重做。","我会为了细节和规则，花很多时间反复检查。","我很难把任务交给别人，担心他们做不好。","休息时我也会觉得“浪费时间”，有负罪感。","差不多就行，我不会纠结到完美。","我能很放松地把事情交给别人处理。",'东西没摆整齐，我会一直惦记着。','我常常给自己定很严格的规则，并且必须遵守。','计划被打乱了，我也能很快接受。','做完一件事后，我还会再三确认有没有出错。','我觉得生活里有些乱，也没什么关系。','比起享受过程，我更在意是否做到了“最好”。','我不会为了一点小瑕疵而推翻重做。']],
+["表演型","你情感外露、富有感染力，很需要被关注和回应。这让你有魅力、善于表达；要留意情绪被他人的反应牵着走。可以练习在没有观众时，也能肯定自己。",["我需要成为关注的中心，否则会觉得失落。","我的情绪表达很夸张、很外露，旁人常说我戏剧化。","我会通过外表或言行来吸引别人的注意。","我很容易被别人的看法或潮流影响。","我不在意有没有人注意到我。","我表达情绪的时候通常很克制、很平淡。",'我喜欢用夸张的语气和表情讲述自己的经历。','受到冷落时，我会想办法重新吸引大家的目光。','在人群中，我更喜欢安静地待在边上。','我很在意别人对我穿着和外表的评价。','我情绪平稳，几乎不会为了引起注意而夸大感受。','我很容易对新认识的人热情过度，很快就称兄道弟。','我不需要观众，也能自得其乐。']],
+["自恋型","你自信、有野心，渴望被认可和被看见。这能推动你成就事情，但对批评和被比下去会格外敏感。多留意他人的感受和贡献，会让你的关系更稳。",["我相信自己比大多数人更优秀、更特别。","我期待别人认可我的成就，并对此很敏感。","在团队里，我很难接受别人比我更受重视。","我常常想象自己获得巨大的成功或影响力。","我很容易承认自己不如别人。","别人的成功会让我真心高兴，不会让我不舒服。",'我觉得自己的才华还没有被世界充分认可。','我常常觉得别人应该多听听我的意见。','我很容易接受别人比我强的事实。','被批评时，我会很难受，想马上反驳。','我觉得自己是个普通人，没什么特别的。','我很在意自己在别人心里的地位和形象。','我对别人的成功只有祝福，没有比较。']],
+["多疑型","你警觉、重视边界，不轻易相信别人。这让你不容易被利用，但也可能把善意误读为威胁。试着用事实验证猜测，再决定是否设防。",["我常怀疑别人别有用心，哪怕他们表现得很友善。","我很难把秘密交给别人，怕被利用或泄露。","别人的一句无心话，我也会反复琢磨是不是在针对我。","我很难原谅他人，觉得他们迟早会再次伤害我。","我通常对别人的善意深信不疑。","我习惯把别人往好处想。",'别人突然对我很好时，我会怀疑他们有目的。','听到别人窃窃私语，我会觉得可能在说我。','我愿意相信刚认识的人。','我会留意别人话里有没有隐藏的意思。','对于别人的解释，我通常会选择相信。','我会把重要的事瞒着大多数人，以免被利用。','我很少怀疑朋友会在背后说我坏话。']],
+["情绪波动型","你的感受强烈而细腻，情绪起伏和关系冷热变化较大。你对人真诚、投入，但也容易感到空虚或失控。规律作息、记录情绪，并和信任的人或专业人士聊聊，会有帮助。",["我的情绪会在短时间内大起大落。","我和亲近的人的关系常常忽冷忽热，时而理想化，时而失望。","我常有空虚感，不知道自己到底想要什么。","愤怒来的时候我很难控制，事后常常后悔。","我的情绪稳定，很少受到小事影响。","我对自己是谁、想做什么一直很清楚。",'一点小事就能让我从开心变成低落。','我有时会对身边的人说出事后后悔的重话。','我的心情在一天里变化不大。','我常常觉得自己不被理解，感到孤独。','我对未来的目标清晰而稳定，不太动摇。','我对人的看法常常忽好忽坏，变化很快。','我很少有失控的冲动。']],
+['疏离型','你偏爱独处，情感内敛，对亲密关系和他人评价都不太在意（对应 DSM-5 的分裂样人格）。这让你独立、专注；留意别因为习惯了距离，错过能滋养你的联结。',['我对和别人建立亲密关系没有太大兴趣。','我几乎总是选择独自做事。','别人的夸奖或批评，我都没什么感觉。','我很少对什么事情感到强烈的喜悦。','有亲密的朋友陪伴，会让我很满足。','我很在意别人对我的评价。','对于恋爱或亲密接触，我的兴趣比大多数人淡。','别人说我冷淡、难以接近。','我喜欢和别人分享心事和情绪。','即使身边有人，我也常常觉得自己是个局外人。','我会因为一段亲密关系而感到特别开心。','我几乎没有可以谈心的人，也不觉得需要。','我会主动参与朋友间的各种活动。']],
+['奇异型','你的感知和想法比较独特，想象力强，容易对巧合赋予意义，社交时偏紧张（对应 DSM-5 的分裂型人格）。这让你富有创造力；如果这些体验让你困扰，可以和专业人士聊聊。',['我有时会觉得周围的一些巧合是在向我传递信息。','我相信自己有一些别人没有的特殊感知或直觉。','我有时会听到或看到别人没有察觉的东西。','和人相处时我会特别紧张，哪怕熟悉了也一样。','我相信事情就是它表面看起来的那样。','我说话和穿着都和大多数人差不多。','别人常说我的想法或言行有点奇怪。','我常常觉得别人对我有看法，或在议论我。','我对神秘或超自然的事情不感兴趣。','我说话常常绕来绕去，别人不容易听懂。','我能很自然地读懂别人的表情和暗示。','我常常相信一些别人觉得不合常理的事。','我在社交场合不会感到不安。']],
+['反社会型','你不太受规则束缚，冲动、直接、爱冒险，也可能不太顾及后果和他人的感受（对应 DSM-5 的反社会人格）。这让你敢作敢当；留意冲动和欺骗会消耗信任，行动前给自己多一点缓冲。',['我曾经多次做过不符合法律或规则的事。','为了得到好处，我会撒谎或编造身份。','我做事常常凭冲动，不会提前计划。','我很容易发火，有时会和人动手。','我很在意自己的行为是否合法合规。','我从不故意欺骗别人。','我经常不顾自己或别人的安全。','我常常没法坚持一份工作，或者按时还债。','我对自己造成的伤害会真心愧疚。','别人被我伤害了，我觉得那是他们自己的问题。','我遇事会先想后果，再做决定。','我从小就有违反规定、惹麻烦的经历。','我很少与人发生争执或冲突。']]
+];
+const T={
+INTJ:["战略家","独立、有远见，擅长把复杂的目标拆成清晰的路径。"],
+INTP:["思想家","好奇、善分析，热爱探索事物背后的原理。"],
+ENTJ:["指挥官","果断、有魄力，天生善于带领团队达成目标。"],
+ENTP:["辩论家","机敏、爱挑战，享受用新点子打破常规。"],
+INFJ:["引路人","温柔而坚定，关注意义，默默影响身边的人。"],
+INFP:["理想家","内心丰盈，忠于自己的价值观，渴望真诚与美好。"],
+ENFJ:["导师","有感染力，善于理解他人，激励大家一起成长。"],
+ENFP:["追梦人","热情、有创意，对世界和身边的人都充满好奇。"],
+ISTJ:["守护者","可靠、严谨，凡事讲求责任与秩序。"],
+ISFJ:["照顾者","体贴、耐心，总是默默把身边的人照顾好。"],
+ESTJ:["管理者","务实高效，擅长建立规则并让事情落地。"],
+ESFJ:["协调者","热心、懂人情，让每个人都感到被重视。"],
+ISTP:["工匠","冷静灵活，喜欢动手拆解并解决问题。"],
+ISFP:["艺术家","安静温和，用自己的方式感受并创造美。"],
+ESTP:["冒险家","行动派，敏锐大胆，活在当下。"],
+ESFP:["表演者","活力四射，热爱生活，擅长点燃气氛。"]};
+const QM=[];for(let i=0;i<25;i++)for(let d=0;d<4;d++)QM.push({t:D[d][4][i],d,r:i%2});
+const QT=[];{const RJ=[4,5,8,10,12];const P=TR.map((x,d)=>({R:x[2].filter((t,j)=>RJ.includes(j)),F:x[2].filter((t,j)=>!RJ.includes(j))}));const ri=TR.map(()=>0),fi=TR.map(()=>0);for(let i=0;i<13;i++)TR.forEach((x,d)=>{const f=Math.floor((i+1)*5/13+d/11)-Math.floor(i*5/13+d/11);QT.push({t:f?P[d].R[ri[d]++]:P[d].F[fi[d]++],d,r:f})})}
+const BF=[
+["开放性","你好奇、想象力丰富，愿意尝试新事物和不同的观点；留意别让点子停留在想法层面。","你务实，偏爱熟悉、被验证过的方式，踏实可靠；留意在合适的时候给新做法一个机会。",["我对艺术、音乐或文学有浓厚的兴趣。","我对抽象的理论和概念提不起兴趣。","我的想象力很丰富，常常在脑子里编故事。","我很少对陌生的文化或远方的生活方式感到好奇。","我喜欢琢磨一件事背后的原理。","我不太能从艺术或诗歌里读出什么意义。","我乐于接触和自己想法不同的观点。","我更喜欢按老办法做事，不爱折腾。","我常常为一个问题想出新颖的解法。","我对哲学或人生的大问题没什么兴趣。","我喜欢尝试没吃过的菜、没去过的地方。","我觉得去看艺术展览和音乐会很浪费时间。","一个新想法常常让我兴奋好几天。","我习惯把生活过成固定的样子，不愿意改变。","我常常在安静的时候陷入幻想。","我觉得“这世界为什么是这样”的问题没什么意思。","我愿意花时间去理解很复杂的事物。","遇到不熟悉的做法，我的第一反应是抗拒。","我会被设计、色彩或声音之美打动。","我觉得想象力对实际生活帮助不大。"]],
+["尽责性","你有条理、自律，做事可靠、有目标感；留意别因为追求完美而把自己累垮。","你随性灵活，不爱被计划束缚，适应力强；留意为重要的事设定截止点。",["我做事有条理，东西总放在固定的位置。","我常常把东西随手一放，事后又找不到。","答应别人的事，我一定会做到。","我经常拖到最后一刻才开始动手。","我会为了完成目标，坚持做不那么有趣的事。","我有时会半途而废，转去做别的。","动手之前，我会先想好步骤。","我常常觉得生活有点乱，有些事被我落下了。","我对细节很认真，不愿意马虎。","花钱或做决定时，我常常没怎么想就下手了。","我习惯提前规划好一周的安排。","我常常忘记自己要做的事。","做事时我会设定明确的目标和期限。","遇到困难，我很容易就想放弃。","我会先把事情做完，再去放松。","我的房间或桌面常常乱糟糟的。","我对自己的承诺很较真。","我常常迟到，或者踩着点才到。","别人觉得我是靠得住的人。","我做事常常虎头蛇尾。"]],
+["外向性","你精力充沛、爱社交，从人群中获得能量；留意也给安静思考留出时间。","你偏安静内敛，在独处中恢复能量，关系少而深；留意别把想法一直留在心里。",["在聚会上，我很容易和人打成一片。","我不太爱说话，在人群里常常沉默。","我喜欢热闹，也不介意成为被注意的人。","我不太会找话题，和陌生人聊天很费力。","我很容易结识新朋友。","我更愿意站在一旁看别人热闹。","走进一个房间，我常常是带动气氛的那个人。","被很多人盯着看时，我会不自在。","我精力旺盛，总想找点事做。","我做事的节奏偏慢，也不爱凑热闹。","我喜欢成为聚会里热闹的一份子。","我宁愿待在家里，也不想出门应酬。","我说话声音大、语速快，也爱比划。","大场合里我很少主动开口。","我会主动和旁边的陌生人搭话。","独处时我比和人在一起时更自在。","有人在场的时候，我会更有干劲。","我不爱表现自己，宁可低调。","我的生活里总有各种社交安排。","和一群人待久了，我就想悄悄溜走。"]],
+["宜人性","你友善、体谅他人，重视合作与信任；留意在需要时也能坚持自己的立场。","你直率、有主见，不轻易让步，竞争中很有韧性；留意表达时顾及他人的感受。",["我会关心别人过得好不好。","我对别人的问题没什么兴趣。","我愿意花时间帮助别人。","我有时说话刻薄，会让别人难堪。","我很容易同情别人的处境。","为了自己的利益，我可以不太顾及别人。","我相信大多数人本质上是善良的。","我觉得多数人都是先为自己打算的。","和人意见不同时，我愿意先听对方说完。","我很爱和人争论，不愿意让步。","朋友遇到困难时，我愿意放下手头的事去帮忙。","我很难原谅曾经让我失望的人。","我习惯替别人着想，避免让人为难。","我觉得别人的麻烦，多半是他们自己造成的。","我愿意为了和气而做出让步。","我常常觉得别人在利用我的善意。","我很乐意把功劳分给团队里的人。","我不太在乎别人是否喜欢我。","我对陌生人也很有耐心。","别人犯错时，我会毫不客气地指出来。"]],
+["神经质","你的情绪感受敏锐，容易担忧和紧张，也因此对风险很警觉；规律作息、运动和向人倾诉会有帮助。","你情绪稳定，抗压力强，很少被小事困扰；留意别忽略身边人更细腻的感受。",["我很容易感到紧张或焦虑。","我大部分时候都很放松。","一点小事就可能让我心烦。","压力再大，我也能保持情绪稳定。","我常常担心还没发生的事。","我很少感到忧郁或低落。","我的心情容易起伏。","遇到挫折，我很快就能恢复过来。","我常常因为一些事反复自责。","即使遇到麻烦，我也很少为此失眠。","我常常为小事睡不着。","出现意外时，我能很快冷静下来。","我容易被别人的一句话刺痛。","我很少觉得孤独或沮丧。","我对自己的表现常常不满意。","我对未来大多是放松、乐观的。","压力大时，我会感到胸闷或心慌。","我很少为过去的事后悔。","我常常觉得自己应付不来。","我的情绪几乎不受天气或小事影响。"]]];
+const DK=[
+["权谋","你擅长观察局势和人心，做事讲策略、重结果，在竞争环境里占优势；但过度算计会消耗信任，长期关系更需要真诚。","",["我认为为了达到目的，可以适当地操纵别人。","我觉得做人应该光明正大，不耍手段。","我会提前布局，让事情朝对我有利的方向发展。","我不愿意为了利益去算计任何人。","我很会观察别人的弱点，并在必要时加以利用。","我从不会为了私利而隐瞒真相。","我觉得有时说点谎话，比说实话更能达到目的。","我觉得诚实比聪明更重要。","在谈判中，我会隐藏自己的底牌。","在谈判中，我会坦诚地说出自己的底线。","我会记住谁对我有用，并保持联系。","我对朋友从来不抱任何目的。","我善于让别人按我的想法行事，而不被察觉。","我觉得靠操纵别人得来的成功没有意义。","我觉得在职场上适度“演戏”是必要的。","我不习惯在职场上刻意迎合别人。","我会利用别人的信任，为自己争取机会。","我从不利用别人的信任。","我觉得多数人其实很容易被说服和左右。","我更愿意吃亏，也不愿算计别人。","为了长远的利益，短期内欺骗别人我也可以接受。","即使有长远的利益，我也不会去欺骗别人。","我清楚谁是关键人物，并会主动接近。","我不太在意谁是关键人物，只看相处是否真诚。","我常常先想别人能为我做什么。"],"马基雅维利主义"],
+["自恋","你自信、有舞台感，渴望被看见和被认可，这能推动你去争取机会；但对批评会格外敏感，也别忽略他人的贡献。","",["我觉得自己天生就适合当领导。","我并不觉得自己比别人特别。","我很喜欢被人关注和夸奖。","我不需要别人的赞美来肯定自己。","我对自己的才能很有把握，觉得自己比多数人强。","听到别人比我优秀，我只觉得佩服。","我希望别人把我当作重要的人来对待。","我很乐意把功劳让给别人。","我觉得自己应该得到比别人更好的待遇。","我觉得自己和大多数人没什么两样。","我常常把话题引到自己身上。","我很少主动谈论自己的成就。","如果没人注意到我的成绩，我会很不甘心。","没人注意到我的成绩，我也完全不在意。","我觉得很多规则不适用于像我这样的人。","我遵守规则，不觉得自己应该有特权。","我常常想象自己获得巨大的成功或影响力。","我很少想象自己有多成功。","被批评时，我会觉得对方不够了解我。","被批评时，我会先想想对方说得有没有道理。","我很享受被崇拜或被羡慕的感觉。","我不太享受被崇拜的感觉，觉得这很不自在。","我希望自己的名字被很多人记住。","我并不在意自己的名字有没有被人记住。","我觉得自己有成为大人物的潜质。"],"自恋倾向"],
+["冷酷","你冷静大胆、情绪不容易被触动，也爱冒险；但共情偏弱、做事偏冲动，可能在不经意间伤到别人。","",["我很少为自己做过的事感到愧疚。","我做错事后，会很长时间无法释怀。","我喜欢刺激，常常想做些冒险的事。","我不太喜欢冒险，更愿意稳妥地行事。","看到别人难过，我通常没什么感觉。","我很容易为别人的遭遇感到难过。","违背承诺对我来说没什么大不了。","违背承诺会让我很不安。","我有时会不管规则，做让身边人担心的事。","我会努力遵守规则，不想让身边人担心。","我对别人的愤怒和责怪，很快就不放在心上。","别人的愤怒和责怪，我会认真想想自己哪里做得不好。","看到别人受伤，我通常很快就能淡然处之。","看到别人受伤，我会忍不住想去帮忙。","我讨厌被约束，常想打破常规。","我能接受合理的约束，不觉得受了委屈。","我愿意为了刺激冒一些风险。","我很少为了刺激而做危险的事。","有时我会撒谎，并且不觉得有什么大不了。","我很少撒谎，即使是小谎也会让我不安。","我很少担心自己的行为会伤害别人。","我经常担心自己的行为会不会伤害到别人。","我曾经在冲动之下做出过让自己惊讶的事。","我做事之前通常会先想清楚。","对于违反规定，我很少有负罪感。"],"精神病态倾向"],
+["施虐","你对“看人出糗、强硬竞争”有较强的快感；要留意玩笑和竞争的边界，别让别人真的感到被伤害。","",["看到别人出丑，我会觉得很好笑。","看到别人出丑，我会想帮他解围。","我有时会故意说些话，只为看别人难堪。","我从不会故意说话让别人难堪。","在网上争论时，我享受让对方哑口无言的感觉。","在网上争论时，我更愿意心平气和地讲道理。","我觉得有些人就是活该受点教训。","我觉得没有人应该被刻意教训。","有些带点残忍的玩笑，我反而觉得更有意思。","我觉得残忍的玩笑一点也不好笑。","看到竞争对手栽跟头，我会暗自高兴。","看到竞争对手栽跟头，我会觉得可惜。","我喜欢在争论里占上风，哪怕让对方难堪。","我宁愿输给别人，也不愿让别人难堪。","看到别人焦虑不安，我有时会觉得有意思。","看到别人焦虑不安，我会想安慰他。","对做错事的人，我觉得让他吃点苦头是应该的。","对做错事的人，我更希望他能改正，而不是吃苦头。","我会在背后讲别人的糗事，觉得很过瘾。","我不会在背后讲别人的糗事。","有时我会想看看别人被激怒的样子。","我不喜欢看别人生气的样子。","我觉得嘲笑弱者没什么大不了。","我从不嘲笑弱者。","我对“让别人吃瘪”这件事特别有兴趣。"],"日常施虐倾向"]];
+const AT=[
+["焦虑","你对关系的变化很敏感，容易担心被冷落或抛弃；可以练习把需求直接说出来。","你对关系比较有安全感，不太担心被冷落或抛弃。",["我很担心对方并不像我在乎他们那样在乎我。","我相信对方很在乎我，不需要一直确认。","对方不回消息时，我会忍不住胡思乱想。","对方不回消息时，我一般会先忙自己的事。","我常常需要对方反复告诉我，他们爱我。","我不太需要对方一直说爱我，也能感到踏实。","对方稍微冷淡一点，我就会不安，想马上弄清楚原因。","对方偶尔冷淡，我会觉得他们可能只是累了。","我害怕被抛弃，常常提前想象分开的场景。","我很少担心被抛弃，即使分开一段时间也不慌。","我会反复回看聊天记录，琢磨对方的语气。","我很少因为对方的一句话琢磨很久。","对方和别的朋友走得近，我会很在意。","对方有自己的圈子，我完全能接受。","我常常觉得自己要更努力，才不会被丢下。","我觉得自己在关系里有价值，不需要靠讨好来留住对方。","吵架之后，我会很害怕关系就此结束。","吵架之后，我相信我们的关系仍然稳固。","我会为了让对方不离开，做一些自己并不情愿的事。","我不会为了留住对方，委屈自己去迁就。","对方忙起来不联系我，我会觉得是不是我做错了什么。","对方忙的时候不联系我，我一般不会多想。","我经常担心自己对对方的投入比对方多。","我觉得感情里的付出大体是对等的，不太计较。","我很怕有一天对方会厌倦我。","我相信对方不会轻易厌倦我。","对方情绪低落时，我会担心是不是我的原因。","对方情绪低落时，我会先陪着他，不会马上怀疑自己。","我需要频繁听到对方说爱我，才觉得踏实。","偶尔没听到对方说爱我，我也不觉得关系出了问题。","对方一句“随便”，我也会想是不是不高兴了。","对方说“随便”，我一般会直接问他想要什么。","我很容易把对方的小失误解读为不够爱我。","对方犯小错，我会理解为人之常情，不会上纲上线。","我常常拿自己和对方的前任或别人比较。","我不太拿自己和别人比较，更在意我们之间的感觉。","一提到分手，我就会非常恐慌。","偶尔提到以后的变数，我也能平静地讨论。","我常常在脑子里预演被抛弃的场景。","我很少为还没发生的分离提前焦虑。","对方对我一点点冷淡，就会让我整天心神不宁。","对方稍微冷淡，我能平常心地看待，不会影响心情。","我想和对方亲近，但又总担心自己太黏人。","我能自在地向对方表达想念，不太会顾虑。","我常常觉得别人会比我更好，对方迟早会离开我。","我觉得自己值得被爱，对方留在我身边是很自然的事。","对方不在身边时，我会一直想着他在做什么、和谁在一起。","对方不在身边时，我能安心做自己的事。","我很怕对方对我没有以前那么热情了。","即使对方热情有起伏，我也不会因此怀疑感情。"]],
+["回避","你习惯保持距离、自己消化情绪，不太愿意依赖别人；可以从分享一件小小的感受开始。","你愿意向亲近的人敞开心扉，也能自在地依赖他们。",["我不习惯向亲近的人倾诉内心的感受。","我愿意向亲近的人敞开心扉，说出自己的感受。","对方想更亲近时，我会下意识地想往后退。","对方想亲近时，我一般会顺其自然地靠近。","我觉得独立比亲密更重要，过于依赖别人会让我不舒服。","我能自在地依赖亲近的人，也乐意被依赖。","我更习惯自己消化问题，不想麻烦别人。","遇到问题，我会主动找身边可靠的人聊聊。","感情变得太亲密时，我会觉得被束缚。","感情变亲密了，我会觉得更有安全感。","对方情绪激动地向我求助时，我会想躲开。","对方需要帮助时，我愿意陪在他身边。","一提到“以后一起生活”，我就想往后缩。","我会主动和对方聊未来的计划。","对方过于热情时，我会觉得喘不过气。","对方热情的时候，我会感到被爱和温暖。","我很少主动联系对方，也不觉得有这个需要。","我会主动表达想念，告诉对方我很想他。","我觉得把心事说给别人听，是一件很别扭的事。","把心事说给亲近的人听，会让我觉得轻松。","感情里出现争执时，我会选择沉默或离开。","感情里出现争执时，我愿意坐下来好好谈。","我不太会对别人说“我需要你”。","我会坦然地对亲近的人说“我需要你”。","我觉得长期的承诺会是一种负担。","我愿意为一段关系做长期的打算。","对方想拥抱我时，我有时会不自觉地想推开。","对方想拥抱我时，我会很自然地接受。","我习惯在感情里留一条退路。","我在感情里很投入，不太会留退路。","我很怕对方了解我真实的一面，所以会保留一些距离。","我愿意让对方了解我真实的样子，包括不好的一面。","我更喜欢自己一个人解决情绪问题。","我遇到情绪问题，会希望有人陪我一起面对。","我常常借口忙，减少和对方相处的时间。","我愿意把时间花在和对方在一起上。","关系稳定下来以后，我反而会想逃开。","关系稳定下来以后，我会觉得更踏实。","对方靠得太近，我会想找个理由离开一会儿。","对方靠得近，我会觉得安心，而不是想躲开。","我觉得过于亲密会让我失去自我。","亲密并不会让我失去自我，我反而觉得更完整。","我觉得别人知道的越少，我越安全。","我愿意把生活中的事情和对方分享。","当对方对我很好时，我反而会感到警惕。","当对方对我很好时，我会感到幸福和感激。","我很少把烦恼告诉对方，也不觉得需要。","我会把烦恼告诉对方，这让我觉得关系更近了。","面对感情里的变化，我习惯先默默地退开。","面对感情里的变化，我习惯先和对方沟通。"]]];
+const mk=(G,f)=>{const n=G[0][3].length,Q=[];for(let i=0;i<n;i++)G.forEach((x,d)=>{const j=(i+d)%n;Q.push({t:x[3][j],d,r:f(j,d)?1:0})});return Q};
+const TY=[["安全型","你在亲密关系里既能亲近也能保有自我，信任对方，也相信自己值得被爱；遇到分歧时倾向直接沟通。继续保持坦诚，并在对方需要时给予支持。"],["焦虑型","你很投入关系，渴望亲密，也很在意对方的回应，容易担心被冷落。这份细腻让你体贴；留意别把不安变成反复试探，试着直接说出需求，并培养关系之外的安全感来源。"],["回避型","你重视独立和空间，不太习惯暴露脆弱或依赖别人，稳重自足；留意对方靠近时别本能地后退。可以从分享一件小小的感受开始，练习让人靠近。"],["恐惧型","（恐惧回避型）你既渴望亲密，又害怕受伤，关系里常出现“想靠近又想逃开”的拉扯。这很常见，往往和过往经历有关；稳定的关系、记录自己的触发点，必要时和咨询师聊聊，都会有帮助。"]];
+const TESTS={mbti:{n:"16 型人格",s:"100 题，看你在四个维度上的偏好",Q:QM},
+bf:{n:"大五人格",s:"100 题，开放、尽责、外向、宜人、神经质",Q:mk(BF,j=>j%2),G:BF,R:r=>{const i=r.reduce((b,v,k)=>Math.abs(v[1]-50)>Math.abs(r[b][1]-50)?k:b,0),[x,p]=r[i],m=Math.abs(p-50)<8,PL=[["开放","务实"],["自律","随性"],["外向","内向"],["温和","直率"],["敏感","稳定"]];
+  return [m?"均衡":PL[i][p>=50?0:1],m?"五项都接近中间":x[0]+" "+tl(p)+"，"+p+"%",m?"你在五个维度上都没有特别极端的倾向，会随情境灵活调整。":p>=50?x[1]:x[2],r.map(([a,b])=>bar(a[0],b)).join(""),ax(r)+rel(),"大五人格描述的是相对稳定的倾向，没有“好”或“坏”的分数。仅供娱乐和自我了解。"]}},
+at:{n:"依恋类型",s:"100 题，你在亲密关系里的习惯模式",Q:mk(AT,(j,d)=>j%2),G:AT,R:r=>{const a=r[0][1],v=r[1][1],k=a>=50?(v>=50?3:1):(v>=50?2:0);
+  return [TY[k][0],"焦虑 "+a+"% · 回避 "+v+"%",TY[k][1],r.map(([x,p])=>bar(x[0],p)).join(""),(Math.abs(a-50)<8||Math.abs(v-50)<8?"<p><b>接近分界线</b><br>有一项接近中间，类型归属不那么绝对，更像是两种风格之间的过渡。</p>":"")+ax(r)+rel(),"依恋类型描述的是你在亲密关系中的习惯模式，会随经历和关系对象而变化，不是定论。仅供娱乐和自我了解。"]}},
+dk:{n:"黑暗人格",s:"100 题，权谋、自恋、冷酷、施虐四项倾向",Q:mk(DK,(j,d)=>j%2),G:DK,R:r=>{const o=[...r].sort((a,b)=>b[1]-a[1]),[x,p]=o[0],lo=p<55;
+  return [lo?"整体偏低":x[0],lo?"四项都不突出":tl(p)+"，"+p+"%",lo?"四种黑暗特质在你身上都不突出，这在多数人里很常见。":x[1],r.map(([a,b])=>bar(a[0]+" · "+a[4],b)).join(""),o.slice(1,3).filter(v=>v[1]>=55).map(([a,b])=>"<p><b>另外，"+a[0]+"（"+b+"%）</b><br>"+a[1]+"</p>").join("")+rel(),"黑暗特质每个人都有，只是程度不同；偏高不等于“坏人”，也不是临床诊断。仅供自我了解。"]}},
+trait:{n:"特质倾向",s:"143 题，覆盖 DSM-5 的 10 类人格倾向，另加报复型",Q:QT,G:TR}};
+const $=id=>document.getElementById(id),EASE="cubic-bezier(.32,.72,0,1)",rm=()=>matchMedia("(prefers-reduced-motion:reduce)").matches,ON={},btns=[];
+let K,Q,N,A,cur=0,lock=false,RS,IDS=[];
+const sk=k=>"pt2-"+k;
+const prog=k=>{try{const x=JSON.parse(localStorage.getItem(sk(k)));if(x&&x.A&&x.A.length===(x.n||TESTS[k].Q.length))return x}catch(e){}return null};
+const save=()=>{try{localStorage.setItem(sk(K),JSON.stringify({A,i:cur,n:N,ids:IDS}))}catch(e){}};
+
+/* 文字变形：相同的字原地滑动，消失的字模糊淡出，新的字模糊浮现 */
+function lcs(a,b){const n=a.length,m=b.length,t=Array.from({length:n+1},()=>new Array(m+1).fill(0));
+  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)t[i][j]=a[i]===b[j]?t[i+1][j+1]+1:Math.max(t[i+1][j],t[i][j+1]);
+  const p=[];let i=0,j=0;while(i<n&&j<m){if(a[i]===b[j]){p.push([i,j]);i++;j++}else if(t[i+1][j]>=t[i][j+1])i++;else j++}return p}
+function morph(el,text,o={}){
+  el.setAttribute("aria-label",text);
+  if(rm()){[...el.childNodes].forEach(n=>{if(!(n.dataset&&n.dataset.k))n.remove()});el.prepend(text);return}
+  el.getAnimations({subtree:true}).forEach(a=>a.cancel());
+  [...el.children].forEach(c=>{if(c.dataset.g)c.remove()});
+  const kp=el.querySelector(":scope>[data-k]"),old=[...el.children].filter(c=>c!==kp),R=el.getBoundingClientRect(),h0=R.height,f=old.map(c=>c.getBoundingClientRect()),fk=kp&&kp.getBoundingClientRect();
+  const nc=[...text],pr=lcs(old.map(c=>c.textContent),nc),mj=new Map(pr.map(([i,j])=>[j,i])),mi=new Set(pr.map(p=>p[0])),gh=[];
+  old.forEach((c,i)=>{if(!mi.has(i)){const r=f[i];Object.assign(c.style,{position:"absolute",left:r.left-R.left+"px",top:r.top-R.top+"px",width:r.width+"px",height:r.height+"px",margin:0,pointerEvents:"none"});c.dataset.g=1;gh.push(c)}});
+  const kids=nc.map((ch,j)=>{if(mj.has(j))return old[mj.get(j)];const s=document.createElement("span");s.textContent=ch;s.setAttribute("aria-hidden","true");return s});
+  el.replaceChildren(...kids,...gh,...(kp?[kp]:[]));
+  const R2=el.getBoundingClientRect(),h1=R2.height,d0=o.delay||0,st=o.s==null?22:o.s;
+  kids.forEach((s,j)=>{
+    if(mj.has(j)){const r=s.getBoundingClientRect(),r0=f[mj.get(j)],dx=(r0.left-R.left)-(r.left-R2.left),dy=(r0.top-R.top)-(r.top-R2.top);
+      if(Math.abs(dx)+Math.abs(dy)>.5)s.animate([{transform:"translate("+dx+"px,"+dy+"px)"},{transform:"none"}],{duration:750,easing:EASE,delay:d0,fill:"backwards"})}
+    else s.animate([{opacity:0,filter:"blur(12px)",transform:"scale(.7)"},{opacity:1,filter:"blur(0)",transform:"none"}],{duration:700,easing:EASE,delay:d0+j*st,fill:"backwards"})});
+  gh.forEach(g=>{g.animate([{opacity:1,filter:"blur(0)",transform:"none"},{opacity:0,filter:"blur(12px)",transform:"scale(.7)"}],{duration:380,easing:"ease-in",fill:"forwards"}).onfinish=()=>g.remove()});
+  if(kp){const r=kp.getBoundingClientRect(),dx=(fk.left-R.left)-(r.left-R2.left),dy=(fk.top-R.top)-(r.top-R2.top);if(Math.abs(dx)+Math.abs(dy)>.5)kp.animate([{transform:"translate("+dx+"px,"+dy+"px)"},{transform:"none"}],{duration:750,easing:EASE,delay:d0})}
+  if(old.length&&Math.abs(h1-h0)>1)el.animate([{height:h0+"px"},{height:h1+"px"}],{duration:750,easing:EASE});
+}
+
+/* 页面切换：模糊 + 缩放的交叉淡入淡出 */
+function show(id){if(id==='home'||id==='quiz')plReset();
+  const from=[...document.querySelectorAll(".screen")].find(s=>!s.hidden),to=$(id);
+  const enter=()=>{if(from)from.hidden=true;to.hidden=false;$("bar").hidden=id!=="quiz";scrollTo(0,0);
+    if(!rm())to.animate([{opacity:0,filter:"blur(14px)",transform:"scale(1.03)"},{opacity:1,filter:"blur(0)",transform:"none"}],{duration:700,easing:EASE});
+    ON[id]&&ON[id]()};
+  if(from&&from!==to&&!rm()){const a=from.animate([{opacity:1,filter:"blur(0)",transform:"none"},{opacity:0,filter:"blur(14px)",transform:"scale(.97)"}],{duration:260,easing:"ease-in",fill:"forwards"});a.onfinish=()=>{a.cancel();enter()}}
+  else enter();
+}
+const PO={E:"你从与人互动中获得能量，习惯边说边想，行动先于反复斟酌；留意别人也需要思考的空间。",I:"你在独处中恢复能量，习惯想清楚再开口，偏爱少而深的关系；留意别把想法一直留在心里。",S:"你信赖具体事实和亲身经验，做事稳扎稳打；留意不要因为“没有先例”而错过新做法。",N:"你更关注模式、可能性和含义，擅长联想与构想；留意把想法落到具体的步骤上。",T:"判断时你先看逻辑与一致性，直接坦率；留意表达时顾及对方的感受。",F:"判断时你先看人的感受与价值，体贴温和；留意在需要时也能坦然说“不”。",J:"你偏好计划、秩序和尽早定案，守时可靠；留意给变化和意外留出余地。",P:"你偏好灵活和开放的选项，适应力强；留意为重要的事设定截止点，避免拖到最后。"};
+const lv=q=>q>=80?"非常明显":q>=68?"明显":q>=58?"中等偏向":q>=53?"轻微偏向":"几乎均衡",tl=p=>p>=72?"高":p>=55?"偏高":p>=35?"中等":"低";
+const rel=()=>{if(VIEW||!Array.isArray(A)||!Array.isArray(Q)||!A.length)return "";const nz=A.filter(v=>v===3).length/N,ma=A.reduce((x,y)=>x+y,0)/N,ex=A.filter(v=>v===1||v===5).length/N,g={},h="<p><b>可信度提示</b><br>";Q.forEach((q,k)=>{const v=q.r?6-A[k]:A[k];(g[q.d]=g[q.d]||[[],[]])[q.r?1:0].push(v)});const m=a=>a.reduce((x,y)=>x+y,0)/(a.length||1),ds=Object.values(g).filter(x=>x[0].length&&x[1].length).map(x=>Math.abs(m(x[0])-m(x[1]))),ic=ds.length?m(ds):0;
+  return ic>1.2?h+"你的作答前后矛盾较多：意思相反的题，答案却很接近。这会让结果不太可靠，建议读清楚题目后再答一次。</p>":ex>.7?h+"你有七成以上的题选了最极端的选项，百分比会被拉到 0% 或 100% 的两端，实际的倾向未必这么极端；可以多用“不同意”和“同意”再答一次做对照。</p>":nz>.35?h+"你选“中立”的比例较高，结果的区分度会偏低；凭第一直觉再答一次通常更准。</p>":ma>4?h+"你对绝大多数描述都选了“同意”，这会让结果趋于模糊，建议再答一次。</p>":K==="mbti"&&ma<2?h+"你对绝大多数描述都选了“不同意”，这会让结果趋于模糊，建议再答一次。</p>":h+"你的作答分布正常，结果可以作为较可靠的参考；但它描述的是倾向，不是定论。</p>"};
+const bar=(x,p)=>'<div class="dim"><div class="lab"><span>'+(p>=55?"<b>"+x+"</b>":x)+'</span><span>'+p+"% · "+tl(p)+'</span></div><div class="track"><i data-w="'+p+'"></i></div></div>',
+ax=r=>r.map(([x,p])=>"<p><b>"+x[0]+"，"+tl(p)+"（"+p+"%）</b><br>"+(p>=55?x[1]:p<=45?x[2]:"你在这一项上接近中间，会随情境在两种风格间切换。")+"</p>").join("");
+const finX=(k,x)=>{if(!x||!x.A.every(Boolean))return null;const t=TESTS[k],a=x.A,Qs=qv(k,x);if(k==='mbti'){const s=[0,0,0,0],n4=[0,0,0,0];Qs.forEach((q,i)=>{s[q.d]+=(a[i]-3)*(q.r?-1:1);n4[q.d]++});let code='';const rows=D.map((d,i)=>{const p=50+Math.round(s[i]*25/n4[i]);code+=p>=50?d[0]:d[1];return [d,p]});return {code,rows}}const G=t.G,s=G.map(()=>0),c=G.map(()=>0);Qs.forEach((q,i)=>{s[q.d]+=q.r?5-a[i]:a[i]-1;c[q.d]++});return {r:G.map((x,d)=>[x,Math.round(s[d]/(4*c[d])*100)])}};
+const KW={E:'外向',I:'内敛',S:'务实',N:'爱想象',T:'理性',F:'重感受',J:'有条理',P:'灵活'},BP=[['好奇开放','务实踏实'],['自律有条理','随性灵活'],['外向活跃','安静内敛'],['温和体贴','直率有主见'],['情绪敏感','情绪稳定']];
+function cmp(){if(DEVMODE){let t=0;Object.keys(TESTS).forEach(k=>t+=TESTS[k].Q.length);return {a:t,t,p:100}}let a=0,t=0;Object.keys(TESTS).forEach(k=>{t+=TESTS[k].Q.length;const x=(k===K&&!$("quiz").hidden)?{A}:prog(k);if(x)a+=x.A.filter(Boolean).length});return {a,t,p:Math.round(a/t*100)}}
+function openAppend(){const t=TESTS[K].Q.length,o=[...new Set([N+10,50,100,t])].filter(n=>n>N&&n<=t).sort((a,b)=>a-b);$('pt').textContent=TESTS[K].n+'：追加题量（当前 '+N+' 题）';$('po').replaceChildren(...o.map(n=>{const b=document.createElement('button'),d=n-N;b.innerHTML='<b>追加到 '+n+' 题</b><span>再答 '+d+' 题 · 约 '+Math.max(1,Math.round(d*8/60))+' 分钟</span>';b.onclick=()=>{$('pick').hidden=true;extend(n)};return b}));$('pick').hidden=false}
+const PRE=['','']; 
+const MB=[['热情外放','张弛有度','沉静内敛'],['踏实务实','虚实兼顾','富有想象'],['理性清醒','理性与温度兼具','体贴共情'],['有条不紊','收放自如','随性灵活']];
+const BB=[['好奇开放','兼顾新旧','务实稳健'],['自律可靠','张弛得当','随性自在'],['活跃外放','内外兼顾','稳重低调'],['温和体贴','有原则又包容','直率有主见'],['敏感细腻','起伏有度','沉稳抗压']];
+const DB={'权谋':'懂得权衡人心','自恋':'自信有舞台感','冷酷':'情绪抽离又果断','施虐':'争强好胜'};
+const lvI=p=>Math.abs(p-50)<8?1:p>=50?0:2;
+const qtext=(k,id)=>{const q=TESTS[k].Q[id/3|0],v=id%3;return {t:v?PRE[v-1]+q.t:q.t,d:q.d,r:q.r}};
+const qv=(k,x)=>(x.ids||TESTS[k].Q.slice(0,x.A.length).map((_,i)=>i*3)).map(id=>qtext(k,id));
+let SEEN=new Set();try{SEEN=new Set(JSON.parse(localStorage.getItem('pt-seen')||'[]'))}catch(e){}
+function markSeen(ids,k){ids.forEach(id=>SEEN.add(k+':'+(id/3|0)));if(SEEN.size>=543)SEEN=new Set();try{localStorage.setItem('pt-seen',JSON.stringify([...SEEN]))}catch(e){}}
+function draw(k,n,used){
+  const Q=TESTS[k].Q,D=Math.max(...Q.map(q=>q.d))+1,ex=used||new Set();
+  const sh=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+  const pool=[...Array(D)].map(()=>({R:[],F:[]}));
+  Q.forEach((q,i)=>{if(!ex.has(i))pool[q.d][q.r?'R':'F'].push(i)});
+  const out=[];
+  if(!ex.size){
+    const seq=pool.map(p=>{const nR=p.R.length,nd=nR+p.F.length,rho=nR/nd,phi=Math.random();sh(p.R);sh(p.F);let ri=0,fi=0;const s=[];for(let i=0;i<nd;i++){const isR=Math.floor((i+1)*rho+phi)-Math.floor(i*rho+phi);s.push(isR?p.R[ri++]:p.F[fi++])}return s});
+    const L=Math.max(...seq.map(x=>x.length));
+    for(let i=0;i<L&&out.length<n;i++){for(const d of sh([...Array(D).keys()])){if(out.length>=n)break;if(i<seq[d].length)out.push(seq[d][i]*3)}}
+    return out;
+  }
+  const c=[...Array(D)].map((_,d)=>[...ex].filter(i=>Q[i].d===d).length);
+  const left=pool.map(p=>sh([...p.R,...p.F]));
+  while(out.length<n){let best=-1;for(let d=0;d<D;d++){if(!left[d].length)continue;if(best<0||c[d]<c[best]||(c[d]===c[best]&&Math.random()<.5))best=d}if(best<0)break;out.push(left[best].pop()*3);c[best]++}
+  return out;
+}
+function load(k,n){K=k;const x=prog(k);n=x?(x.n||TESTS[k].Q.length):(n||TESTS[k].Q.length);IDS=x?(x.ids||TESTS[k].Q.slice(0,n).map((_,i)=>i*3)):draw(k,n,new Set());Q=IDS.map(id=>qtext(k,id));N=IDS.length;A=x?x.A:Array(N).fill(0);cur=x?Math.min(x.i|0,N-1):0}
+function extend(n){const old=N,used=new Set(IDS.map(id=>id/3|0));IDS=IDS.concat(draw(K,n-old,used));Q=IDS.map(id=>qtext(K,id));A=A.concat(Array(n-old).fill(0));N=n;cur=old;save();show('quiz')}
+function askSheet(t,ok,fn){$('pt').textContent=t;$('po').replaceChildren(...[[ok,fn],['取消',null]].map(([l,f])=>{const b=document.createElement('button');b.innerHTML='<b>'+l+'</b>';b.onclick=()=>{$('pick').hidden=true;if(f)f()};return b}));$('pick').hidden=false}
+
+let PL={p:[],i:0,on:false,g:0,key:'',title:''};
+const sents=t=>(t.match(/[^。！？；!?;\n]+[。！？；!?;]?/g)||[]).map(s=>s.trim()).filter(Boolean);
+function bLines(){const ps=[...$('ana').querySelectorAll('p')].filter(p=>!p.querySelector('button')).map(p=>p.textContent);return sents((K==='all'?ps:[$('tname').textContent,$('desc').textContent,...ps]).join('。'))}
+function plLoad(L,key,title,c1,c2){PL.c1=c1||'';PL.c2=c2||'';PL.g++;PL.on=false;try{speechSynthesis.cancel()}catch(e){}PL.p=L;PL.i=0;PL.key=key;PL.title=title;$('lyr').replaceChildren(...L.map((t,i)=>{const e=document.createElement('p');e.textContent=t;e.onclick=()=>plSeek(i);return e}));plUI()}
+function plPlay(){if(!TTS||!PL.p.length)return;const g=++PL.g;try{speechSynthesis.cancel()}catch(e){}PL.on=true;const go=()=>{if(g!==PL.g)return;if(PL.i>=PL.p.length){PL.on=false;PL.i=0;plUI();return}const u=new SpeechSynthesisUtterance(PL.p[PL.i]);u.lang='zh-CN';u.onend=()=>{if(g===PL.g){PL.i++;go()}};u.onerror=()=>{if(g===PL.g){PL.on=false;plUI()}};speechSynthesis.speak(u);plUI()};go()}
+function plPause(){PL.g++;PL.on=false;try{speechSynthesis.cancel()}catch(e){}plUI()}
+function plSeek(i){PL.i=Math.max(0,Math.min(PL.p.length-1,i));if(PL.on)plPlay();else plUI()}
+function plReset(){PL.g++;PL.on=false;PL.p=[];PL.i=0;PL.key='';try{speechSynthesis.cancel()}catch(e){}miniSet(false)}
+function plUI(){const n=PL.p.length,on=PL.on,pct=n?(PL.i+1)/n*100:0;$('mp').dataset.on=$('play').dataset.on=$('player').dataset.on=on?1:0;$('seek').style.setProperty('--p',(n>1?PL.i/(n-1)*100:0)+'%');$('play').setAttribute('aria-label',on?'暂停':'播放');$('mp').setAttribute('aria-label',on?'暂停':'播放');$('mx').setAttribute('aria-label','关闭');if($('bc'))$('bc').setAttribute('aria-pressed',String(on));$('play').textContent=on?'暂停':'播放';$('mp').textContent=on?'暂停':'播放';$('pltitle').textContent=PL.title;$('cc1').textContent=PL.c1;$('cc2').textContent=PL.c2;$('seek').max=Math.max(0,n-1);$('seek').value=PL.i;$('pos').textContent=n?(PL.i+1)+' / '+n+' 句':'';miniSet(!!n);$('mt').textContent=PL.title+' · '+(n?(PL.i+1)+' / '+n:'');$('mprog').style.width=pct+'%';[...$('lyr').children].forEach((e,j)=>e.classList.toggle('on',j===PL.i));const a=$('lyr').children[PL.i];if(a&&!$('player').hidden)a.scrollIntoView({block:'center',behavior:'smooth'});lyrFx()}
+function lyrFx(){const box=$('lyr');if(!box.children.length)return;const c=box.getBoundingClientRect(),mid=c.top+c.height/2;[...box.children].forEach((e,j)=>{const r=e.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-mid)/44;e.style.opacity=Math.max(0,1-d*0.42).toFixed(2);e.style.filter=d>0.25?'blur('+Math.min(d*1.1,4).toFixed(1)+'px)':'none';e.classList.toggle('on',j===PL.i)})}
+let RF=0;
+function lyrT(){if(!RF)RF=requestAnimationFrame(()=>{RF=0;lyrFx()})}
+function miniSet(on){const m=$('mini');if(on){if(m.hidden){m.hidden=false;m.classList.add('off');requestAnimationFrame(()=>requestAnimationFrame(()=>m.classList.remove('off')))}else m.classList.remove('off')}else if(!m.hidden){m.classList.add('off');setTimeout(()=>{if(m.classList.contains('off'))m.hidden=true},650)}}
+let SEL=new Set();
+const mkEl=(t,c,x,f)=>{const e=document.createElement(t);e.className=c;e.textContent=x;if(f)e.onclick=f;return e};
+function allAtt(k){const x=prog(k),L=hist(k).map((a,i)=>({a,src:'h',i}));if(x&&x.A.every(Boolean))L.push({a:{A:x.A,ids:x.ids||TESTS[k].Q.slice(0,x.A.length).map((_,i)=>i*3),t:0},src:'c',i:-1});return L}
+function avgF(k,rs){const av=f=>Math.round(rs.reduce((s,v)=>s+f(v),0)/rs.length);if(k==='mbti'){const rows=rs[0].rows.map((r,i)=>[r[0],av(v=>v.rows[i][1])]);return {code:rows.map(([d,p])=>p>=50?d[0]:d[1]).join(''),rows}}return {r:rs[0].r.map(([g],i)=>[g,av(v=>v.r[i][1])])}}
+function renderHist(){const hl=$('hl');hl.replaceChildren();if(K==='all')return;const L=allAtt(K);if(!L.length)return;const box=mkEl('div','hist');
+  L.forEach((o,j)=>{const lab=o.src==='c'?'本次结果':'第 '+(o.i+1)+' 次 · '+new Date(o.a.t).toLocaleDateString('zh-CN');const on=SEL.has(j);
+    const row=mkEl('div','hrow'+(on?' sel':''));
+    row.append(mkEl('button','hname',lab,()=>viewRS(K,finX(K,o.a),lab)),mkEl('button','hsel',on?'已选':'选择',()=>{on?SEL.delete(j):SEL.add(j);renderHist()}),mkEl('button','hdel','删除',()=>askSheet('删除这一条记录？删除后无法恢复。','确定删除',()=>{if(o.src==='c'){try{localStorage.removeItem(sk(K))}catch(e){}SEL=new Set();show('home')}else{const h=hist(K);h.splice(o.i,1);setHist(K,h);SEL=new Set();renderHist()}})));
+    box.append(row)});
+  const ma=L.length>1?mkEl('button','btn hmerge','合并全部 '+L.length+' 次，看总体画像',()=>{const rs=L.map(o=>finX(K,o.a)).filter(Boolean);if(rs.length>1)viewRS(K,avgF(K,rs),'合并全部 '+rs.length+' 次')}):null;const mg=mkEl('button','btn hmerge',SEL.size>1?'合并所选的 '+SEL.size+' 次':'选择两次或以上即可合并',()=>{const rs=[...SEL].map(j=>finX(K,L[j].a)).filter(Boolean);if(rs.length>1)viewRS(K,avgF(K,rs),'合并结果')});
+  mg.disabled=SEL.size<2;if(ma)box.append(ma);box.append(mg);hl.append(box)}
+const hk=k=>'pt-h-'+k;
+let MERGE=false,VIEW='';
+const hist=k=>{try{return JSON.parse(localStorage.getItem(hk(k))||'[]')}catch(e){return []}};
+const setHist=(k,a)=>{try{localStorage.setItem(hk(k),JSON.stringify(a))}catch(e){}};
+const fin=k=>DEVMODE?devFin(k):finX(k,prog(k));
+function mergedFin(k){const x=prog(k),at=[...hist(k)];if(x&&x.A.every(Boolean))at.push({A:x.A,ids:x.ids||TESTS[k].Q.slice(0,x.A.length).map((_,i)=>i*3)});const rs=at.map(a=>finX(k,a)).filter(Boolean);if(!rs.length)return null;const av=f=>Math.round(rs.reduce((s,v)=>s+f(v),0)/rs.length);if(k==='mbti'){const rows=rs[0].rows.map((r,i)=>[r[0],av(v=>v.rows[i][1])]);return {code:rows.map(([d,p])=>p>=50?d[0]:d[1]).join(''),rows}}return {r:rs[0].r.map(([g],i)=>[g,av(v=>v.r[i][1])])}}
+const FIN=k=>DEVMODE?devFin(k):((MERGE?mergedFin(k):null)||fin(k));
+function archive(k){const x=prog(k);if(x&&x.A.every(Boolean)){const h=hist(k);h.push({A:x.A,ids:x.ids||TESTS[k].Q.slice(0,x.A.length).map((_,i)=>i*3),t:Date.now()});setHist(k,h)}try{localStorage.removeItem(sk(k))}catch(e){}}
+function viewRS(k,f,label){K=k;RS=f.r?{tr:f.r}:{code:f.code,rows:f.rows};VIEW=label;show('result')}
+function askSheet2(t,opts){$('pt').textContent=t;$('po').replaceChildren(...[...opts,['取消',null]].map(([l,f])=>{const b=document.createElement('button');b.innerHTML='<b>'+l+'</b>';b.onclick=()=>{$('pick').hidden=true;if(f)f()};return b}));$('pick').hidden=false}
+const ADJ=['冷静','热烈','温柔','倔强','通透','敏锐','沉稳','明亮','细腻','洒脱','坚韧','清醒','灵动','克制','率真','体贴','果断','从容','深沉','轻盈','炽热','安静','务实','天真','勇敢','谨慎','豁达','执着','温润','锋利','柔软','机敏','憨厚','疏朗','隐忍','热心','冷眼','赤诚','缜密','闲适','跳脱','恬淡','笃定','灵敏','厚重','清朗','耿直','远见','热切','淡然','饱满','利落','温暖','犀利','纯粹','稳重','好奇','自由','慷慨','清澈','明朗','周全','热忱'];
+const NOUN=['守夜人','追光者','拆解者','造梦者','独行者','战略家','守护者','理想家','行动派','探路者','观察者','调和者','织梦人','掌舵人','领航员','园丁','航海家','旅人','匠人','诗人','思想者','疗愈师','猎手','牧羊人','炼金师','守望者','挑战者','引路人','收藏家','解谜者','播种人','修补匠','拾光者','赶路人','沉思者','吹笛人','远行者','谋划者','倾听者','筑梦者','护花人','开拓者','见证者','求索者','逐梦人'];
+function phraseFor(key){let h=7;for(const ch of key)h=(h*31+ch.charCodeAt(0))|0;const id=Math.abs(h)%(ADJ.length*NOUN.length);return ADJ[id%ADJ.length]+'的'+NOUN[Math.floor(id/ADJ.length)]}
+const SYD={
+social:{u:['你比较享受和人在一起，遇到事情也愿意先找人聊一聊','你从和人的相处里获得能量，身边一热闹，精神反而更好'],d:['你偏爱少而深的交往，比起热闹的场合，更愿意和熟悉的人慢慢聊','你需要独处才能把自己充上电，安静下来时思路最清楚'],ua:['开朗','热情外向'],da:['沉稳','安静内敛'],uw:'能很快和人熟络起来',dw:'安静时很会倾听',uo:'看起来很外向，很会和人打成一片',do:'看起来很安静，不太爱表达',uh:'别总把热闹当成一切，偶尔也要给自己留一段安静的时间',dh:'别总把想法留在心里，适时说出来，关系会更近'},
+sn:{u:['你做事习惯从具体的经验出发，对细节记得比较清楚','你相信看得见、摸得着的事实，凡事习惯先看证据'],d:['你会留意事情背后的可能性，常常从一个小细节联想到更远的地方','你习惯看事情背后的规律和意义，脑子里总在想下一步会怎样'],ua:['踏实','务实踏实'],da:['有想象力','富有想象'],uw:'踏实可靠',dw:'总能看到事情的另一种可能',uo:'看起来很务实，说话做事都讲证据',do:'看起来很有想法，不拘泥于眼前',uh:'别因为“没有先例”就错过新的做法',dh:'把想法落到具体的步骤上，才更容易变成现实'},
+tf:{u:['做判断时你会先想想道理是否说得通，比较客观','做判断时你先看逻辑和一致性，说话直接，不喜欢绕圈子'],d:['做判断时你会把人的感受放在心上，说话也比较顾及对方','做判断时你最先考虑的是人的感受和彼此的关系，体贴而有温度'],ua:['客观','理性清醒'],da:['体贴','体贴细腻'],uw:'判断清楚不被情绪带着走',dw:'真正照顾得到身边人的感受',uo:'看起来很冷静，做事很有主见',do:'看起来很温和，很好说话',uh:'表达时也多顾及对方的感受，道理说对了，对方也要听得进去',dh:'在需要的时候也能坦然说“不”，别为了照顾别人而委屈自己'},
+jp:{u:['你偏好有计划的安排，习惯提前把事情想清楚','你做事有计划，喜欢事情尽早定下来，心里才觉得踏实'],d:['你比较灵活，不太喜欢被时间表绑住','你喜欢保留弹性，计划赶不上变化时也能很快适应'],ua:['有计划','有条不紊'],da:['随和','灵活随性'],uw:'说到做到让人放心',dw:'能灵活应对变化',uo:'看起来很可靠，很有条理',do:'看起来很随性，不拘小节',uh:'给变化和意外留一点余地，事情不必每一步都定死',dh:'为重要的事设定截止点，免得拖到最后一刻'},
+open:{u:['你对新的想法和不同的观点比较有兴趣','你好奇心强，喜欢新鲜的事物，也愿意接纳不同的观点'],d:['你比较信任熟悉、被验证过的做法','你更信任已经被验证过的方法，不轻易尝试没把握的新东西'],ua:['开明','好奇开放'],da:['稳健','务实稳健'],uw:'愿意接纳新的想法',dw:'做事踏实不轻易冒进',uh:'别让想法停留在想象里，试着落到具体的一步上',dh:'在合适的时候给新做法一个机会，别因为熟悉而错过'},
+con:{u:['你做事比较有条理，能把事情按时完成','你做事自律，说到做到，对自己的要求不低'],d:['你做事比较随性，有时会靠兴趣和状态推进','你做事不太受规则约束，常常凭状态和兴趣推进'],ua:['有条理','自律可靠'],da:['随性','随性自在'],uw:'做事有始有终',dw:'不把计划看得太死适应力强',uh:'对自己要求太高时，允许自己休息，“够好就行”也是一种好',dh:'重要的事情提前规划一下，会少很多临时的慌乱'},
+agr:{u:['你待人比较体谅，不太喜欢和人起冲突','你待人友善，很愿意替别人着想，身边人都觉得你可靠'],d:['你说话比较直接，有自己的立场','你说话直来直去，有自己的立场，不轻易迁就别人'],ua:['友善','温和体贴'],da:['直接','直率有主见'],uw:'待人真诚体谅',dw:'关键时刻站得住',uo:'看起来很温和，待人很体贴',do:'看起来很有立场，不太好迁就',uh:'别总为了和气而让步，你的需要也值得被说出来',dh:'表达立场时也留意对方的感受，观点会更容易被接受'},
+neu:{u:['你比较容易把事情放在心上，压力大的时候会睡不踏实','你的情绪感受很敏锐，容易为小事担心或紧张'],d:['你的情绪大多比较稳定，遇事能冷静下来','你情绪很稳，遇事能沉得住气，不太容易被小事影响'],ua:['细腻','情绪细腻'],da:['平和','情绪稳定'],uw:'察觉细节和他人情绪的能力很强',dw:'遇事沉得住气',ui:'心里的感受很细，别人的一句话都会放在心上',uh:'压力来的时候，记得照顾好作息，把担心写下来会轻松很多',dh:'情绪稳定是你的底气，也别忽略身边人更细腻的感受'},
+anx:{u:['在感情里你会比较敏感，对方的一个语气都可能让你多想几分','在亲密关系里你很投入，也很在意对方的回应，容易担心被冷落'],d:['你在感情里比较放松，不太需要对方一直确认','你在感情里比较有安全感，相信对方的爱不需要一直确认'],ua:['重感情','感情投入'],da:['安稳','感情安稳'],uw:'很真心地投入关系',dw:'在关系里很有安全感',ui:'心里很在意对方的回应，容易担心被冷落',uh:'对方的反应别让你想太多，直接说出需求，会比猜测更安心',dh:'你的安定感很可贵，也记得让对方感受到你的在意'},
+avo:{u:['感情变得太亲密时，你会下意识想往后退一步','你需要足够的空间，不太习惯轻易向别人袒露脆弱'],d:['你愿意和亲近的人分享心事，也能自然地依靠对方','你愿意向亲近的人敞开心扉，也能自然地依靠对方'],ua:['独立','独立自主'],da:['亲和','愿意依靠'],uw:'有自己的分寸',dw:'能自然地依靠身边的人',ui:'心里需要很多空间，不太愿意让人看到脆弱',uh:'对方靠近时，别本能地后退，可以先分享一件小小的感受',dh:'保持亲近的同时，也别忘了照顾自己的空间'}
+};
+const TRD={
+'依赖型':{h:'在重要的决定上，你习惯先听听身边人的想法，也需要被陪伴和认可',w:'试着从独立做一些小决定开始，相信自己的判断',i:'心里其实很需要别人的认可和陪伴',a:'重视陪伴',l:'习惯自己拿主意很独立'},
+'报复型':{h:'别人伤害过你的事，你会记得很久，心里有一份不轻易放下的公道',w:'把“讨回公道”换成“清楚地划清界线”，怨恨消耗的往往是自己',a:'有原则',l:'心胸开阔很容易放下'},
+'回避型':{h:'你很在意别人怎么看你，宁可退后也不愿冒被拒绝的风险',w:'每周做一件有点怕、但承受得住的小事，慢慢积累被接纳的经验',i:'心里很在意别人的评价',a:'谨慎',l:'在人前很自在不怕被评价'},
+'强迫型':{h:'你对标准和细节要求很高，做事容易较真，也不太容易放下',w:'给一部分事情设定“够好就行”的标准，允许自己真正休息',a:'认真较真',l:'做事不钻牛角尖'},
+'表演型':{h:'你情感表达比较外露，很需要被关注和回应',w:'练习在没有观众的时候，也能肯定自己',i:'心里很希望被注意到',a:'有感染力',l:'情绪平和不靠表现来吸引注意'},
+'自恋型':{h:'你有较强的自我期待，希望自己的成绩和才华被看见',w:'别把别人的成功看成威胁，真诚的欣赏会让关系更稳',i:'心里很渴望被看见',a:'自信',l:'真心欣赏别人的成功'},
+'多疑型':{h:'你警觉性高，不轻易把信任交出去，别人的话常会被你多想一层',w:'把猜测拿去求证，别让一句无心的话在心里放大',i:'心里比较警觉，不轻易相信别人',a:'警觉',l:'愿意相信别人'},
+'情绪波动型':{h:'你的情绪起伏比较大，感受强烈而细腻，对人的态度有时会忽冷忽热',w:'规律作息、记录情绪，会让起伏平缓一些',i:'内心的起伏比外表大得多',a:'感受强烈',l:'情绪相当稳定让人安心'},
+'疏离型':{h:'你偏爱独处，情感比较内敛，对亲密关系的热情不算高',w:'留意别因为习惯了距离，错过能滋养你的联结',a:'独立内敛',l:'很看重身边的人'},
+'奇异型':{h:'你的想象力和直觉很独特，常会对巧合和细节赋予自己的解读',w:'如果这些体验让你困扰，可以和专业人士聊聊',a:'想象力丰富',l:'想法务实贴近现实'},
+'反社会型':{h:'你不太受规则束缚，遇事容易凭冲动行事，喜欢刺激',w:'冲动之前给自己多一点缓冲，信任需要时间积累',a:'敢冒险',l:'遵守规则做事讲究后果'}
+};
+const DKD={'权谋':{h:'你很会观察局势和人心，做事讲究策略和分寸',w:'策略用在工作上很有效，但别让它压过了真诚',s:'看人看事很准'},'自恋':{h:'你对自己有较高的期待，也希望自己的价值被看见',w:'多留意他人的贡献，关系会更稳'},'冷酷':{h:'遇事比较冷静抽离，做决定时很果断，不太被情绪牵着走',w:'做决定前多问一句，这件事对被影响的人意味着什么'},'施虐':{h:'你好胜心强，在竞争里不太愿意示弱',w:'竞争时留意玩笑的分寸，别让它真的伤到别人'}};
+function portrait(V){
+  const M=V.mbti,B=V.bf,AT_=V.at,DK_=V.dk,TRt=V.trait;
+  const mp=M?M.rows.map(r=>r[1]):[],bp=B?B.r.map(r=>r[1]):[],ap=AT_?AT_.r.map(r=>r[1]):[];
+  const dk=DK_?Object.fromEntries(DK_.r.map(([x,q])=>[x[0],q])):{};
+  const tr=TRt?Object.fromEntries(TRt.r.map(([x,q])=>[x[0],q])):{};
+  const JN=(a,l='和')=>a.length<2?a.join(''):a.slice(0,-1).join('、')+l+a[a.length-1];
+  const sv=q=>Math.abs(q-50);
+  const side=(e,f)=>e.p>=50?e['u'+f]:e['d'+f];
+  const arr=(e,f)=>{const a=side(e,f);return a?a[e.s>=22?1:0]:null};
+  const one=(e,f)=>side(e,f)||null;
+  const ents=[];
+  const add=(q,key,o)=>{if(q==null||isNaN(q))return;ents.push(Object.assign({key,p:q,s:sv(q)},o))};
+  add(M?mp[0]:(B?bp[2]:null),'social',SYD.social);
+  if(M){add(mp[1],'sn',SYD.sn);add(mp[2],'tf',SYD.tf);add(mp[3],'jp',SYD.jp)}
+  if(B){add(bp[0],'open',SYD.open);add(bp[1],'con',SYD.con);add(bp[3],'agr',SYD.agr);add(bp[4],'neu',SYD.neu)}
+  if(AT_){add(ap[0],'anx',SYD.anx);add(ap[1],'avo',SYD.avo)}
+  const sorted=ents.filter(e=>e.s>=10).sort((a,b)=>b.s-a.s);
+  const get=k=>sorted.find(e=>e.key===k);
+  const trHi=Object.keys(tr).filter(k=>tr[k]>=60).sort((a,b)=>tr[b]-tr[a]);
+  const trLo=Object.keys(tr).filter(k=>tr[k]<=40).sort((a,b)=>tr[a]-tr[b]);
+  const dkHi=k=>dk[k]!==undefined&&dk[k]>=60;
+  const adjs=[...sorted.map(e=>arr(e,'a')),...trHi.map(k=>TRD[k].a)].filter(Boolean).slice(0,3);
+  const intro=adjs.length?'从整体看，你是一个'+JN(adjs)+'的人。':'从整体看，你在多数维度上都比较均衡，会随情境灵活调整。';
+  const innerList=[...sorted.filter(e=>e.p>=50&&e.ui).map(e=>e.ui),...trHi.filter(k=>TRD[k].i).map(k=>TRD[k].i)];
+  const outerE=sorted.find(e=>one(e,'o'));
+  const overview=(outerE&&innerList.length)?'表面上'+one(outerE,'o')+'，但'+innerList[0]+'。':'';
+  const e0=k=>ents.find(e=>e.key===k),hi=k=>{const e=e0(k);return !!e&&e.p>=60},lo=k=>{const e=e0(k);return !!e&&e.p<=40},tH=k=>trHi.includes(k);
+  const sec=(h,t)=>t?'<p><b>'+h+'</b><br>'+t+'</p>':'',P=k=>{const e=get(k);return e?arr(e,'')+'。':''};
+  const sE=e0('sn'),tE=e0('tf'),TM={NT:'你的思维以分析和构想见长，习惯用逻辑与模型理解世界。',NF:'你的思维以意义和价值为核心，习惯从人和可能性出发理解世界。',ST:'你的思维以事实和效率为核心，习惯用经验和规则处理问题。',SF:'你的思维以具体的人与责任为核心，习惯用照顾和务实的方式处理问题。'};
+  let c1=(sE&&tE&&sE.s>=8&&tE.s>=8)?TM[(sE.p>=50?'S':'N')+(tE.p>=50?'T':'F')]:'';
+  c1+=['sn','tf','jp','open','con'].map(P).join('');if(dkHi('权谋'))c1+=DKD['权谋'].h+'。';if(dkHi('冷酷'))c1+=DKD['冷酷'].h+'。';
+  const an=get('anx'),av=get('avo');let c2=P('social')+P('agr');
+  if(!(an&&av&&(an.p>=50)===(av.p>=50)))c2+=P('anx')+P('avo');
+  ['依赖型','回避型','疏离型','表演型','自恋型'].filter(tH).slice(0,2).forEach(k=>c2+=TRD[k].h+'。');if(dkHi('施虐'))c2+=DKD['施虐'].h+'。';
+  let c3=P('neu');['情绪波动型','多疑型','强迫型','报复型','奇异型','反社会型'].filter(tH).slice(0,2).forEach(k=>c3+=TRD[k].h+'。');if(dkHi('自恋'))c3+=DKD['自恋'].h+'。';
+  const IX=[
+   [hi('anx')&&hi('avo'),'你既渴望亲近，又怕受伤，关系里常出现“想靠近又想退开”的拉扯。','把触发不安的场景记下来，关系平稳时向对方说明自己的感受。'],
+   [lo('anx')&&lo('avo'),'你在亲密关系里既能靠近又保有自我，遇到分歧倾向直接沟通。','继续保持坦诚，也留意对方的节奏。'],
+   [hi('neu')&&hi('con'),'你对自己要求高，又容易把压力放在心里，常常“做得很好却觉得不够好”。','给自己设一条“够好就行”的线，并留出固定的放松时间。'],
+   [hi('neu')&&lo('social'),'你的情绪大多在内部消化，外人很难看出你其实感受很深。','找一个信得过的人，定期说说真实的感受。'],
+   [hi('open')&&lo('con'),'点子多、热情足，但把想法落成成果需要更多外部节奏。','把大想法拆成小步，并给每一步设截止日期。'],
+   [hi('open')&&hi('con'),'你既有想象力又有执行力，擅长把新想法一步步做成。','除了推进目标，也留出一些没有目的的探索时间。'],
+   [hi('tf')&&lo('agr'),'你说话直接、立场清晰，容易被误读为冷淡或强势。','先肯定再指出问题，对方更容易听进去。'],
+   [lo('tf')&&hi('agr')&&hi('anx'),'你体贴又在意关系，容易为了维持和气而压下自己的需要。','练习提出一个小小的请求，看看关系并不会因此破裂。'],
+   [hi('avo')&&lo('social'),'你偏爱独处，也不习惯依赖别人，容易把事情都自己扛。','从分享一件小事开始，练习让别人靠近。'],
+   [lo('neu')&&hi('con'),'你情绪稳定又自律，是让身边人放心的那一个。','别因为一直很稳，就忘了自己也需要被照顾。'],
+   [dkHi('自恋')&&hi('neu'),'外表自信，内心对评价很敏感，一句批评会在心里停留很久。','把批评和“我这个人”分开，只对事不对人。'],
+   [tH('多疑型')&&hi('avo'),'警觉加上保持距离，让你很难放松地信任别人，也让别人难以靠近。','把猜测拿去求证，先在小范围里交出信任。'],
+   [hi('social')&&hi('agr'),'你热情又温和，天然是人群里的连接者，朋友多、口碑好。','留意别因为照顾所有人而耗光自己的精力。'],
+   [lo('social')&&lo('neu'),'你安静又沉稳，在复杂环境里能保持独立而冷静的判断。','偶尔主动联络身边的人，别让别人误以为你不需要联结。'],
+   [hi('con')&&lo('agr'),'你标准高、立场硬，目标感很强，但合作中容易显得苛刻。','提要求时说明理由，并认可别人的付出。'],
+   [lo('con')&&hi('social'),'你随性又爱热闹，临场发挥好，但答应的事多了容易兑现不过来。','少答应一件事，把答应的事写进日程。'],
+   [hi('open')&&hi('neu'),'你想象力丰富又感受细腻，创造力强，也容易把可能的风险想得过多。','把担心写下来，区分“可控”与“不可控”。'],
+   [lo('open')&&lo('social'),'你偏爱熟悉的人和方式，生活稳定、边界清晰。','每月尝试一件新事，避免舒适圈越缩越小。'],
+   [hi('anx')&&hi('neu'),'关系里的不确定会被你的敏感放大，对方一个语气就可能引发连锁担忧。','先向对方确认事实，再决定如何感受。'],
+   [tH('强迫型')&&hi('neu'),'高标准叠加高敏感，容易陷入反复检查与自责。','设定“完成即止”的时点，刻意留出不完美的空间。'],
+   [dkHi('权谋')&&hi('con'),'你既有策略又有执行力，在竞争环境里很有优势。','把一部分筹码摊开，用透明换长期信任。'],
+   [tH('情绪波动型')&&hi('anx'),'强烈的情绪加上对关系的不安，使关系容易忽冷忽热。','情绪高峰时先等二十分钟，再做关系上的决定。']
+   ,[hi('social')&&hi('open'),'你好奇又爱交流，常带着新鲜想法接近别人，容易成为圈子里的连接者。','把想法沉淀成深入的合作，而不只停留在热闹。'],
+   [lo('con')&&hi('neu'),'你自律不强又容易焦虑，拖延后会更自责，形成“拖延、愧疚、更难开始”的循环。','把任务切到十分钟就能开始的大小，先做再评价。'],
+   [hi('agr')&&lo('social'),'你安静而善良，关心人却不善表达，别人未必知道你的好意。','用一句具体的话，把关心说出口。'],
+   [lo('agr')&&hi('neu'),'你立场硬而内心敏感，强硬的外表下其实很在意别人怎么看你。','把“被攻击”和“被不同意”区分开。'],
+   [hi('tf')&&hi('con'),'你重逻辑又重秩序，可靠、效率高，但容易忽略过程中的人情温度。','推进事情时，留一句话给对方的感受。'],
+   [lo('tf')&&hi('open'),'你重感受又富想象，容易被意义、艺术和理想打动，内心世界丰富。','给理想配一个具体而可执行的第一步。'],
+   [hi('avo')&&hi('neu'),'你既敏感又习惯独自消化，情绪的负担常常无人分担。','选一个安全的对象，说出一件真实的小烦恼。'],
+   [lo('anx')&&hi('social'),'你自在地走进关系，也容易让别人感到被接纳。','对更慢热的人，给出等待的耐心。']
+  ].filter(x=>x[0]).slice(0,7);
+  const st=[];sorted.forEach(e=>{const w=one(e,'w');if(w&&st.length<3)st.push(w)});
+  if(dkHi('权谋')&&st.length<3)st.push(DKD['权谋'].s);trLo.forEach(k=>{if(st.length<3)st.push(TRD[k].l)});
+  const wt=[];sorted.forEach(e=>{const w=one(e,'h');if(w&&wt.length<3)wt.push(w)});
+  trHi.forEach(k=>{if(TRD[k].w&&wt.length<3)wt.push(TRD[k].w)});
+  Object.keys(DKD).forEach(k=>{if(DKD[k].w&&dkHi(k)&&wt.length<3)wt.push(DKD[k].w)});
+  const xv=[],xm=[];if(M&&B)[['外向与内向',M.rows[0][1],B.r[2][1]],['计划与随性',M.rows[3][1],B.r[1][1]],['想象与务实',100-M.rows[1][1],B.r[0][1]]].forEach(([n,a,b])=>{if(Math.abs(a-50)>=8&&Math.abs(b-50)>=8)((a-50)*(b-50)>0?xv:xm).push(n)});
+  const xc='本画像整合了 '+Object.keys(V).length+' 个测试'+(DEVMODE?'（参数来自开发者设定）':'')+'。'+(xv.length?'在'+JN(xv)+'上，16 型与大五方向一致，这部分结论更可靠。':'')+(xm.length?'在'+JN(xm)+'上，两个测试方向不一致，更像随情境切换，不宜下定论。':'');
+  const f2=sorted.filter(e=>STR[e.key]).slice(0,2),fs=e=>STR[e.key][e.p>=50?0:1],fl=e=>SL[e.key][e.p>=50?0:1];
+  const fm=f2.length?'若以心理学的角度概括：你的人格主轴是“'+f2.map(fl).join('”与“')+'”。'+f2.map(e=>fs(e)[0]).join('；同时，')+'。你更深层的心理需要是：'+f2.map(e=>fs(e)[1]).join('，以及')+'。':'';
+  const cp=comp(V),p=[sec('画像依据',cp.basis),sec('心理学概括',fm),sec('认知与决策',c1),sec('人际与关系',c2),sec('情绪与压力',c3),sec('特质之间的相互作用',IX.map(x=>x[1]).join('')),
+    st.length?sec('你的优点','你最值得珍惜的地方，在于'+JN(st)+'。'):'',sec('需要留意',wt.map(w=>w+'。').join('')),sec('成长方向',IX.slice(0,3).map(x=>x[2]).join('')),sec('可信度',xc)].filter(Boolean);
+  return {title:cp.name,tags:cp.tags,desc:intro+overview,paras:p};
+}
+function SY(){
+  const ks=Object.keys(TESTS),V={};ks.forEach(k=>{const v=FIN(k);if(v)V[k]=v});
+  const m=Object.keys(V).length,c=cmp();
+  if(!m)return ['综合画像','还没有完成的测试','先完成一个测试，这里会生成你的画像。',ks.map(k=>'<div class=dim><div class=lab><span>'+TESTS[k].n+'</span><span>未完成</span></div></div>').join(''),'<p>完整度 '+c.p+'%。选一个测试开始，每完成一个，画像就会更完整。</p>','综合画像由规则根据你的作答自动生成，仅供自我了解和娱乐，不是临床诊断。'];
+  const q=portrait(V),p=q.paras.slice();try{INT(V).forEach(x=>p.push(x))}catch(e){}try{p.unshift(decompHTML(V))}catch(e){}
+  const miss=ks.filter(k=>!V[k]).map(k=>TESTS[k].n);
+  if(miss.length)p.push('<p>还没做的有：'+miss.join('、')+'。补上它们，我能看到你在更多方面的样子。</p>');
+  p.push('<p>'+(DEVMODE?'开发者模式已开启：全部测试按你设定的参数计算，完整度 100%。':c.p<100?'目前完整度 '+c.p+'%（'+c.a+' / '+c.t+' 题）。剩下的题可以继续作答，也能追加到 100 题，画像会描得更细。':'全部题目都已作答，这是目前最完整的版本。')+'</p>');
+  p.push('<p>这份画像来自你的自我报告，描述的是倾向，不是定论，仅供自我了解和娱乐，不是临床诊断。</p>');
+  if(!DEVMODE&&ks.some(k=>hist(k).length))p.push('<p><button class=link id=mg>'+(MERGE?'查看单次结果':'合并所有次数')+'</button></p>');
+  p.push('<p><button class=btn id=ai>让 AI 为我写专属分析与方案</button></p>');
+  const rows=ks.map(k=>{const v=V[k],t=v?origLabel(k,v):'未完成';return '<div class=dim><div class=lab><span>'+TESTS[k].n+'</span><span>'+(v?'<b>'+t+'</b>':t)+'</span></div></div>'}).join('');
+  return [q.title,q.tags,q.desc,rows,p.join(''),'综合画像由规则根据你的作答自动生成，仅供自我了解和娱乐，不是临床诊断。'];
+}
+function origLabel(k,fv){if(!fv)return '';if(k==='mbti')return fv.code+' '+T[fv.code][0];const r=fv.r||fv.tr;if(k==='trait')return [...r].sort((x,y)=>y[1]-x[1])[0][0][0];return TESTS[k].R(r)[0]}
+function labOf(k){const v=fin(k);return v?origLabel(k,v):'查看结果'}
+const LX={
+social:[['开朗','热烈','炽热'],['点灯人','聚光者','破冰者'],['安静','沉静','深潜'],['独行者','守夜人','听雨人']],
+open:[['好奇','奇想','奔放'],['探索者','造梦者','解谜者'],['务实','稳健','持重'],['匠人','守望者','筑路人']],
+tf:[['清醒','理性','冷峻'],['拆解者','推演者','裁量者'],['体贴','柔软','悲悯'],['倾听者','共情者','摆渡人']],
+con:[['自律','严谨','苛己'],['执行官','筹划者','掌舵人'],['松弛','洒脱','不拘'],['漫游者','即兴者','逐风人']],
+agr:[['温和','宽厚','慷慨'],['调和者','园丁','牵手人'],['直率','锋利','刚硬'],['挑战者','直言者','执剑人']],
+neu:[['细腻','敏感','忧思'],['感应者','听风人','夜行人'],['平和','沉稳','坚如磐石'],['定盘人','压舱石','持灯人']],
+anx:[['重情','牵挂','深情难舍'],['守候者','牵挂人','等灯人'],['安稳','笃定','不惊'],['同行者','安定者','晴天人']],
+avo:[['独立','自守','设防'],['守界人','独坐者','远行者'],['亲和','坦诚','敞开'],['同路人','倾诉者','知己']]};
+const TX={'依赖型':[['恋伴','倚靠','全心托付'],['陪伴者','同行人']],'报复型':[['有棱角','刚烈','恩怨分明'],['执秤人','记事人']],'回避型':[['谨慎','慢热','避锋'],['观望者','藏锋者']],'强迫型':[['较真','精益','求全'],['校对者','雕琢者']],'表演型':[['生动','戏剧','璀璨'],['说书人','舞者']],'自恋型':[['自信','锋芒','熠熠'],['领跑者','野心家']],'多疑型':[['警觉','审慎','如履薄冰'],['哨兵','侦察兵']],'情绪波动型':[['浓烈','起伏','潮汐般'],['弄潮者','赤子']],'疏离型':[['疏离','超然','孤高'],['旁观者','隐者']],'奇异型':[['独特','奇异','通灵般'],['异乡人','观象者']],'反社会型':[['不羁','叛逆','桀骜'],['破局者','逆行者']]};
+const DX={'权谋':[['精明','深谋','算无遗策'],['谋士','棋手']],'自恋':[['自信','骄傲','睥睨'],['主理人','登顶者']],'冷酷':[['冷静','冷峻','冷硬'],['冷面手','刀锋']],'施虐':[['好胜','争锋','咄咄逼人'],['辩手','角斗士']]};
+const STR={social:[['压力下你会更想靠人群和行动来排解，独处太久反而烦躁','被看见、被回应，以及有来有往的互动'],['压力下你会先退回自己的空间，用独处消化，别人可能察觉不到你的难处','不被打扰的恢复时间，以及少数能真正理解你的人']],
+open:[['压力下你会用新点子和新刺激转移注意，容易同时开太多线','自由探索的空间和有意义的目标'],['压力下你会更依赖熟悉的做法和既有秩序，对变动较抗拒','稳定的环境和清晰、可预期的安排']],
+tf:[['压力下你会更偏向分析与切割问题，把情绪放到一边，容易显得冷','被尊重的专业判断，以及公平清晰的规则'],['压力下你更容易被他人的情绪牵动，把问题揽到自己身上','被理解、被善待，以及和谐的关系氛围']],
+con:[['压力下你会靠加码控制来应对，对自己和他人都更严格','有序、可掌控的节奏，以及完成事情带来的确定感'],['压力下你会拖延或回避，等到最后一刻才被迫启动','自主、有弹性的空间，以及不被规则捆住的感觉']],
+agr:[['压力下你会先顾及别人，压下自己的不满，直到积累到爆发点','被善意对待，也被允许表达自己的需求'],['压力下你会更直接甚至强硬，用立场保护自己','被尊重的边界，以及不被利用的安全感']],
+neu:[['压力下你的担忧和自责会放大，睡眠与身体先出现信号','情绪上的安全感，以及可以放心倾诉的对象'],['压力下你仍能保持冷静，但可能忽略自己积累的疲惫','被认可的可靠，以及偶尔被照顾的机会']],
+anx:[['关系出现不确定时，你会反复确认、过度解读，试图抓住确定性','稳定而一致的回应，以及“我不会被丢下”的确信'],['关系紧张时你能保持镇定，但有时对对方的不安不够敏感','平等、互相信任的亲密']],
+avo:[['关系压力大时你会退后、切断沟通，用距离保护自己','自主的空间，以及不被控制的亲近'],['压力下你会主动靠近亲近的人，需要时能开口求助','可靠的陪伴和坦诚的沟通']]};
+const SL={social:['外向','内向'],open:['开放想象','务实稳健'],tf:['理性','感性'],con:['自律','随性'],agr:['宜人','直率'],neu:['情绪敏感','情绪稳定'],anx:['依恋焦虑','关系安稳'],avo:['亲密回避','亲近开放']};
+function sigs(V){const M=V.mbti,B=V.bf,A_=V.at,D_=V.dk,T_=V.trait,S=[],P=(x,i)=>x&&!(x.na&&x.na.includes(i))?(x.rows?x.rows[i][1]:x.r[i][1]):null,N=v=>v==null?null:100-v,sr=(m,b)=>[m&&M&&'16 型',b&&B&&'大五'].filter(Boolean).join('、');
+  const av=a=>{a=a.filter(x=>typeof x==='number'&&!isNaN(x));return a.length?a.reduce((s,x)=>s+x,0)/a.length:null};
+  const add=(k,p,src)=>{if(p!=null)S.push({k,v:p-50,src})};
+  add('social',av([P(M,0),P(B,2)]),sr(1,1));add('open',av([N(P(M,1)),P(B,0)]),sr(1,1));
+  add('tf',av([P(M,2)]),'16 型');add('con',av([P(M,3),P(B,1)]),sr(1,1));
+  if(B){add('agr',P(B,3),'大五');add('neu',P(B,4),'大五')}
+  if(A_){add('anx',P(A_,0),'依恋');add('avo',P(A_,1),'依恋')}
+  if(T_)T_.r.forEach(([x,p])=>{if(p>=58)S.push({k:'t:'+x[0],v:p-50,n:x[0],src:'特质倾向'})});
+  if(D_)D_.r.forEach(([x,p])=>{if(p>=58)S.push({k:'d:'+x[0],v:p-50,n:x[0],src:'黑暗人格'})});
+  return S}
+function bank(s){const k=s.k;if(k.startsWith('t:'))return {a:TX[k.slice(2)][0],r:TX[k.slice(2)][1]};if(k.startsWith('d:'))return {a:DX[k.slice(2)][0],r:DX[k.slice(2)][1]};const L=LX[k];return s.v>0?{a:L[0],r:L[1]}:{a:L[2],r:L[3]}}
+function INT(V){
+  const S=sigs(V),g=k=>{const x=S.find(y=>y.k===k);return x?x.v:0},has=k=>S.some(x=>x.k===k),h=k=>g(k)>=10,l=k=>g(k)<=-10,tH=n=>has('t:'+n);
+  const sc=(t,b)=>b?'<p><b>'+t+'</b><br>'+b+'</p>':'';
+  const core=['social','open','con','tf','agr','neu','anx','avo'].filter(has).sort((a,b)=>Math.abs(g(b))-Math.abs(g(a)));
+  if(!core.length)return [];
+  const ph={'social+':'偏外向，能量多来自与人的互动，想法常在交谈中成形','social-':'偏内向，能量多来自独处与深度交流，习惯想清楚再行动','open+':'好奇心强，对新观念和可能性很开放，容易被意义与想象吸引','open-':'务实稳健，更信任已被验证的经验与具体事实','tf+':'判断时偏重逻辑与客观标准，倾向就事论事','tf-':'判断时偏重人的感受与关系的和谐，对他人的情绪很敏锐','con+':'自律有序，重视计划、责任与完成度','con-':'灵活随性，偏好保留选项，对规则和时限的约束比较敏感','agr+':'待人温和，重视合作，愿意为他人的感受让步','agr-':'待人直接，重视立场与边界，不轻易迁就','neu+':'情绪体验细腻而强烈，对压力和不确定性较为敏感','neu-':'情绪稳定，压力下恢复较快，不容易被小事牵动','anx+':'在亲密关系里，对“是否被回应、被需要”格外敏感','anx-':'在关系里有较稳的安全感，不需要持续的确认','avo+':'亲近时倾向保持距离，珍视自主，不习惯依赖别人','avo-':'能自在地靠近他人，需要时也愿意开口求助'};
+  const top=core.slice(0,3),top2=core.slice(0,2);
+  const LOOPS=[[h('neu')&&h('con'),'自我苛责','“标准更高、更用力、更疲惫、更自责”的循环：你越想做好，就越难允许自己松一口气。'],[h('anx'),'反复确认','“不安、确认、短暂安心、更依赖确认”的循环：每次确认都暂时缓解了不安，却让你更难靠自己安顿情绪。'],[l('con')&&h('neu'),'拖延与愧疚','“拖延、愧疚、更难开始”的循环：情绪消耗了启动任务所需要的精力。'],[h('avo'),'退后与孤立','“压力、退后、独自承担、更难求助”的循环：距离能保护你，也让别人没有机会支持你。'],[h('neu')&&h('open'),'反刍与预想','“想象风险、反复推演、更焦虑”的循环：丰富的想象力在压力下，会变成对最坏情况的预演。'],[h('agr')&&(h('anx')||h('neu')),'压抑与积累','“迁就、压下需要、积累委屈、突然爆发或疏远”的循环：温和的外表下，真实的需要可能长期没有被说出口。'],[tH('报复型')||tH('多疑型'),'解读为恶意','“把模糊的信号解读为恶意、提高戒备、关系更紧张”的循环：警觉保护了你，也可能让你错过善意。'],[tH('回避型'),'回避与缩小','“害怕被评价、回避、机会变少、更没把握”的循环：每一次退后，都在强化“我应付不来”的判断。'],[tH('情绪波动型'),'情绪高峰时做决定','“情绪高峰、冲动的关系决定、事后后悔”的循环：强烈的感受来得很快，决定最好比感受慢一点。'],[h('social')&&l('con'),'承诺过多','“答应得多、兑现不过来、愧疚”的循环：热情让你说“好”很容易，兑现才是成本。']].filter(x=>x[0]);
+  const PROT=[[l('neu'),'情绪稳定，压力下恢复较快'],[h('con'),'自律与责任感，让你能把事情做成'],[h('agr'),'温和与合作的能力，让你容易被人信任'],[h('social')||h('open'),'对人与新事物的开放，是你获得支持和灵感的渠道'],[l('anx')||l('avo'),'在关系里较有安全感，能给也能接受'],[h('tf'),'清晰的分析与判断力'],[l('tf'),'对他人感受的敏锐，使你善于建立深层的联结'],[l('agr'),'坦率与边界感，让你不容易被人利用']].filter(x=>x[0]).map(x=>x[1]);
+  if(PROT.length<3)PROT.push('愿意认真了解自己，这本身就是重要的保护因素');
+  const RQ=[[h('anx'),'当对方回复变慢时，你的第一个念头是什么？那个念头有哪些证据？'],[h('avo'),'上一次你需要帮助却没有开口，是什么让你觉得“还是自己来”？'],[h('neu'),'压力最大的时候，你的身体最先给出什么信号？你通常怎么回应它？'],[h('con'),'如果把标准降低 10%，你最担心发生的是什么？它发生的可能性有多大？'],[l('con'),'有哪些事你一直想做却没开始？卡住你的是任务本身，还是开始时的不适感？'],[h('agr'),'上一次你表达不满或说“不”，之后发生了什么？比你预想的更糟吗？'],[l('agr'),'别人听到你直接的意见时，通常是什么反应？你希望对方感受到的是什么？'],[h('social'),'一个人待着的时候，你的状态怎么样？你喜欢那样的自己吗？'],[l('social'),'有哪些人是你想多联系、却一直没联系的？'],[h('open'),'你的想法里，哪一个值得现在就迈出最小的一步？'],[l('open'),'上一次尝试新事物时，你的感受是什么？有哪一部分其实还不错？']].filter(x=>x[0]).map(x=>x[1]);
+  if(!RQ.length)RQ.push('最近一个月里，哪件事让你觉得“这很像我”？为什么？');
+  const PR=[[h('neu'),'情绪命名与呼吸：感到被淹没时，先用一句话命名情绪（“我现在很焦虑”），再做 4 秒吸气、6 秒呼气，重复一分钟。'],[h('anx'),'延迟确认：想发消息求确认时，先等 20 分钟，写下“事实”和“我的解读”两栏，再决定要不要发。'],[h('avo'),'小额求助：每周向一个可信的人提一个很小的请求，或分享一件小烦恼，练习“被支持”的体验。'],[h('con')&&h('neu'),'设置“够好线”：给一项任务预先定好完成标准和停止时间，到点收工，并记录结果比想象中差多少。'],[l('con'),'十分钟启动法：把任务切成十分钟就能开始的一小步，只承诺开始，不承诺做完。'],[h('agr'),'表达需求：用“事实、感受、请求”的句式说一次需要，例如“这周我连续加班有点累，周末能不能帮我分担一件？”'],[l('agr'),'先肯定再提问题：提意见前，先指出对方做得好的一个具体点，再说你的担忧和建议。'],[tH('回避型'),'阶梯式练习：列一张从“稍有不安”到“很不安”的社交清单，每周完成一项最低等级的，并记录实际结果。'],[tH('强迫型'),'允许不完美：每周故意留一处小瑕疵不去修改，观察焦虑如何自行下降。'],[tH('情绪波动型'),'二十分钟规则：情绪最强烈时，先暂停二十分钟，再做任何关系上的决定。']].filter(x=>x[0]).map(x=>x[1]);
+  if(!PR.length)PR.push('每周一次十分钟的自我回顾：这周什么在消耗我，什么在滋养我。');
+  const ex=S.filter(x=>x.k[1]===':').sort((a,b)=>b.v-a.v).slice(0,2);
+  const lb=k=>SL[k][g(k)>0?0:1],out=[];INX={ph,LOOPS,PROT,RQ,PR,top,ex,g,lb};
+  out.push(sc('个案概念化','如果以咨询师的视角把你的作答放在一起，我会这样理解你：'+top.map(k=>ph[k+(g(k)>0?'+':'-')]).join('；')+'。这是一个有待验证的工作假设，而不是对你的定论。'));
+  if(ex.length)out.push(sc('值得留意的倾向',ex.map(x=>'“'+x.n+'”（'+(50+Math.round(x.v))+'%）').join('、')+'较为突出。倾向不等于障碍，它多半是你长期形成的一套应对方式，在合适的情境里甚至是资源；只有当它变得僵化、并开始影响生活时，才需要调整。'));
+  out.push(sc('素质因素','气质上最突出的是“'+top2.map(lb).join('”与“')+'”。这类倾向形成较早、相对稳定，所以重点不在于改变它，而在于了解它如何影响你的选择。'));
+  out.push(sc('维持因素',LOOPS.length?LOOPS.slice(0,2).map(x=>x[2]).join(''):'目前没有看到明显的恶性循环，主要任务是保持你已有的节奏，并留出恢复的时间。'));
+  out.push(sc('保护因素','你可以依靠的资源：'+PROT.slice(0,3).join('；')+'。'));
+  out.push(sc('值得自问的问题',RQ.slice(0,2).map((x,i)=>(i+1)+'. '+x).join('<br>')));
+  out.push(sc('建议的练习',PR.slice(0,3).map((x,i)=>(i+1)+'. '+x).join('<br>')));
+  out.push(sc('一句话总结','你更像是在“'+lb(top2[0])+'”与“'+(top2[1]?lb(top2[1]):'自我照顾')+'”之间寻找平衡的人：最大的资源是'+PROT[0]+'；最值得照顾的是'+(LOOPS.length?LOOPS[0][1]:'给自己留出恢复的时间')+'。'));
+  if(g('neu')>=20||g('t:情绪波动型')>=15)out.push(sc('提醒','如果这些感受持续两周以上，并影响睡眠、饮食、工作或关系，建议尽早联系专业的心理咨询师或精神科医生。如果你有伤害自己的念头，请立即联系当地的紧急电话，或身边可信任的人。'));
+  return out}
+function comp(V){
+  const S=sigs(V).filter(s=>Math.abs(s.v)>=8).sort((a,b)=>Math.abs(b.v)-Math.abs(a.v));
+  if(!S.length)return {name:'均衡而从容的行路人',tags:'各维度都接近中间',basis:'没有哪一项明显偏离中间，说明你会随情境灵活切换。'};
+  const lv=s=>{const a=Math.abs(s.v);return a<14?0:a<26?1:2},w=s=>bank(s).a[lv(s)];
+  const basis=S.slice(0,6).map(s=>(s.n||SL[s.k][s.v>0?0:1])+' '+(50+Math.abs(Math.round(s.v)))+'%（'+s.src+'）').join(' · ');
+  const a1=w(S[0]),s2=S.slice(1).find(s=>w(s)[0]!==a1[0]),s3=S.filter(s=>s!==S[0]&&s!==s2).find(s=>w(s)[0]!==a1[0]&&(!s2||w(s)[0]!==w(s2)[0]));
+  let h=7;for(const c of S.map(s=>s.k+Math.round(s.v/8)).join('|'))h=(h*31+c.charCodeAt(0))|0;
+  const pool=[...new Set(S.slice(0,4).flatMap(s=>bank(s).r))];
+  const name=a1+(s2?'而'+w(s2):'')+(s3&&Math.abs(s3.v)>=10?'、'+['略带','兼具','深含'][lv(s3)]+w(s3):'')+'的'+pool[Math.abs(h)%pool.length];
+  return {name,tags:S.slice(0,5).map(w).join(' · '),basis}}
+const compName=V=>comp(V).name;
+function origParts(K0,F){
+  if(K0==='all')return SY();
+  const w=(on,x)=>on?"<b>"+x+"</b>":x;
+  if(K0==='mbti'){const rows=F.rows,code=F.code;
+    const h=rows.map(([x,p])=>'<div class="dim"><div class="lab"><span>'+w(p>=50,x[2]+" "+x[0]+" "+p+"%")+'</span><span>'+w(p<50,(100-p)+"% "+x[3]+" "+x[1])+'</span></div><div class="track"><i data-w="'+p+'"></i></div></div>').join("");
+    const a=rows.map(([x,p])=>{const f=p>=50,q=f?p:100-p,L=f?x[0]:x[1];return "<p><b>"+(f?x[2]:x[3])+" "+L+"，"+lv(q)+"（"+q+"%）</b><br>"+(q<53?"这一维度你接近中间，会随情境在两种风格间切换。":PO[L])+"</p>"}).join("")+rel();
+    return [code,T[code][0],T[code][1],h,a,"类型只描述偏好倾向，不代表能力，也不是定论。仅供娱乐和自我了解。"]}
+  if(K0==='trait'){const r=[...(F.tr||F.r)].sort((x,y)=>y[1]-x[1]),t=r[0];
+    const h=r.map(([x,p])=>'<div class="dim"><div class="lab"><span>'+w(p>=55,x[0])+'</span><span>'+p+"% · "+tl(p)+'</span></div><div class="track"><i data-w="'+p+'"></i></div></div>').join("");
+    const more=r.slice(1,3).filter(x=>x[1]>=55);const a=(t[1]<55?"<p>没有哪一项特别突出，整体比较均衡。</p>":more.length?more.map(x=>"<p><b>另外，"+x[0][0]+"（"+x[1]+"%）</b><br>"+x[0][1]+"</p>").join(""):"<p>其余几项都不突出，主要的倾向集中在上面这一项。</p>")+rel();
+    return [t[0][0],tl(t[1])+"，"+t[1]+"%",t[0][1],h,a,"这是自我了解用的倾向筛查，不是临床诊断。如果这些倾向正明显影响你的生活，建议和专业的心理咨询师聊聊。"]}
+  const R=TESTS[K0].R(F.r||F.tr);const plain=String(R[4]).replace(/<[^>]+>/g,'').trim();return [R[0],R[1],R[2],R[3],plain?R[4]:'<p>其余几项都不突出，你的倾向主要集中在上面这一项。</p>',R[5]];
+}
+function openPick(k){const t=TESTS[k],tot=t.Q.length,o=[...new Set([30,50,Math.min(100,tot),tot>100?tot:0].filter(Boolean))].filter(n=>n<=tot);$('pt').textContent=t.n+'：选择题量';$('po').replaceChildren(...o.map(n=>{const b=document.createElement('button');b.innerHTML='<b>'+n+' 题</b><span>约 '+Math.max(1,Math.round(n*8/60))+' 分钟 · '+(n>=100?'更准确':n>=50?'均衡':'快速了解')+'</span>';b.onclick=()=>{$('pick').hidden=true;load(k,n);show('quiz')};return b}));$('pick').hidden=false}
+$('pc').onclick=()=>{$('pick').hidden=true};
+const PR=()=>{const LB=['完全不符合','不符合','不确定','符合','完全符合'],dt=t=>t?new Date(t).toLocaleDateString('zh-CN'):'',
+fm=(k,v)=>k==='mbti'?v.code+'；'+v.rows.map(([d,p])=>d[0]+'/'+d[1]+' 偏'+(p>=50?d[0]:d[1])+' '+Math.max(p,100-p)+'%').join('，'):v.r.map(([g,p])=>g[0]+' '+p+'%').join('，');
+const build=(mod,lim)=>{const L=[];Object.keys(TESTS).forEach(k=>{const t=TESTS[k];
+if(DEVMODE){const v=devFin(k);if(v)L.push(t.n+'（开发者设定）：'+fm(k,v));return}
+let at=allAtt(k).map(o=>({a:o.a,cur:o.src==='c',t:o.a.t}));
+const x=prog(k);if(x&&x.A.some(Boolean)&&!x.A.every(Boolean))at.push({a:{A:x.A,ids:x.ids||t.Q.slice(0,x.A.length).map((_,j)=>j*3)},cur:true,part:true,t:0});
+if(!at.length)return;const tot=at.length;if(lim)at=at.slice(-lim);
+const rs=[];
+const parts=at.map((o,i)=>{const A=o.a.A,ids=o.a.ids||t.Q.slice(0,A.length).map((_,j)=>j*3);let Qs=[];try{Qs=qv(k,{A,ids})}catch(e){}
+const v=o.part?null:finX(k,{A,ids});if(v)rs.push(v);
+const done=A.filter(Boolean).length,n3=A.filter(a=>a===3).length,no=tot-at.length+i+1;
+const g=[5,1].concat(mod?[4,2]:[]).map(a=>{const it=Qs.filter((q,j)=>A[j]===a).map(q=>q.t.replace(/[。！!]$/,''));return it.length?'【选了「'+LB[a-1]+'」，共 '+it.length+' 题】'+it.join('｜'):''}).filter(Boolean).join('\n');
+return '第 '+no+' 次'+(o.cur?'（最近一次'+(o.part?'，还没答完':'')+'）':(o.t?'（'+dt(o.t)+'）':''))+'，答了 '+done+' 题'+(v?'，结果：'+fm(k,v):'')+'\n'+g+'\n选「不确定」'+n3+' 题'+(mod?'':'；选「符合 / 不符合」的题这里从略')});
+let h=t.n+'（共记录 '+tot+' 次作答）\n'+parts.join('\n\n');
+if(rs.length>1)h+='\n\n把这 '+rs.length+' 次合并取平均：'+fm(k,avgF(k,rs));
+L.push(h)});return L};
+let L=build(true,0);if(L.join('').length>36000)L=build(false,0);if(L.join('').length>36000)L=build(false,2);
+const V={};Object.keys(TESTS).forEach(k=>{const v=FIN(k);if(v)V[k]=v});let cm='';try{if(Object.keys(V).length){const c=comp(V);cm='\n\n规则引擎给出的综合名称：'+c.name+'；标签：'+c.tags}}catch(e){}
+let nt='';if(!DEVMODE){const N=noteGet().slice(-40);if(N.length)nt='\n\n他在答题时自己输入的话（共 '+N.length+' 条）：\n'+N.map(n=>'「'+n.t+'」（题：'+String(n.q).replace(/[。！!]$/,'').slice(0,30)+'）→ 选了「'+n.l+'」'+(n.h?'，语气犹豫':n.su?'，语气肯定':'')).join('\n')}
+return '你是一位温暖、坦率、有洞察力的心理学向导。下面是一位用户在几个自我报告人格问卷上的全部作答记录：每个测试做过几次、每一次他点了哪些选项、每次的结果，以及他自己输入的话。请用中文，像面对面聊天一样，写一份只属于他的分析与方案。要求：1）先用 2 到 3 句话概括“你是怎样的人”，必须引用他具体选过的选项和分数作依据，并指出不同测试之间互相印证或矛盾的地方；2）如果同一个测试做过不止一次，要比较前后的变化：哪些选择变了、分数怎么动、这说明什么（是情境不同，还是他自己也在摇摆）；3）写出 3 个最突出的优势和 3 个需要留意的盲点；4）给出一套可执行的个人方案，分为“本周能做的小事”“一个月的练习”“关系与沟通建议”三部分，每条都要贴合他的分数和他点过的选项，不要通用套话；5）语气真诚平等，不下诊断，不贴标签，说明这只是自我报告的倾向，必要时建议寻求专业帮助；6）总长度约 800 到 1100 字，不用表格，不要使用 Markdown 符号，小标题单独成行即可。若黑暗人格或特质倾向分数偏高，请用建设性的方式表述，不要吓人。\n\n'+L.join('\n\n')+cm+nt};
+async function runAI(){
+  const b=$('ai'),old=b.parentNode.querySelector('.aibox'),box=old||document.createElement('div');
+  box.className='aibox';if(!old)b.after(box);b.disabled=true;b.textContent='正在分析…';
+  try{
+    box.textContent='AI 正在阅读你的作答…';
+    const response=await fetch('/api/ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:PR()})});
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok)throw new Error(data.error||'请求失败（'+response.status+'）');
+    if(!data.text)throw new Error('AI 没有返回内容');
+    box.textContent=data.text;b.textContent='重新生成';
+    if(TTS&&!(box.nextElementSibling&&box.nextElementSibling.classList.contains('bcb'))){
+      const q=document.createElement('button');q.className='spk bcb';q.setAttribute('aria-pressed','false');q.setAttribute('aria-label','播报');q.innerHTML=$('spk').innerHTML;q.style.margin='10px 0 0';
+      q.onclick=()=>{const k='ai'+box.textContent;if(PL.key===k&&PL.on){plReset();return}if(PL.key!==k)plLoad(sents(box.textContent),k,'AI 分析','综合','AI 分析');plPlay()};box.after(q)
+    }
+  }catch(e){box.textContent='AI 分析暂时不可用：'+(e.message||'请稍后重试')+'。上面的综合画像仍然有效。';b.textContent='再试一次'}
+  b.disabled=false
+}
+function rowsUI(){let any=false;const c=cmp();$("cmp").textContent="完整度 "+c.p+"% · 已答 "+c.a+" / "+c.t+" 题";$("bank").textContent="题库共 "+c.t+" 道题，题目每次随机抽取，各维度与正反向题保持均衡。题量可选，答案只保存在你的设备上。";
+  $("tests").innerHTML=Object.keys(TESTS).map((k,ix)=>{const x=prog(k),n=x?x.A.filter(Boolean).length:0,t=TESTS[k];if(n)any=true;
+    return '<button class="tr" data-k="'+k+'" style="--n:'+ix+';--p:'+Math.round(n/(x?(x.n||t.Q.length):t.Q.length)*100)+'%"><div><b>'+t.n+'</b><span>'+t.s.replace(/^\d+ 题，/,'')+' · 30 / 50 / 100 题可选</span></div><em>'+(DEVMODE?labOf(k):n&&n===(x.n||t.Q.length)?labOf(k):n?'继续 '+n+'/'+(x.n||t.Q.length):'开始')+'</em><i></i></button>'}).join('')+(Object.keys(TESTS).some(k=>fin(k))?'<button class="tr" data-k="all" style="--n:'+Object.keys(TESTS).length+';--p:100%"><div><b>综合画像</b><span>汇总已完成的测试，分析你是什么样的人</span></div><em>查看</em><i></i></button>':'');
+  $("reset").hidden=!any;if(DEVMODE)document.querySelectorAll(".tr").forEach(b=>b.style.setProperty("--p","100%"));
+  document.querySelectorAll('.tr').forEach(b=>b.onpointermove=e=>{const r=b.getBoundingClientRect();b.style.setProperty('--mx',e.clientX-r.left+'px');b.style.setProperty('--my',e.clientY-r.top+'px')});document.querySelectorAll('.tr').forEach(b=>b.onclick=()=>{say('');if(b.dataset.k==='all'){K='all';return show('result')}if(DEVMODE){const kk=b.dataset.k;return viewRS(kk,devFin(kk),'开发者模式')}if(!prog(b.dataset.k))return openPick(b.dataset.k);load(b.dataset.k);A.every(Boolean)?result():show('quiz')})}
+ON.home=()=>{VIEW="";say("");rowsUI();$("devbtn").textContent=DEVMODE?"开发者 · 已开启":"开发者";$("modebtn").textContent=MODE==="ielts"?"IELTS mode":"正规模式";["h1","sub"].forEach(k=>$(k).replaceChildren());
+  morph($("h1"),MODE==="ielts"?"Know Yourself":"认识真实的自己",{delay:150,s:70});
+  morph($("sub"),MT[MODE].s,{delay:500,s:14})};
+ON.quiz=async()=>{[...$("qt").children].forEach(c=>c.dataset.k||c.remove());$("cnt").replaceChildren();applyMode();if(MODE==="ielts"){lock=true;await trQ();lock=false;applyMode()}if(!$("quiz").hidden)render()};
+ON.result=()=>{let c,n,d,h,a,nt;$('code').style.fontSize=K==='all'?'clamp(32px,9.5vw,60px)':'';$('code').style.lineHeight=K==='all'?'1.25':'';
+  ["code","tname","desc"].forEach(k=>$(k).replaceChildren());
+  [c,n,d,h,a,nt]=origParts(K,RS);$("note").textContent=nt;
+  $('again').textContent=K==='all'?'返回主页':'再测一次';$('more').hidden=!!VIEW||K==='all'||N>=TESTS[K].Q.length;renderHist();if(VIEW)$('note').textContent='正在查看：'+VIEW+'。'+$('note').textContent;{const cc=cmp();$('dims').innerHTML='<div class="dim"><div class="lab"><span>完整度</span><span>'+cc.p+'% · '+cc.a+' / '+cc.t+' 题</span></div><div class="track"><i data-w="'+cc.p+'"></i></div></div><div style="height:22px"></div>'+h}$('ana').innerHTML=a+vocabHTML();$('dims').querySelectorAll('.dim').forEach((e,i)=>e.style.animationDelay=(.9+i*.09)+'s');$('ana').querySelectorAll('p').forEach((e,i)=>e.style.animationDelay=(1.3+i*.1)+'s');if(K==='all'&&$('ai'))$('ai').onclick=runAI;if($('mg'))$('mg').onclick=()=>{MERGE=!MERGE;show('result')};plUI();
+morph($("code"),c,{delay:150,s:110});morph($("tname"),n,{delay:600,s:60});morph($("desc"),d,{delay:900,s:12});
+  setTimeout(()=>document.querySelectorAll(".track i").forEach((e,i)=>{e.style.transitionDelay=i*120+'ms';e.style.width=e.dataset.w+'%'}),900)};
+
+function sel(){
+  const v=A[cur],b=$("th");btns.forEach((x,k)=>x.classList.toggle("on",v===k+1));
+  if(!v){b.classList.remove("on");return}
+  b.style.setProperty("--k",v-1);b.classList.add("on");
+}
+function render(){
+  morph($("qt"),qT(cur));morph($("cnt"),(cur+1)+" / "+N+MT[MODE].c+cmp().p+"%",{s:0});
+  $("pi").style.width=cur/N*100+"%";sel();vxReset();if(voice)say(qT(cur));
+}
+function pick(v){
+  if(lock)return;lock=true;A[cur]=v;sel();
+  setTimeout(()=>{lock=false;if(cur<N-1){cur++;save();render()}else{save();result()}},640);
+}
+function back(){if(cur>0){cur--;save();render()}else show("home")}
+function result(){VIEW='';if(K!=='all'&&DEV[K]){delete DEV[K];saveDev()}
+  if(K==="mbti"){const s=[0,0,0,0],n4=[0,0,0,0];Q.forEach((q,k)=>{s[q.d]+=(A[k]-3)*(q.r?-1:1);n4[q.d]++});let code="";
+    const rows=D.map((d,k)=>{const p=50+Math.round(s[k]*25/n4[k]);code+=p>=50?d[0]:d[1];return [d,p]});RS={code,rows}}
+  else{const G=TESTS[K].G,s=G.map(()=>0),c=G.map(()=>0);Q.forEach((q,k)=>{s[q.d]+=q.r?5-A[k]:A[k]-1;c[q.d]++});RS={tr:G.map((x,d)=>[x,Math.round(s[d]/(4*c[d])*100)])}}
+  show("result");
+}
+let voice=false;
+const TTS="speechSynthesis" in window,say=t=>{if(!TTS)return;speechSynthesis.cancel();if(t){const u=new SpeechSynthesisUtterance(t);u.lang=MODE==="ielts"?"en-US":"zh-CN";speechSynthesis.speak(u)}};
+$("spk").hidden=!TTS;$("spk").setAttribute("aria-pressed",voice);
+$("spk").onclick=()=>{voice=!voice;try{localStorage.setItem("ptv",voice?"1":"0")}catch(e){}$("spk").setAttribute("aria-pressed",voice);say(voice?qT(cur):"")};
+[14,10,8,10,14].forEach((d,k)=>{const b=document.createElement("button");b.style.setProperty("--d",d+"px");b.setAttribute("aria-label",["非常不同意","不同意","中立","同意","非常同意"][k]);b.onclick=()=>pick(k+1);btns.push(b);$("sc").append(b)});
+$("th").style.setProperty("--k",2);
+$("back").onclick=back;
+$("reset").onclick=()=>askSheet('清除全部进度？清除后无法恢复。','确定清除',()=>{Object.keys(TESTS).forEach(k=>{try{localStorage.removeItem(sk(k));localStorage.removeItem(hk(k))}catch(e){}});rowsUI()});
+$("again").onclick=()=>{if(K==='all')return show('home');askSheet2('「'+TESTS[K].n+'」要怎么做？',[['再测一次（保留这次结果）',()=>askSheet('再测一次？这次的结果和你的每个选择都会保留在记录里，可以测任意多次。','确定',()=>{archive(K);openPick(K)})],['重新测试（清空所有记录）',()=>askSheet('重新测试会清空这个测试的全部记录，无法恢复。确定吗？','确定清空',()=>{try{localStorage.removeItem(hk(K))}catch(e){}try{localStorage.removeItem(sk(K))}catch(e){}openPick(K)})]])};
+$("other").onclick=()=>show("home");
+$("more").onclick=()=>openAppend();$("bc").hidden=!TTS;$("bc").innerHTML=$("spk").innerHTML;$("bc").onclick=()=>{if(PL.on){plReset();return}const L=bLines(),key=L.join('');if(PL.key!==key){const c1=K==='all'?'综合':$('code').textContent,c2=K==='all'?$('code').textContent:($('tname').textContent+(K==='mbti'?'型':''));plLoad(L,key,K==='all'?'综合画像':($('tname').textContent||'测试结果'),c1,c2)}plPlay()};$("mbody").onclick=()=>show('player');$("mp").onclick=()=>{PL.on?plPause():plPlay()};$("play").onclick=()=>{PL.on?plPause():plPlay()};$("plback").onclick=()=>show('result');$("plclose").onclick=()=>{plReset();show('result')};$("mx").onclick=()=>plReset();$("lyr").onscroll=lyrT;$("seek").oninput=e=>{PL.i=+e.target.value;plUI()};$("seek").onchange=e=>plSeek(+e.target.value);ON.player=()=>plUI();
+addEventListener("keydown",e=>{if($("quiz").hidden)return;if(e.key>="1"&&e.key<="5")pick(+e.key);if(e.key==="ArrowLeft")back()});
+let DEV={};try{DEV=JSON.parse(localStorage.getItem('pt-dev')||'{}')||{}}catch(e){DEV={}}
+const saveDev=()=>{try{localStorage.setItem('pt-dev',JSON.stringify(DEV))}catch(e){}};
+const DEVN={mbti:4,bf:5,at:2,dk:4,trait:11};
+function valsFin(k,v){if(!v||v.length!==DEVN[k])return null;if(k==='mbti'){let code='';const rows=D.map((d,i)=>{const p=v[i];code+=p>=50?d[0]:d[1];return [d,p]});return {code,rows}}return {r:TESTS[k].G.map((g,i)=>[g,v[i]])}}
+function devFin(k){return valsFin(k,DEV[k]);}
+const DEVG=[['mbti','16 型人格','pole',D.map(d=>[d[2],d[3]])],['bf','大五人格','pole',[['开放','务实'],['自律','随性'],['外向','内向'],['温和','直率'],['敏感','稳定']]],['at','依恋类型','one',AT.map(x=>x[0])],['dk','黑暗人格','one',DK.map(x=>x[0])],['trait','特质倾向','one',TR.map(x=>x[0])]];
+const devCur=(k,i)=>{if(DEV[k]&&DEV[k].length===DEVN[k])return DEV[k][i];const x=finX(k,prog(k));if(x)return k==='mbti'?x.rows[i][1]:x.r[i][1];return 50};
+let MODE='formal';try{MODE=localStorage.getItem('pt-mode')==='ielts'?'ielts':'formal'}catch(e){}
+const MT={formal:{b:'‹ 返回',e:['完全不符合','完全符合'],a:['完全不符合','不符合','不确定','符合','完全符合'],p:'请判断下列描述与您的实际情况的符合程度。',c:' · 完整度 ',s:'请选择一项测评，并依据真实情况如实作答。结果仅供自我了解，不构成诊断。'},
+ ielts:{b:'‹ Back',e:['Strongly disagree','Strongly agree'],a:['Strongly disagree','Disagree','Neutral','Agree','Strongly agree'],p:'Choose how far you agree with the statement below.',c:' · Completion ',s:'IELTS mode: all interface text is in English. Choose a test to begin.'}};
+function applyMode(){const m=MT[MODE];$('back').textContent=m.b;$('e1').textContent=m.e[0];$('e2').textContent=m.e[1];$('qp').textContent=m.p;btns.forEach((b,k)=>b.setAttribute('aria-label',m.a[k]))}
+const setMode=m=>{MODE=m;try{localStorage.setItem('pt-mode',m)}catch(e){}applyMode();show('home')};
+$('modebtn').onclick=()=>askSheet2('选择模式',[['正规模式（严肃问答）',()=>setMode('formal')],['雅思模式（英文作答）',()=>setMode('ielts')]]);
+let EN={};try{EN=JSON.parse(localStorage.getItem('pt-en')||'{}')||{}}catch(e){}
+const qT=i=>(MODE==='ielts'&&EN[Q[i].t])||Q[i].t;
+async function trQ(){const need=[...new Set(Q.map(q=>q.t))].filter(t=>!EN[t]);if(!need.length)return;const qp=$('qp'),pg=n=>qp.textContent='Translating the questions into English… '+n+' / '+need.length,wait=()=>new Promise(r=>setTimeout(r,1800));pg(0);
+  let sm=null;try{sm=window.claude&&await claude.use('sample')}catch(e){}
+  if(!sm){qp.textContent='Translation is unavailable here, so the questions stay in Chinese.';await wait();return}
+  try{for(let i=0;i<need.length;i+=40){const part=need.slice(i,i+40),r=await sm.json('Translate each Chinese self-report questionnaire statement into clear, formal English in the style of an IELTS-level test: first person, one sentence each, and keep negations and reversed meanings exact. Return ONLY a JSON array of '+part.length+' strings in the same order.\n'+JSON.stringify(part),{modelTier:'quick'});
+    part.forEach((t,j)=>{if(r&&typeof r[j]==='string')EN[t]=r[j]});try{localStorage.setItem('pt-en',JSON.stringify(EN))}catch(e){}pg(Math.min(i+40,need.length))}}
+  catch(e){qp.textContent='Translation failed, so some questions stay in Chinese.';await wait()}}
+applyMode();
+let DEVMODE=false;try{DEVMODE=localStorage.getItem('pt-devmode')==='1'}catch(e){}
+const setDevMode=on=>{DEVMODE=on;try{localStorage.setItem('pt-devmode',on?'1':'0')}catch(e){}
+  if(on){DEVG.forEach(g=>{const k=g[0];if(!(DEV[k]&&DEV[k].length===DEVN[k]))DEV[k]=g[3].map((_,i)=>devCur(k,i))});saveDev()}};
+const devLab=(k,v)=>{const f=valsFin(k,v);if(!f)return '';
+  if(k==='mbti')return f.code+' '+T[f.code][0];if(k==='at')return TESTS.at.R(f.r)[0];
+  if(k==='bf'){const o=f.r.map(([g,p],i)=>[i,p]).filter(x=>Math.abs(x[1]-50)>=8).sort((a,b)=>Math.abs(b[1]-50)-Math.abs(a[1]-50)).slice(0,2);return o.length?o.map(([i,p])=>BP[i][p>=50?0:1]).join(' · '):'均衡'}
+  const o=f.r.filter(x=>x[1]>=55).sort((a,b)=>b[1]-a[1]).slice(0,2);return o.length?o.map(x=>x[0][0]).join(' · '):(k==='dk'?'整体偏低':'均衡')};
+let DEVDIRTY={},DEVPEND={};
+ON.dev=()=>{DEVPEND={};const box=$('devlist'),sw=mkEl('button','devsw'+(DEVMODE?' on':''),'');
+  sw.setAttribute('role','switch');sw.setAttribute('aria-checked',String(DEVMODE));sw.append(mkEl('span','','开发者模式'),document.createElement('i'));
+  sw.onclick=()=>{setDevMode(!DEVMODE);ON.dev()};box.replaceChildren(sw,$('devprev'));
+  $('devprev').hidden=!DEVMODE;$('devclear').hidden=!DEVMODE;if(!DEVMODE)return;
+  DEVG.forEach(([k,name,kind,labs])=>{DEVPEND[k]=labs.map((_,i)=>devCur(k,i));
+    const sec=mkEl('p','devsec',''),lb=mkEl('b','','');sec.append(mkEl('span','',name),lb);box.append(sec);
+    const upd=()=>{lb.textContent=devLab(k,DEVPEND[k])};
+    labs.forEach((lab,i)=>{const v=DEVPEND[k][i],row=mkEl('div','dvr',''),top=mkEl('div','lab',''),vL=mkEl('span','',''),vR=mkEl('span','','');
+      const L=document.createElement('span'),R=document.createElement('span');
+      if(kind==='pole'){L.append(mkEl('b','',lab[0]),' ',vL);R.append(vR,' ',mkEl('b','',lab[1]));vL.textContent=v+'%';vR.textContent=(100-v)+'%'}
+      else{L.append(mkEl('b','',lab));R.append(vR);vR.textContent=v+'%'}
+      top.append(L,R);
+      const inp=document.createElement('input');inp.type='range';inp.min='0';inp.max='100';inp.step='1';inp.value=String(v);inp.setAttribute('aria-label',kind==='pole'?lab[0]+' 与 '+lab[1]:lab);
+      inp.oninput=()=>{const val=+inp.value;DEVPEND[k][i]=val;DEV[k]=DEVPEND[k].slice();saveDev();if(kind==='pole'){vL.textContent=val+'%';vR.textContent=(100-val)+'%'}else vR.textContent=val+'%';upd();devPreview()};
+      row.append(top,inp);box.append(row)});upd()});devPreview()};
+function devPreview(){const V={};DEVG.forEach(([k])=>{const vals=DEVPEND[k];if(!vals)return;const fv=valsFin(k,vals);if(fv)V[k]=fv});$('devprev').innerHTML='<p class=dvpt>'+compName(V)+'</p>'}
+$('devdone').onclick=()=>show('home');
+$('devclear').onclick=()=>askSheet('清除所有开发者设定并回到原来的模式？','确定清除',()=>{DEV={};saveDev();setDevMode(false);ON.dev()});
+$('devbtn').onclick=()=>show('dev');
+show("home");
+
+/* ===== 表达助手（离线）+ 词汇积木 ===== */
+const VLX=[['情绪·积极','Positive','开心|高兴|快乐|兴奋|满足|轻松|享受|喜欢|热情|happy|glad|excited|enjoy|love|relaxed'],
+['情绪·不安','Anxious','焦虑|紧张|担心|害怕|不安|压力|烦|累|怕|anxious|nervous|worr(?:y|ied)|afraid|stress(?:ed)?'],
+['情绪·低落','Low mood','难过|伤心|失落|孤独|空虚|沮丧|委屈|sad|lonely|empty|upset'],
+['情绪·愤怒','Anger','生气|愤怒|讨厌|恨|不爽|火大|angry|hate|annoyed'],
+['社交','Social','朋友|聊天|聚会|陌生人|热闹|大家|人群|团队|分享|friends|party|chat|people|team|share'],
+['独处','Solitude','一个人|独处|安静|宅|沉默|alone|quiet|myself|solitude'],
+['秩序','Order','计划|整理|按时|规则|完美|认真|负责|仔细|检查|原则|plan|organi[sz]ed|rules|careful|perfect|responsible'],
+['灵活','Flexible','随便|随意|临时|自由|无所谓|随性|拖|冲动|spontaneous|casual|impulsive|free'],
+['思考','Thinking','思考|分析|逻辑|理性|判断|道理|想法|logic|analy[sz]e|rational'],
+['感受','Feeling','感受|心软|同情|共情|在乎|体贴|照顾|feel|empathy|care|sympathy'],
+['不确定词','Hedging','大概|应该|可能|也许|好像|不确定|不知道|吧|maybe|probably|perhaps|guess|kind of|sort of|not sure']];
+const VLR=VLX.map(x=>new RegExp(x[2],'gi')),IE=()=>MODE==='ielts';
+const vget=()=>{try{return JSON.parse(localStorage.getItem('pt-vocab')||'{}')||{}}catch(e){return {}}};
+function vfind(t){const o=[];VLR.forEach((r,k)=>{(t.match(r)||[]).forEach(w=>o.push([w.toLowerCase(),k]))});return o}
+function vguess(t,q){q=q||'';const HG=/大概|应该|可能|也许|好像|似乎|吧|有点|maybe|probably|perhaps|guess|kind of|sort of|i think|somewhat/i,UN=/不确定|不知道|说不准|不好说|难说|not sure|don't know|dont know|hard to say/i,SU=/确定|肯定|一定|绝对|完全|非常|特别|极其|十分|从不|从来|绝不|definitely|certainly|absolutely|totally|completely|very|extremely/i;
+ const h=HG.test(t),su=SU.test(t),u=t.replace(UN,' ').replace(/没错|没问题/g,'对').replace(/不太|不怎么/g,'不'),negs=(u.match(/不是|不|没有|没|别|从不|很少|\b(?:not|never|no|rarely|hardly|neither)\b|n't|dont/gi)||[]).length;
+ const AP=[['乐观','悲观'],['外向','内向'],['开心','难过'],['喜欢','讨厌'],['安静','热闹'],['计划','随性'],['理性','感性'],['冷静','冲动'],['独处','社交'],['焦虑','放松'],['自信','自卑'],['optimistic','pessimistic'],['outgoing','shy'],['happy','sad'],['calm','anxious'],['organi[sz]ed','messy']];
+ let flip=0,same=0;AP.forEach(([a,b])=>{const A=new RegExp(a,'i'),B=new RegExp(b,'i');if(A.test(q)&&B.test(t)&&!A.test(t)||B.test(q)&&A.test(t)&&!B.test(t))flip^=1;else if(A.test(q)&&A.test(t)||B.test(q)&&B.test(t))same=1});
+ const pos=/是|对|会|常|总是|愿意|符合|同意|喜欢|像|\b(?:yes|always|often|usually|agree|love|like|am|do)\b/i.test(u);
+ if(!(negs||flip||same||pos))return {v:3,s:0,h:h,su:su};
+ const sg=((negs%2)^flip)?-1:1,m=(su&&!h)?2:1;return {v:3+sg*m,s:sg,h:h,su:su}}
+let VG=0;
+function vxReset(){VG=0;btns.forEach(b=>b.classList.remove('sg'));$('vxs').hidden=true;$('vxc').replaceChildren();$('vxi').value='';
+ const e=IE();$('vxi').placeholder=e?'Not sure how to answer? Say it your way…':'不知道怎么选？用你自己的话说说…';$('vxg').textContent=e?'Guess':'帮我选';
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;$('vxm').hidden=false;$('vxm').textContent=e?'Speak':'语音';
+ $('vxh').textContent=e?'Typing always works offline; words are matched on this device. Voice depends on your browser (often needs internet); offline, use the microphone key on your keyboard.':'打字始终可离线使用，词汇只在本机匹配。语音取决于浏览器（多数需联网）；离线时可点键盘上的麦克风键听写。'}
+function vxRun(t){t=t.trim();if(!t)return;const ws=vfind(t),m=vget();ws.forEach(([w,k])=>{m[w]=[(m[w]?m[w][0]:0)+1,k]});try{localStorage.setItem('pt-vocab',JSON.stringify(m))}catch(e){}
+ const c={};ws.forEach(([w])=>c[w]=(c[w]||0)+1);$('vxc').replaceChildren(...Object.keys(c).map(w=>{const s=document.createElement('span');s.className='vc';s.textContent=w+(c[w]>1?' ×'+c[w]:'');return s}));
+ const R=vguess(t,Q[cur].t+' '+qT(cur));VG=R.v;btns.forEach((b,k)=>b.classList.toggle('sg',k===VG-1));const l=MT[MODE].a[VG-1],b=$('vxs'),e=IE();
+ const w=[R.s<0?(e?'negative':'否定'):R.s>0?(e?'affirmative':'肯定'):(e?'no clear direction':'没有明确倾向')];if(R.h)w.push(e?'hedged':'带犹豫');else if(R.su)w.push(e?'firm':'语气肯定');
+ b.textContent=e?'I read: '+w.join(', ')+' → "'+l+'". Tap to confirm':'我读到的意思：'+w.join('、')+' → 「'+l+'」。点这里确认';b.hidden=false}
+$('vxg').onclick=()=>vxRun($('vxi').value);$('vxi').onkeydown=e=>{if(e.key==='Enter')vxRun($('vxi').value)};$('vxs').onclick=()=>{if(VG)pick(VG)};
+let REC=null;$('vxm').onclick=async()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition,h=$('vxh'),e=IE(),M=(z,n)=>e?n:z;if(REC){REC.stop();return}
+ if(!SR){h.textContent=M('这个浏览器不支持网页语音识别。请点键盘上的麦克风键听写（手机自带，多数可离线），或直接打字。','This browser has no web speech recognition. Use the microphone key on your keyboard, or type.');return}
+ const r=new SR();r.lang=e?'en-US':'zh-CN';r.interimResults=true;try{if(SR.available){const st=await SR.available({langs:[r.lang],processLocally:true});if(st==='available')r.processLocally=true}}catch(x){}
+ r.onstart=()=>{REC=r;h.textContent=M('正在听，请说话…','Listening…');$('vxm').textContent=M('停止','Stop')};
+ r.onresult=ev=>{let t='';for(const x of ev.results)t+=x[0].transcript;$('vxi').value=t;if(ev.results[ev.results.length-1].isFinal)vxRun(t)};
+ r.onerror=ev=>{const m={'not-allowed':M('麦克风被拒绝。请在浏览器里允许麦克风；微信等内置浏览器常不支持，换 Chrome/Safari 打开。','Microphone blocked. Allow it in the browser; in-app browsers often cannot, so open in Chrome or Safari.'),'service-not-allowed':M('当前打开方式不允许语音识别，请换 Chrome/Safari，或用键盘麦克风键。','Speech recognition is not allowed here. Try Chrome or Safari, or the keyboard microphone key.'),'no-speech':M('没听到声音，再点一次试试。','No speech heard. Tap and try again.'),'network':M('这个浏览器的语音识别需要联网。离线请用键盘麦克风键或打字。','This browser needs internet for speech recognition. Offline, use the keyboard microphone key or type.'),'audio-capture':M('没有找到麦克风。','No microphone found.'),'language-not-supported':M('本机没有中文识别包。','No on-device language pack for this language.')};h.textContent=m[ev.error]||M('语音出错了（'+ev.error+'），请直接打字。','Voice failed ('+ev.error+'). Please type.')};
+ r.onend=()=>{REC=null;$('vxm').textContent=M('语音','Speak')};
+ try{r.start()}catch(x){REC=null;h.textContent=M('语音启动失败，请直接打字。','Could not start voice. Please type.')}};
+function vocabHTML(){const m=vget(),ws=Object.entries(m);if(!ws.length)return '';const e=IE(),by={};ws.forEach(([w,[c,k]])=>(by[k]=by[k]||[]).push([w,c]));
+ const tot=VLX.map((_,k)=>(by[k]||[]).reduce((a,b)=>a+b[1],0)),nm=k=>VLX[k][e?1:0],chips=a=>a.map(([w,c])=>'<span class="vc">'+w+(c>1?'<sup>×'+c+'</sup>':'')+'</span>').join('');
+ const rep=ws.filter(([w,[c]])=>c>1).map(([w,[c]])=>[w,c]),one=ws.filter(([w,[c]])=>c===1).map(([w])=>[w,1]);
+ const core=tot.slice(0,10),top=core.indexOf(Math.max(...core)),odd=Object.keys(by).map(Number).filter(k=>k!==top&&k<10&&by[k].every(x=>x[1]===1));
+ let t=e?'You keep returning to "'+nm(top)+'" words'+(odd.length?'; single mentions such as '+odd.map(nm).join(', ')+' read as exceptions inside that theme.':'.'):'你反复使用的词集中在「'+nm(top)+'」'+(odd.length?'；「'+odd.map(nm).join('、')+'」只零星出现一次，像是同一主题里的例外，值得留意。':'。');
+ if(tot[10]>=3)t+=e?' Frequent hedging suggests you leave room for doubt, so treat the result as a clue, not a verdict.':' 你用了较多不确定词，说明你习惯留有余地，结果更适合当作线索，而非定论。';
+ return '<div class="vb"><h3>'+(e?'Vocabulary blocks':'词汇积木')+'</h3><p>'+t+'</p>'+(rep.length?'<h4>'+(e?'Repeated':'反复出现')+'</h4>'+chips(rep):'')+(one.length?'<h4>'+(e?'Appeared once':'只出现一次')+'</h4>'+chips(one):'')+'<h4>'+(e?'By theme':'按主题拼合')+'</h4>'+Object.keys(by).map(k=>'<p><b>'+nm(k)+'</b> '+chips(by[k])+'</p>').join('')+'</div>'}
+const ENB=[["At parties, I start conversations with strangers next to me.", "After a busy day, what I want most is to be quietly alone.", "When I talk, I often think out loud as I go.", "After a large gathering, I usually need some time alone to recover.", "In group discussions, I am usually willing to speak first.", "I would rather talk deeply with a few old friends than socialise widely.", "Meeting new people is exciting for me.", "Before sending a message, I like to work out what I want to say in my head.", "At weekends I prefer going out with friends to staying at home.", "In unfamiliar settings, I tend to observe first rather than approach people.", "When something good or upsetting happens, I want to tell someone right away.", "I often find socialising draining.", "In a lively environment, I actually feel more energetic.", "Rather than being the centre of attention, I prefer quietly doing my own thing in a corner.", "I get friendly with people I have just met very easily.", "I rarely contact others first unless there is a clear reason.", "Before going out, I often decide on the spur of the moment where to go and whom to see.", "When I am alone, my thinking is actually clearest.", "I like expressing my ideas in front of others.", "When people keep talking around me, I feel pressured.", "In a team, I am often the one who lifts the mood.", "I do not have many friends, but we understand each other well.", "If I go a whole day without talking to anyone, I feel a bit restless.", "I enjoy the quiet of a good book or film more.", "I prefer doing things together with others to working alone."], ["I trust what I have seen with my own eyes and tried with my own hands.", "I often connect a small thing to many other possibilities.", "When learning something new, I need to see concrete examples first.", "I like thinking about the patterns and meaning behind things.", "When making plans, I first list concrete steps and times.", "I suddenly come up with a brand-new idea and stay excited about it for a long time.", "I remember specific dates, numbers and details.", "I am more interested in how the future will turn out than in how things are now.", "I care more about problems I can solve right now than about distant ideas.", "When someone describes something, I have often already guessed the ending.", "Before buying something, I carefully compare specifications and prices.", "I care more about the overall feeling than about specific details.", "I tend to do things the way that has already been proven.", "I like imagining \"what if...\" questions.", "When telling a story, I tell it in the order things happened.", "To me, rules and procedures can be rewritten again and again.", "I notice concrete things around me, such as textures, smells and sounds.", "When reading a book, I care more about the ideas it wants to express.", "I have little interest in theories with no practical use.", "I often think of several ways to solve a problem at once.", "I trust accumulated experience more than a flash of inspiration.", "I am strongly sensitive to art, metaphor and symbolism.", "When repairing or assembling something, I follow the instructions strictly.", "Inspiration often pops up when I least expect it.", "I find practical advice more useful than visionary planning."], ["When making important decisions, I first weigh pros, cons and logic.", "When a friend is sad, I stay with them first rather than rushing to give advice.", "In arguments, I tend to point out the flaws in the other person's reasoning.", "I care a lot about whether my words might hurt others.", "One should act on principle; I do not bend because of personal ties.", "When I hear stories of people suffering, I feel distressed and may even cry.", "When someone asks me for help, I first help them analyse the root of the problem.", "When making decisions, I first consider the effect on the people around me.", "When criticising others, I value being accurate over being pleasant to hear.", "I easily notice subtle changes in other people's emotions.", "I rarely change my judgment because I feel moved.", "I often agree to things because I cannot bear to say no.", "When evaluating a work, I first look at whether it is rigorous and effective.", "When giving gifts, I put a lot of thought into whether the person will like them.", "When resolving a conflict, I first work out who is right and who is wrong.", "I think warmth between people matters more than who is right.", "I think \"fairness\" matters more than \"consideration\".", "Moving films or music can easily touch me.", "In a conflict, I tend to analyse calmly rather than soothe emotions first.", "When a colleague is down, I proactively ask how they have been lately.", "I am not easily moved by others' tears to change my position.", "I often give way a little to keep the atmosphere pleasant.", "When I read the news, I care more about causes and data.", "I care more about whether others feel understood.", "I think speaking frankly about problems is more valuable than saving face."], ["I write down my to-dos and work through them one by one.", "I often change plans at the last minute and find it more fun that way.", "Before a trip, I usually plan the itinerary in advance.", "I do not like being tied to a schedule.", "I finish tasks on time and rarely leave them until the last minute.", "For many things, I only get into the zone at the last minute.", "My belongings and files all have fixed places.", "Doing several things at once is no problem for me.", "I only feel at ease once things have been decided.", "I like leaving some blank space and letting things happen naturally.", "I set clear stage-by-stage plans for a long-term goal.", "My desk and room are often a bit messy, but I know where everything is.", "When I promise someone something, I always deliver on time.", "When something unexpected changes, I actually feel a little excited.", "I want my daily routine to stay roughly fixed.", "I would rather experience first and decide later whether to make a plan.", "Before doing something, I like to think of backup plans.", "I enjoy the feeling of things not yet being settled.", "I like to wrap up what I am doing quickly and then start something new.", "When people press me to decide, I feel pressured.", "Faced with a new task, I first break it into steps.", "I often find a better way partway through and change direction.", "I finish ahead of the deadline and leave time to check.", "I find a planned life more reassuring than improvising.", "I prepare what I need in advance and dislike last-minute cramming."]];D.forEach((d,k)=>d[4].forEach((t,i)=>{if(ENB[k]&&ENB[k][i])EN[t]=ENB[k][i]}));
+const EZ=[['认识真实的自己','Know Yourself'],['100 题，看你在四个维度上的偏好','100 items · preferences on four dimensions'],['100 题，开放、尽责、外向、宜人、神经质','100 items · the Big Five'],['100 题，你在亲密关系里的习惯模式','100 items · attachment style'],['100 题，权谋、自恋、冷酷、施虐四项倾向','100 items · the four dark traits'],['143 题，覆盖 DSM-5 的 10 类人格倾向，另加报复型','143 items · DSM-5 trait tendencies'],['16 型人格','16 Personalities'],['大五人格','Big Five'],['依恋类型','Attachment'],['黑暗人格','Dark Traits'],['特质倾向','Trait Tendencies'],[' · 30 / 50 / 100 题可选',' · 30 / 50 / 100 items'],['清除全部进度','Clear all progress'],['开发者','Developer']];
+const _oh=ON.home;ON.home=()=>{_oh();if(IE())document.querySelectorAll('.tr,#reset,#devbtn').forEach(n=>{if(n.id==='devbtn'&&DEVMODE)return;let h=n.innerHTML;EZ.forEach(([a,b])=>h=h.split(a).join(b));n.innerHTML=h})};
+const E2=[["I have a strong interest in art, music or literature.", "Abstract theories and concepts do not interest me.", "I have a rich imagination and often make up stories in my head.", "I am rarely curious about unfamiliar cultures or distant ways of life.", "I enjoy figuring out the principle behind something.", "I cannot read much meaning into art or poetry.", "I enjoy engaging with views that differ from mine.", "I prefer doing things the old way and dislike fuss.", "I often come up with novel solutions to a problem.", "I have little interest in philosophy or life's big questions.", "I like trying foods I have not eaten and places I have not been.", "I think going to art exhibitions and concerts is a waste of time.", "A new idea can excite me for days.", "I like to keep my life a fixed pattern and dislike change.", "I often drift into daydreams in quiet moments.", "I find questions like \"why is the world this way?\" uninteresting.", "I am willing to spend time understanding very complex things.", "When I meet an unfamiliar way of doing things, my first reaction is resistance.", "I am moved by the beauty of design, colour or sound.", "I think imagination is of little use in practical life."], ["I am organised, and my things always stay in fixed places.", "I often put things down carelessly and cannot find them later.", "I always keep my promises to others.", "I often do not start until the last minute.", "I keep doing less interesting things to reach a goal.", "I sometimes give up halfway and switch to something else.", "Before starting, I think through the steps.", "I often feel my life is a bit messy and some things get left behind.", "I am careful about details and unwilling to be sloppy.", "When spending money or making decisions, I often act without much thought.", "I usually plan my week in advance.", "I often forget what I need to do.", "I set clear goals and deadlines when I work.", "When I meet difficulties, I give up easily.", "I finish my work first and then relax.", "My room or desk is often a mess.", "I take my own commitments seriously.", "I am often late, or arrive just in time.", "Others see me as someone reliable.", "I often start strong and finish weakly."], ["At parties, I mix with people easily.", "I do not talk much and am often silent in a crowd.", "I like lively places and do not mind being noticed.", "I am not good at finding topics, and chatting with strangers is hard work.", "I make new friends easily.", "I would rather stand aside and watch others enjoy themselves.", "When I walk into a room, I am often the one who lifts the mood.", "I feel uncomfortable when many people are looking at me.", "I am full of energy and always want something to do.", "I work at a slower pace and do not like joining the crowd.", "I like being part of the buzz at a party.", "I would rather stay at home than go out to socialise.", "I speak loudly and fast, and I like to gesture.", "On big occasions I rarely speak up first.", "I strike up conversations with strangers next to me.", "I am more comfortable alone than with other people.", "I am more motivated when other people are around.", "I do not like showing myself off and would rather keep a low profile.", "My life is always full of social plans.", "After a long time with a group, I want to slip away quietly."], ["I care about how other people are doing.", "I have little interest in other people's problems.", "I am willing to spend time helping others.", "I am sometimes sharp-tongued and make others uncomfortable.", "I easily sympathise with other people's situations.", "For my own interests, I can disregard others.", "I believe most people are basically kind.", "I think most people look out for themselves first.", "When I disagree with someone, I let them finish speaking first.", "I love to argue and dislike giving way.", "When a friend is in trouble, I will drop what I am doing to help.", "I find it hard to forgive people who have let me down.", "I tend to think of others and avoid putting them in an awkward position.", "I think other people's troubles are mostly of their own making.", "I am willing to compromise for the sake of harmony.", "I often feel that others take advantage of my kindness.", "I am happy to share credit with my team.", "I do not much care whether others like me.", "I am patient even with strangers.", "When others make mistakes, I point them out bluntly."], ["I easily feel nervous or anxious.", "I am relaxed most of the time.", "Small things can easily upset me.", "However much pressure I am under, I stay emotionally steady.", "I often worry about things that have not happened yet.", "I rarely feel gloomy or low.", "My mood fluctuates easily.", "After setbacks, I recover quickly.", "I often blame myself repeatedly for things.", "Even when I meet trouble, I rarely lose sleep over it.", "I often cannot sleep because of small things.", "When something unexpected happens, I calm down quickly.", "I am easily hurt by a single remark from someone.", "I rarely feel lonely or dejected.", "I am often dissatisfied with my own performance.", "I am mostly relaxed and optimistic about the future.", "Under heavy pressure, I feel chest tightness or palpitations.", "I rarely regret the past.", "I often feel I cannot cope.", "My mood is hardly affected by the weather or small things."]];
+BF.forEach((d,k)=>d[3].forEach((t,i)=>{if(E2[k]&&E2[k][i])EN[t]=E2[k][i]}));
+const E3=[["I worry that my partner does not care about me as much as I care about them.", "I believe my partner cares about me a lot and I do not need constant reassurance.", "When my partner does not reply to messages, I cannot help imagining the worst.", "When my partner does not reply, I usually get on with my own things.", "I often need my partner to tell me again and again that they love me.", "I do not need to hear \"I love you\" constantly to feel secure.", "When my partner is slightly cold, I feel uneasy and want to know why right away.", "When my partner is occasionally cold, I think they may just be tired.", "I fear being abandoned and often picture a breakup in advance.", "I rarely worry about being abandoned and stay calm even when we are apart for a while.", "I often re-read chat records and puzzle over my partner's tone.", "I rarely dwell for long on something my partner said.", "It bothers me a lot when my partner gets close to other friends.", "I am completely fine with my partner having their own social circle.", "I often feel I must try harder so that I will not be left behind.", "I feel I have value in a relationship and do not need to please my partner to keep them.", "After an argument, I am very afraid the relationship will end.", "After an argument, I trust that our relationship is still solid.", "I do things I do not want to do so that my partner will not leave.", "I do not bend over backwards to keep my partner.", "When my partner is busy and does not contact me, I wonder whether I did something wrong.", "When my partner is busy and does not contact me, I usually do not think much of it.", "I often worry that I invest more in the relationship than my partner does.", "I feel that giving in a relationship is roughly equal, and I do not keep score.", "I am very afraid that one day my partner will grow tired of me.", "I trust that my partner will not easily grow tired of me.", "When my partner is down, I worry that I am the cause.", "When my partner is down, I stay with them first and do not immediately doubt myself.", "I need to hear my partner say \"I love you\" often to feel secure.", "If I occasionally do not hear \"I love you\", I do not feel anything is wrong with the relationship.", "When my partner says \"whatever\", I wonder whether they are upset.", "When my partner says \"whatever\", I usually just ask what they want.", "I easily read my partner's small mistakes as not loving me enough.", "When my partner makes a small mistake, I see it as only human and do not blow it up.", "I often compare myself with my partner's ex or with other people.", "I do not compare myself with others much; I care more about how we feel together.", "The mere mention of a breakup makes me panic.", "I can calmly discuss possible changes in the future when they come up.", "I often rehearse being abandoned in my head.", "I rarely feel anxious in advance about a separation that has not happened.", "Even a little coldness from my partner leaves me unsettled all day.", "When my partner is slightly cold, I take it in my stride and my mood is unaffected.", "I want to be close to my partner, but I always worry I am too clingy.", "I can freely tell my partner I miss them without much hesitation.", "I often feel others are better than me and my partner will eventually leave.", "I feel I deserve to be loved, and it is natural for my partner to stay with me.", "When my partner is away, I keep wondering what they are doing and who they are with.", "When my partner is away, I can calmly get on with my own things.", "I am very afraid my partner will become less warm toward me than before.", "Even when my partner's warmth rises and falls, I do not doubt the relationship because of it."], ["I am not used to confiding my inner feelings to people close to me.", "I am willing to open up to people close to me and tell them how I feel.", "When my partner wants to get closer, I instinctively want to step back.", "When my partner wants to get closer, I usually let myself move closer naturally.", "I think independence matters more than intimacy, and depending too much on others makes me uncomfortable.", "I can comfortably depend on people close to me, and I am happy to be depended on.", "I prefer to work through problems myself and not trouble others.", "When I have a problem, I actively talk it over with someone reliable around me.", "When a relationship becomes very close, I feel tied down.", "When a relationship becomes closer, I feel more secure.", "When my partner emotionally asks me for help, I want to avoid it.", "When my partner needs help, I am willing to be by their side.", "The mention of \"living together in the future\" makes me want to pull back.", "I actively talk with my partner about plans for the future.", "When my partner is overly warm, I feel suffocated.", "When my partner is warm, I feel loved and cared for.", "I rarely contact my partner first and do not feel the need to.", "I actively say that I miss them and tell my partner I miss them very much.", "I find it awkward to tell others what is on my mind.", "Telling people close to me what is on my mind makes me feel relieved.", "When there is conflict in a relationship, I choose to go silent or leave.", "When there is conflict in a relationship, I am willing to sit down and talk it through.", "I am not good at telling people \"I need you\".", "I can openly say \"I need you\" to people close to me.", "I feel that a long-term commitment would be a burden.", "I am willing to make long-term plans for a relationship.", "When my partner wants to hug me, I sometimes involuntarily want to push away.", "When my partner wants to hug me, I accept it naturally.", "I tend to leave myself a way out in relationships.", "I am deeply invested in relationships and do not leave myself a way out.", "I am afraid my partner will see the real me, so I keep some distance.", "I am willing to let my partner see the real me, including the bad parts.", "I prefer to solve emotional problems on my own.", "When I have emotional problems, I want someone to face them with me.", "I often use being busy as an excuse to spend less time with my partner.", "I am willing to spend my time being with my partner.", "Once a relationship becomes stable, I actually want to run away.", "Once a relationship becomes stable, I feel more at ease.", "When my partner gets too close, I want to find an excuse to step away for a while.", "When my partner is close, I feel safe rather than wanting to hide.", "I feel that too much intimacy makes me lose myself.", "Intimacy does not make me lose myself; I feel more complete.", "I feel the less others know about me, the safer I am.", "I am willing to share what is going on in my life with my partner.", "When my partner treats me very well, I actually feel wary.", "When my partner treats me very well, I feel happy and grateful.", "I rarely tell my partner my worries and do not feel the need to.", "I tell my partner my worries, and it makes me feel closer.", "When a relationship changes, I tend to quietly withdraw first.", "When a relationship changes, I tend to talk it over with my partner first."]];AT.forEach((d,k)=>d[3].forEach((t,i)=>{if(E3[k]&&E3[k][i])EN[t]=E3[k][i]}));
+/* ===== 输入理解 v2：按题型识别，并让用户选「确定 / 不确定」 ===== */
+const AP2=[['乐观','悲观'],['外向','内向'],['开朗','内敛'],['开心','难过'],['喜欢','讨厌'],['安静','热闹'],['计划','随性'],['有条理','凌乱'],['整洁','凌乱'],['理性','感性'],['冷静','冲动'],['谨慎','冲动'],['独处','社交'],['焦虑','放松'],['紧张','放松'],['平静','焦虑'],['自信','自卑'],['勇敢','胆小'],['主动','被动'],['细心','粗心'],['守时','迟到'],['热情','冷淡'],['大方','小气'],['勤奋','懒'],['谦虚','骄傲'],['敏感','迟钝'],['合群','孤僻'],['严谨','随意'],['果断','犹豫'],['信任','怀疑'],['温和','直率'],['善良','刻薄'],['稳定','起伏'],['开放','保守'],['务实','想象'],['坚持','放弃'],['光明正大','耍手段'],['optimistic','pessimistic'],['outgoing','shy'],['happy','sad'],['calm','anxious'],['relaxed','nervous'],['organi[sz]ed','messy'],['trust','doubt'],['confident','insecure'],['brave','timid'],['punctual','late'],['kind','harsh'],['talkative','quiet'],['careful','careless']];
+const bgs=x=>{const r=new Set(),c=x.replace(/[^\u4e00-\u9fa5]/g,'');for(let i=0;i<c.length-1;i++){const b=c.slice(i,i+2);if(!/[我你的了是一个会很不也就都和在有吗吧呢啊着过对没]/.test(b))r.add(b)}(x.toLowerCase().match(/[a-z]{4,}/g)||[]).forEach(w=>{if(!/^(that|with|have|when|they|them|this|from|often|would|about|very|then|than|what|more|most|much|even|only|just|into|ever|never|always|myself|someone|something|people|other|others)$/.test(w))r.add(w)});return r};
+vguess=function(t,q){q=q||'';const HG=/大概|应该|可能|也许|好像|似乎|吧|有点|maybe|probably|perhaps|guess|kind of|sort of|i think|somewhat/i,UN=/不确定|不知道|说不准|不好说|难说|not sure|don't know|dont know|hard to say/i,SU=/确定|肯定|一定|绝对|完全|非常|特别|极其|十分|从不|从来|绝不|definitely|certainly|absolutely|totally|completely|very|extremely/i;
+ const h=HG.test(t),su=SU.test(t.replace(UN,'')),un=UN.test(t),u=t.replace(UN,' ').replace(/没错|没问题/g,'对').replace(/不太|不怎么/g,'不'),negs=(u.match(/不是|不|没有|没|别|从不|很少|\b(?:not|never|no|rarely|hardly|neither)\b|n't|dont/gi)||[]).length;
+ const tb=bgs(t),qb0=bgs(q),res={h:h,su:su,two:null,ov:[...tb].filter(w=>qb0.has(w)).length};
+ const m=(/还是/.test(q)&&/[？?]/.test(q))?q.match(/^(.*?)还是(.*)$/):/^\s*(?:are you|do you|would you|is it)\b/i.test(q)?q.match(/^(.*?)\bor\b(.*)$/i):null;
+ if(m&&m[1].length>1&&m[2].length>1){const L=bgs(m[1]),R=bgs(m[2]);let oL=0,oR=0;tb.forEach(w=>{if(L.has(w)&&!R.has(w))oL++;if(R.has(w)&&!L.has(w))oR++});
+  if(oL!==oR){const pole=oL>oR?1:-1,sg=(negs%2)?-pole:pole,mg=(su&&!h)?2:1;res.two=[m[1].trim(),m[2].trim()];res.s=sg;res.v=3+sg*mg;res.pole=sg>0?0:1;return res}}
+ let flip=0,same=0;AP2.forEach(([a,b])=>{const A=new RegExp(a,'i'),B=new RegExp(b,'i');if(A.test(q)&&B.test(t)&&!A.test(t)||B.test(q)&&A.test(t)&&!B.test(t))flip^=1;else if(A.test(q)&&A.test(t)||B.test(q)&&B.test(t))same=1});
+ if(!same){const qb=bgs(q);tb.forEach(w=>{if(qb.has(w))same=1})}
+ const pos=/是|对|会|常|总是|愿意|符合|同意|喜欢|像|\b(?:yes|always|often|usually|agree|love|like|am|do)\b/i.test(u);
+ if(!(negs||flip||same||pos)||(un&&!negs&&!flip&&!same)){res.s=0;res.v=3;return res}
+ const sg=((negs%2)^flip)?-1:1,mg=(su&&!h)?2:1;res.s=sg;res.v=3+sg*mg;return res};
+vxRun=function(t,qt){t=t.trim();if(!t)return;const ws=vfind(t),m=vget(),e=IE();if(!qt){ws.forEach(([w,k])=>{m[w]=[(m[w]?m[w][0]:0)+1,k]});try{localStorage.setItem('pt-vocab',JSON.stringify(m))}catch(x){}}
+ const c={};ws.forEach(([w])=>c[w]=(c[w]||0)+1);$('vxc').replaceChildren(...Object.keys(c).map(w=>{const s=document.createElement('span');s.className='vc';s.textContent=w+(c[w]>1?' ×'+c[w]:'');return s}));
+ const R=vguess(t,Q[cur].t+' '+qT(cur)),lb=MT[MODE].a,L=$('vxs'),o=vxo();o.replaceChildren();L.hidden=false;L.onclick=null;L.style.cursor='default';
+ const mk=(txt,v,rec)=>{const b=document.createElement('button');b.className='btn vxb'+(rec?' rec':'');b.textContent=txt;b.onclick=()=>pick(v);o.append(b)};
+ btns.forEach(b=>b.classList.remove('sg'));
+ if(R.s===0){L.textContent=e?'I could not tell which way you lean. Pick one:':'没听出明确的倾向，请选一个：';mk(lb[3],4);mk(e?'Not sure':'不确定',3,1);mk(lb[1],2);return}
+ const d=R.two?(R.pole===0?R.two[0]:R.two[1]).slice(0,16):(R.s>0?lb[3]:lb[1]);
+ L.textContent=(e?'I read it as: ':'我读到的是：')+(R.two?(e?'you pick "':'你选「')+d+(e?'"':'」'):'「'+d+'」')+(R.h?(e?' (hedged)':'（带犹豫）'):R.su?(e?' (firm)':'（语气肯定）'):'')+(e?'. How sure are you?':'。你有多确定？');
+ const hi=R.s>0?5:1,mi=R.s>0?4:2,rec=R.h||!R.su?1:0;mk((e?'Sure':'确定')+' · '+lb[R.s>0?4:0],hi,!rec);mk((e?'Not sure':'不确定')+' · '+lb[R.s>0?3:1],mi,rec);
+ btns[R.v-1].classList.add('sg')};
+function vxo(){let o=$('vxo');if(!o){o=document.createElement('div');o.id='vxo';o.style.cssText='display:flex;gap:8px;flex-wrap:wrap;margin:8px 0';$('vxs').after(o)}return o}
+{const _vr=vxReset;vxReset=function(){_vr();vxo().replaceChildren()}}
+/* ===== 人格分解 ===== */
+function decompHTML(V){const S=sigs(V),ax=S.filter(x=>x.k[1]!==':'),g=k=>{const x=ax.find(y=>y.k===k);return x?x.v:0};if(!ax.length)return '';
+ const lv=v=>Math.abs(v)<14?0:Math.abs(v)<26?1:2,SEC=[['能量与社交','social'],['思考方式','open'],['判断方式','tf'],['做事方式','con'],['待人方式','agr'],['情绪底色','neu'],['亲密中的不安','anx'],['亲密中的距离','avo']];
+ const lab=Object.keys(V).map(k=>TESTS[k].n+'：'+origLabel(k,V[k])).join(' · ');
+ const rows=SEC.filter(([,k])=>ax.some(x=>x.k===k)).map(([t,k])=>{const v=g(k);if(Math.abs(v)<8)return '<p><b>'+t+'：均衡</b><br>这一项接近中间，会随情境在「'+SL[k][0]+'」与「'+SL[k][1]+'」之间切换。</p>';const b=bank({k,v}),i=v>0?0:1,l=lv(v);return '<p><b>'+t+'：'+b.a[l]+'的'+b.r[l===2?1:0]+'（'+SL[k][i]+' '+(50+Math.round(Math.abs(v)))+'%）</b><br>'+STR[k][i][0]+'。最需要的是：'+STR[k][i][1]+'。</p>'}).join('');
+ const top=[...ax].sort((a,b)=>Math.abs(b.v)-Math.abs(a.v)).slice(0,3),role=x=>{const b=bank(x);return b.r[lv(x.v)===2?1:0]},tr=S.filter(x=>x.k[1]===':').map(x=>x.n+'倾向（'+(50+Math.round(x.v))+'%）');
+ return '<div class="vb"><h3>人格分解</h3><p><b>各测试标签</b><br>'+lab+'</p>'+rows+'<h4>优势角色</h4><p>'+top.map(role).join('、')+'：这几块是你最稳定的底色，遇事会先从这里发力。</p><h4>盲点与压力下的样子</h4><p>'+top.slice(0,2).map(x=>STR[x.k][x.v>0?0:1][0]).join('。')+'。'+(tr.length?'此外还有'+tr.join('、')+'，它们多半是长期形成的应对方式。':'')+'</p><h4>组合解读</h4><p>「'+comp(V).name+'」：'+top.map(x=>SL[x.k][x.v>0?0:1]+' '+(50+Math.round(Math.abs(x.v)))+'%').join(' + ')+'。这几块配在一起，你是'+role(top[0])+(top[1]?'，又带着'+role(top[1])+'的一面':'')+(top[2]?'，偶尔显出'+role(top[2])+'的样子':'')+'；压力下：'+STR[top[0].k][top[0].v>0?0:1][0]+'。</p></div>'}
+
+const E4=[["I think it is acceptable to manipulate others a little to achieve my goals.", "I think one should be open and honest and not use tricks.", "I plan ahead so that things move in a direction that benefits me.", "I am unwilling to scheme against anyone for gain.", "I am good at spotting people's weaknesses and use them when necessary.", "I would never hide the truth for personal gain.", "I think a few lies sometimes achieve more than the truth.", "I think honesty matters more than cleverness.", "In negotiations, I hide my bottom line.", "In negotiations, I openly state my bottom line.", "I remember who is useful to me and keep in touch.", "I never have an ulterior motive with my friends.", "I am good at getting others to act as I want without them noticing.", "I think success gained by manipulating others is meaningless.", "I think it is necessary to \"act\" a little at work.", "I am not used to deliberately pleasing others at work.", "I use people's trust to create opportunities for myself.", "I never take advantage of people's trust.", "I think most people are actually easy to persuade and sway.", "I would rather lose out than scheme against others.", "For long-term gain, I can accept deceiving people in the short term.", "Even for long-term gain, I would not deceive anyone.", "I know who the key people are and actively get close to them.", "I do not much care who the key people are; I only care whether we are genuine with each other.", "I often think first about what others can do for me."], ["I feel I was born to be a leader.", "I do not feel I am any more special than others.", "I really enjoy being noticed and praised.", "I do not need others' praise to feel validated.", "I am confident in my abilities and feel I am better than most people.", "When I hear that someone is better than me, I simply admire them.", "I want others to treat me as someone important.", "I am glad to give credit to others.", "I feel I deserve better treatment than others.", "I feel I am no different from most people.", "I often steer the conversation toward myself.", "I rarely bring up my own achievements.", "If no one notices my achievements, I feel very resentful.", "If no one notices my achievements, I do not mind at all.", "I feel that many rules do not apply to someone like me.", "I follow the rules and do not feel I deserve special privileges.", "I often imagine achieving great success or influence.", "I rarely imagine how successful I might be.", "When criticised, I feel the other person does not understand me enough.", "When criticised, I first consider whether the other person has a point.", "I really enjoy being admired or envied.", "I do not much enjoy being admired; it makes me uncomfortable.", "I hope my name will be remembered by many people.", "I do not care whether my name is remembered.", "I feel I have the potential to become someone great."], ["I rarely feel guilty about things I have done.", "After doing something wrong, I cannot let it go for a long time.", "I like excitement and often want to do something risky.", "I do not like taking risks and prefer to play safe.", "When I see others sad, I usually feel nothing.", "I easily feel sad about what happens to others.", "Breaking a promise is no big deal to me.", "Breaking a promise makes me very uneasy.", "I sometimes ignore the rules and do things that worry the people around me.", "I try to follow the rules so that the people around me do not worry.", "I quickly stop caring about other people's anger and blame.", "When others are angry with me or blame me, I seriously think about what I did badly.", "When I see others get hurt, I can usually shrug it off quickly.", "When I see others get hurt, I cannot help wanting to help.", "I hate being restricted and often want to break the routine.", "I can accept reasonable restrictions and do not feel wronged.", "I am willing to take some risks for excitement.", "I rarely do dangerous things for excitement.", "Sometimes I lie and do not think it is a big deal.", "I rarely lie, and even small lies make me uneasy.", "I rarely worry that my actions might hurt others.", "I often worry that my actions might hurt others.", "I have done things on impulse that surprised even me.", "Before acting, I usually think things through.", "I rarely feel guilty about breaking rules."], ["When I see others embarrass themselves, I find it funny.", "When I see others embarrass themselves, I want to help them out.", "I sometimes say things on purpose just to see others uncomfortable.", "I never say things on purpose to make others uncomfortable.", "In online arguments, I enjoy leaving the other person speechless.", "In online arguments, I prefer to reason calmly.", "I think some people simply deserve to be taught a lesson.", "I think nobody should be deliberately taught a lesson.", "Some rather cruel jokes I actually find more fun.", "I find cruel jokes not funny at all.", "When I see a rival stumble, I am secretly pleased.", "When I see a rival stumble, I feel sorry for them.", "I like winning arguments, even if it embarrasses the other person.", "I would rather lose to someone than embarrass them.", "When I see others anxious, I sometimes find it amusing.", "When I see others anxious, I want to comfort them.", "I think people who do wrong should be made to suffer a bit.", "I would rather people who do wrong reform than suffer.", "I tell embarrassing stories about others behind their backs and find it thrilling.", "I do not tell embarrassing stories about others behind their backs.", "Sometimes I want to see how others look when they are provoked.", "I do not like seeing others angry.", "I think mocking the weak is no big deal.", "I never mock the weak.", "I am especially interested in \"making others eat humble pie\"."]];DK.forEach((d,k)=>d[3].forEach((t,i)=>{if(E4[k]&&E4[k][i])EN[t]=E4[k][i]}));
+/* 长句：按分句判断，取“但是”之后或和题目最相关的一句；矛盾时让用户自己选 */
+const vg1=vguess;vguess=function(t,q){const CT=/但是|但|可是|不过|\bhowever\b|\bbut\b/i,SP=/[，,。.；;！!？?、\n]/,cl=t.split(SP).map(x=>x.trim()).filter(x=>x.length>1);if(cl.length<2)return vg1(t,q);
+ const k=t.search(CT);if(k>=0){const tail=t.slice(k).replace(CT,'').trim(),r=vg1(tail,q);if((r.s!==0||r.two)&&!/希望|想要|想成为|\bwish\b|\bhope\b/i.test(tail))return r}
+ const rs=cl.filter(x=>!/希望|想要|想成为|\bwish\b|\bhope\b/i.test(x)).map(x=>vg1(x,q)).filter(r=>r.s!==0||r.two);if(!rs.length)return vg1(t,q);
+ const rel=rs.filter(r=>r.ov>0),use=rel.length?rel:rs;if(use.some(r=>Math.sign(r.s)!==Math.sign(use[0].s))){const w=use.reduce((a,r)=>a+(r.s||0)*(1+(r.ov||0)),0),r=vg1('',q);if(!w){r.s=0;r.v=3;return r}r.s=w>0?1:-1;r.v=3+r.s;r.h=true;r.su=false;return r}
+ return use.reduce((a,b)=>b.ov>=a.ov?b:a)};
+let VT=0;$('vxi').addEventListener('input',()=>{clearTimeout(VT);const t=$('vxi').value;if(t.trim().length>3)VT=setTimeout(()=>vxRun(t,1),1400)});
+{const _v2=vxReset;vxReset=function(){clearTimeout(VT);_v2()}}
+/* ===== 综合命名：短名 + 意象 ===== */
+/* ===== 综合命名 v3：短名字，按组合配 ===== */
+const NO={social:['篝火','深潭'],open:['星河','磐石'],tf:['清霜','暖潮'],con:['经纬','流云'],agr:['春风','孤锋'],neu:['薄冰','静湖'],anx:['守灯','晴空'],avo:['孤岛','敞门']};
+const NS={'依赖型':'藤影','报复型':'刻痕','回避型':'退潮','强迫型':'刻度','表演型':'追光','自恋型':'登高','多疑型':'哨灯','情绪波动型':'潮汐','疏离型':'远山','奇异型':'异境','反社会型':'逆刃','权谋':'棋局','自恋':'冠冕','冷酷':'冷锋','施虐':'角力'};
+comp=function(V){const A=sigs(V),S=A.filter(x=>x.k[1]!==':'&&Math.abs(x.v)>=8).sort((a,b)=>Math.abs(b.v)-Math.abs(a.v)),SP=A.filter(x=>x.k[1]===':'&&x.v>=8).sort((a,b)=>b.v-a.v);
+if(!S.length&&!SP.length)return {name:'中道行者',tags:'各维度都接近中间',basis:'没有哪一项明显偏离中间，说明你会随情境灵活切换。'};
+const md=x=>bank(x).a[Math.abs(x.v)<14?0:1],no=x=>NO[x.k][x.v>0?0:1],sp=SP[0]&&SP[0].v>=14&&NS[SP[0].n]?SP[0]:null;
+const name=sp?md(S[0]||sp)+NS[sp.n]:S.length?md(S[0])+no(S[1]||S[0]):md(SP[0])+(NS[SP[0].n]||'行者');
+return {name,tags:[...S.slice(0,3).map(md),...SP.slice(0,2).map(x=>x.n)].join(' · '),basis:[...S.slice(0,5).map(x=>SL[x.k][x.v>0?0:1]+' '+(50+Math.abs(Math.round(x.v)))+'%（'+x.src+'）'),...SP.slice(0,2).map(x=>x.n+' '+(50+Math.round(x.v))+'%（'+x.src+'）')].join(' · ')}};
+const E5=[["Before any big decision, I must ask the people around me first.", "When I am alone, I often feel uneasy or helpless.", "Even when I disagree, I find it hard to say \"no\" to people close to me.", "I fear being left by important people and would rather compromise than lose them.", "I can make decisions alone with ease and live with the results.", "Living or travelling alone does not bother me at all.", "I often need others to tell me what to choose.", "When people close to me ignore me, I feel completely lost.", "Even with no one backing me, I can stick to my decisions.", "To avoid being disliked, I often agree to things I do not want to do.", "I am used to looking after myself and rarely rely on others.", "I feel I cannot do things well without a dependable person beside me.", "I rarely change my mind out of fear of being abandoned."], ["After being hurt, I remember it for a long time and want the other person to pay.", "I quietly wait for a chance to let those who hurt me taste the same.", "\"An eye for an eye\" seems fair to me.", "When treated unfairly, I replay it in my head and resent it.", "After being offended, I usually let it go quickly and do not pursue it.", "Even when betrayed, I would rather keep away than take revenge.", "I keep a mental list of every hurt others have done me.", "When someone who hurt me has bad luck, I feel satisfied.", "I think forgiving matters more than making others pay.", "If I am cheated, I will make the other side pay.", "After being wronged, I prefer to put my energy into my own life.", "I can wait a very long time to \"even the score\".", "I rarely think about old grudges."], ["I fear criticism or mockery, so I try not to be noticed.", "Unless I am sure someone likes me, I dare not approach them.", "I often skip new attempts or social chances for fear of embarrassing myself.", "I feel inferior to others, so I rarely say what I really think.", "I hardly feel nervous when others evaluate me.", "I can act naturally even in front of strangers.", "I often feel others are quietly judging me.", "After a small mistake, I feel upset for a long time and ashamed.", "Speaking up in a crowd does not make me very nervous.", "I would rather stay in a familiar circle than meet new people.", "Being rejected is no big deal to me.", "I often hide my talents for fear of being laughed at.", "I am happy to meet new friends in unfamiliar places."], ["When things are not done to my standard, I feel awful and would rather redo them myself.", "I spend a lot of time checking details and rules again and again.", "I find it hard to hand tasks to others for fear they will do them badly.", "Even when resting, I feel I am wasting time and feel guilty.", "\"Good enough\" is fine; I do not obsess over perfection.", "I can calmly leave things for others to handle.", "If things are not arranged neatly, I keep thinking about it.", "I often set very strict rules for myself and must follow them.", "When plans are disrupted, I accept it quickly.", "After finishing something, I check again and again for mistakes.", "I feel a bit of mess in life is no problem.", "I care more about doing it \"the best\" than enjoying the process.", "I would not redo something over a small flaw."], ["I need to be the center of attention, or I feel let down.", "I express emotions in an exaggerated, open way; people say I am dramatic.", "I use my looks or behaviour to attract attention.", "I am easily swayed by others' opinions or trends.", "I do not care whether anyone notices me.", "I usually express emotions in a restrained, flat way.", "I like telling my experiences with exaggerated tone and expressions.", "When ignored, I find ways to win everyone's attention back.", "In a crowd, I prefer to stay quietly at the edge.", "I care a lot what others think of my clothes and appearance.", "My mood is steady; I hardly exaggerate feelings to get attention.", "I easily become overly warm with new acquaintances and get chummy fast.", "I do not need an audience to be happy by myself."], ["I believe I am better and more special than most people.", "I expect others to recognise my achievements and am sensitive about it.", "In a team, I find it hard to accept someone being valued above me.", "I often imagine achieving huge success or influence.", "I readily admit I am not as good as others.", "Others' success makes me truly happy and never uncomfortable.", "I feel my talent has not yet been fully recognised by the world.", "I often feel others should listen to my opinions more.", "I easily accept that someone is better than me.", "When criticised, I feel hurt and want to argue back at once.", "I see myself as an ordinary person, nothing special.", "I care a lot about my standing and image in others' minds.", "I only wish others well on their success, without comparing."], ["I often suspect hidden motives in others, even when they seem friendly.", "I find it hard to trust anyone with secrets, fearing misuse or leaks.", "Even a casual remark makes me wonder whether it is aimed at me.", "I find it hard to forgive; I think they will hurt me again sooner or later.", "I usually trust others' kindness completely.", "I tend to think the best of people.", "When someone is suddenly very nice to me, I suspect an agenda.", "When I hear whispering, I feel they may be talking about me.", "I am willing to trust people I have just met.", "I watch for hidden meanings in what people say.", "I usually choose to believe others' explanations.", "I keep important things from most people so I cannot be used.", "I rarely suspect friends of speaking ill of me behind my back."], ["My mood swings sharply within a short time.", "My close relationships run hot and cold, sometimes idealised, sometimes disappointing.", "I often feel empty and do not know what I really want.", "When anger comes, I can hardly control it and often regret it afterwards.", "My emotions are stable and rarely affected by small things.", "I have always been clear about who I am and what I want to do.", "A small thing can turn me from happy to low.", "I sometimes say harsh words to people near me and regret them later.", "My mood changes little during a day.", "I often feel misunderstood and lonely.", "My goals for the future are clear and steady, and I rarely waver.", "My view of people keeps flipping between good and bad, very quickly.", "I rarely have impulses that feel out of control."], ["I have little interest in forming close relationships with others.", "I almost always choose to do things alone.", "Neither praise nor criticism from others moves me.", "I rarely feel strong joy about anything.", "Having close friends around makes me very content.", "I care a lot about what others think of me.", "My interest in romance or physical closeness is weaker than most people's.", "People say I am cold and hard to approach.", "I like sharing my thoughts and feelings with others.", "Even with people around, I often feel like an outsider.", "A close relationship can make me especially happy.", "I have almost no one to confide in and do not feel I need one.", "I actively join in various activities with friends."], ["I sometimes feel certain coincidences around me carry messages for me.", "I believe I have special perceptions or intuition that others lack.", "I sometimes hear or see things others do not notice.", "I get especially tense around people, even once I know them well.", "I believe things are just as they appear on the surface.", "My speech and dress are much like most people's.", "People often say my ideas or behaviour are a bit odd.", "I often feel others have opinions about me or talk about me.", "Mysterious or supernatural things do not interest me.", "I often speak in a roundabout way that others struggle to follow.", "I can read others' expressions and hints quite naturally.", "I often believe things others find unreasonable.", "I do not feel uneasy in social settings."], ["I have repeatedly done things that broke the law or rules.", "To get benefits, I lie or make up an identity.", "I often act on impulse without planning ahead.", "I lose my temper easily and sometimes get physical with people.", "I care a lot whether my actions are lawful and proper.", "I never deliberately deceive others.", "I often disregard my own or others' safety.", "I often cannot keep a job or repay debts on time.", "I feel genuinely guilty about harm I cause.", "When I hurt someone, I feel that is their own problem.", "I think of consequences before deciding.", "Since childhood I have broken rules and got into trouble.", "I rarely get into arguments or conflicts with others."]];TR.forEach((d,k)=>d[2].forEach((t,i)=>{if(E5[k]&&E5[k][i])EN[t]=E5[k][i]}));
+
+/* ===== 综合叙述 v4：把所有作答合在一起，像心理咨询师那样讲 ===== */
+let INX;
+const PX=[['avo',1,'social',1,'人群里活跃，心里设防'],['avo',1,'social',-1,'独处又设防，靠距离换安全感'],['avo',-1,'social',1,'主动靠近，也愿被靠近'],['anx',1,'avo',1,'渴望亲密，又怕受伤而后退'],['anx',1,'agr',1,'为留住关系常压下自己'],['avo',1,'agr',1,'待人温和，内心不轻易示人'],['neu',1,'con',1,'标准高又敏感，常把自己逼得很紧'],['neu',1,'con',-1,'情绪耗掉启动的力气，事情容易拖'],['neu',-1,'con',1,'压力下仍有秩序，是别人眼里的定心骨'],['open',1,'con',-1,'点子多，不爱被束缚，开头容易比结尾精彩'],['open',1,'con',1,'有想象，也能落地，想到的事多半会做成'],['open',-1,'con',1,'信验证过的方法，步步为营'],['tf',1,'agr',-1,'重逻辑又直率，判断准，但听的人可能觉得偏冷'],['tf',-1,'agr',1,'重感受又温和，常是别人的情绪避风港，也容易接住太多'],['neu',-1,'open',1,'好奇而不慌，敢探索也沉得住气'],['neu',1,'open',1,'想象力在压力下容易变成对最坏情况的预演'],['social',1,'neu',-1,'外向又稳定，容易带动气氛'],['anx',-1,'neu',1,'日常敏感，关系里却笃定']];
+const advL=v=>{v=Math.abs(v);return v<14?'略带':v<26?'明显':'鲜明'};
+function finP(k){const x=prog(k);if(!x||!x.A||x.A.filter(Boolean).length<6)return null;const a=x.A,Qs=qv(k,x),t=TESTS[k],na=[];
+if(k==='mbti'){const s=[0,0,0,0],c=[0,0,0,0];Qs.forEach((q,i)=>{if(a[i]){s[q.d]+=(a[i]-3)*(q.r?-1:1);c[q.d]++}});let code='';const rows=D.map((d,i)=>{let p=50;if(c[i]<3)na.push(i);else p=50+Math.round(s[i]/c[i]*25*c[i]/(c[i]+3));code+=p>=50?d[0]:d[1];return [d,p]});return {code,rows,na,part:1}}
+const G=t.G,s=G.map(()=>0),c=G.map(()=>0);Qs.forEach((q,i)=>{if(a[i]){s[q.d]+=q.r?5-a[i]:a[i]-1;c[q.d]++}});
+return {r:G.map((g,d)=>{if(c[d]<3){na.push(d);return [g,50]}return [g,Math.round(50+(s[d]/(4*c[d])*100-50)*c[d]/(c[d]+3))]}),na,part:1}}
+function story(V,c){INX=null;try{INT(V)}catch(e){}const I=INX,out=[],p=t=>out.push('<p>'+t+'</p>');
+if(!I||!I.top.filter(k=>Math.abs(I.g(k))>=8).length){p('你的作答在各个维度上都落在中间地带，没有哪一项特别突出。这通常意味着你会随情境灵活切换：需要外放时能外放，需要收敛时也能收敛。适应力是你的优势；要留意的是，“都可以”有时会让你不太清楚自己真正想要什么。');return out}
+const {ph,LOOPS,PROT,RQ,PR,ex,g,lb}=I,st=k=>Math.abs(g(k))>=8,top=I.top.filter(st),sg=k=>g(k)>0?'+':'-',tn=Object.keys(V).map(k=>TESTS[k].n).join('、'),cp=comp(V);
+const pre=DEVMODE?'':'把你已回答的 '+c.a+' 道题放在一起看（'+tn+'），'+(c.p>=100?'样本相当完整，这份画像比较稳':c.p>=50?'样本过半，轮廓已经比较清楚':'样本还不多，下面只是初步的轮廓，答得越多越准')+'。';
+p(pre+'我先说最先注意到的，是你的底色：'+top.map(k=>advL(g(k))+'「'+lb(k)+'」').join('、')+'。落到日常里，就是'+top.slice(0,2).map(k=>ph[k+sg(k)]).join('；而且')+'。');
+const ro=k=>bank({k,v:g(k)}).r[Math.abs(g(k))<26?0:1],pr=[];for(let i=0;i<top.length;i++)for(let j=i+1;j<top.length;j++){const a=top[i],b=top[j],hit=PX.find(x=>(x[0]===a&&x[1]===Math.sign(g(a))&&x[2]===b&&x[3]===Math.sign(g(b)))||(x[0]===b&&x[1]===Math.sign(g(b))&&x[2]===a&&x[3]===Math.sign(g(a))));pr.push('「'+lb(a)+'」遇上「'+lb(b)+'」'+(hit?'，'+hit[4]:'：既有'+ro(a)+'的一面，也有'+ro(b)+'的一面，在不同情境里会交替登场'))}
+if(pr.length)p('再往里看一层，这些倾向不是各自为政，而是彼此改写。'+pr.slice(0,3).join('；')+'。');
+const at=V.at?origLabel('at',V.at):'',rl=['anx','avo'].filter(st).map(k=>ph[k+sg(k)].replace(/^在亲密关系里，/,'')),dk=V.dk?sigs(V).filter(x=>x.k[0]==='d').slice(0,2).map(x=>DKD[x.n]&&DKD[x.n].h).filter(Boolean):[],rp=[];
+if(at)rp.push('放到亲密关系里看，你的作答更接近「'+at+'」风格'+(rl.length?'：'+rl.join('；'):''));else if(rl.length)rp.push('在亲密关系里，'+rl.join('；'));
+if(st('agr'))rp.push(ph['agr'+sg('agr')]);
+if(rp.length)p(rp.join('。')+'。');rp.length=0;
+const SPS=sigs(V).filter(x=>x.k[1]===':'&&x.v>=8).sort((a,b)=>b.v-a.v).slice(0,3);
+if(SPS.length)p('再深一层，有'+(SPS.length>1?'几条':'一条')+'线比较突出：'+SPS.map(x=>{const d=x.k[0]==='t'?TRD[x.n]:DKD[x.n];return '「'+x.n+'」（'+(50+Math.round(x.v))+'%）——'+((d&&d.h)||'')+(d&&d.w?'；'+d.w:'')}).join('。')+'。这些是倾向，不是诊断：多半是你长期形成的应对方式，在合适的情境里甚至是资源。');
+if(rp.length)p(rp.join('。')+'。');
+const k0=top[0],k1=top[1],S0=STR[k0][g(k0)>0?0:1];
+const nu=t=>t.replace(/^压力下[，]?/,'');p('压力来的时候，'+nu(S0[0])+(k1?'；'+nu(STR[k1][g(k1)>0?0:1][0]):'')+'。'+(LOOPS.length?'常见的情形是——'+LOOPS.slice(0,2).map(x=>x[2]).join(''):'')+'这时你最需要的是：'+S0[1]+'。');
+p('你真正可以依靠的资源是：'+PROT.slice(0,3).join('；')+'。往前走一步的话，可以试试：'+PR[0]+(RQ[0]?' 也值得安静地问问自己：'+RQ[0]:''));
+const NT=DEVMODE?[]:noteGet();if(NT.length>=2){const hg=NT.filter(x=>x.h).length/NT.length,fm=NT.filter(x=>x.su&&!x.h).length/NT.length;p('另外，从你自己的说法里也能看出一些东西：你用自己的话回答过 '+NT.length+' 道题，其中 '+Math.round(hg*100)+'% 带着犹豫，'+Math.round(fm*100)+'% 说得很肯定。'+(hg>=.4?'你习惯给自己留余地，不愿把话说死，这让你不容易走极端，也可能让旁人猜不透你真正想要什么。':fm>=.4?'你表态干脆，立场清楚，要留意别人不一定跟得上你的节奏。':'你的语气有松有紧，会按事情的分量调整，不是一味肯定或一味保留。')+'记录册里最近的几条：'+NT.slice(-3).map(x=>'「'+x.t.slice(0,24)+'」→'+x.l).join('；')+'。')}
+p('如果让我用一句话概括：你是「'+cp.name+'」——一个在「'+lb(k0)+'」与「'+(k1?lb(k1):'自我照顾')+'」之间寻找平衡的人，最大的资源是'+PROT[0]+'，最值得照顾的是'+(LOOPS.length?LOOPS[0][1]:'给自己留出恢复的时间')+'。');
+if(g('neu')>=20||g('t:情绪波动型')>=15)p('提醒：如果这些感受持续两周以上，并影响睡眠、饮食、工作或关系，建议尽早联系专业的心理咨询师或精神科医生。如果你有伤害自己的念头，请立即联系当地的紧急电话，或身边可信任的人。');
+return out}
+SY=function(){const ks=Object.keys(TESTS),V={};ks.forEach(k=>{const v=FIN(k)||(DEVMODE?null:finP(k));if(v)V[k]=v});const m=Object.keys(V).length,c=cmp();
+if(!m)return ['综合画像','还没有开始作答','先答几道题，这里就会生成你的画像。',ks.map(k=>'<div class=dim><div class=lab><span>'+TESTS[k].n+'</span><span>未作答</span></div></div>').join(''),'<p>哪怕只答了几道题，也能得到一份初步的画像；答得越多，越准。</p>','综合画像由规则根据你的作答自动生成，仅供自我了解和娱乐，不是临床诊断。'];
+const cp=comp(V),p=story(V,c);
+if(!DEVMODE&&ks.some(k=>hist(k).length))p.push('<p><button class=link id=mg>'+(MERGE?'查看单次结果':'合并所有次数')+'</button></p>');
+p.push('<p><b>计算依据</b><br>'+cp.basis+'</p>');
+{const rc=ks.map(k=>({n:TESTS[k].n,c:allAtt(k).length+((prog(k)&&prog(k).A.some(Boolean)&&!prog(k).A.every(Boolean))?1:0)})).filter(o=>o.c),nq=ks.reduce((q,k)=>q+allAtt(k).reduce((z,o)=>z+o.a.A.filter(Boolean).length,0),0),nn=noteGet().length;
+p.push('<p><b>AI 分析</b><br>'+(DEVMODE?'开发者模式：AI 会按你设定的参数来写。':rc.length?'已记录：'+rc.map(o=>o.n+' '+o.c+' 次').join('、')+'，共 '+nq+' 个选择'+(nn?'，另有你自己输入的 '+nn+' 条话':'')+'。每一次、每一个选项，AI 都会读。':'还没有记录。先做完一个测试，再来这里。')+'</p>');
+p.push('<p><button class=btn id=ai>让 AI 读完我的全部记录，写专属分析与方案</button></p>')}
+const rows=ks.map(k=>{const v=V[k],t=v?origLabel(k,v)+(v.part?'（初步）':''):'未作答';return '<div class=dim><div class=lab><span>'+TESTS[k].n+'</span><span>'+(v?'<b>'+t+'</b>':t)+'</span></div></div>'}).join('');
+return [cp.name,cp.tags,DEVMODE?'按你设定的参数综合得出':'综合 '+m+' 项测评、'+c.a+' 道题得出的整体画像',rows,p.join(''),'综合画像由规则根据你的作答自动生成，仅供自我了解和娱乐，不是临床诊断。']};
+
+/* ===== 选项补丁 v2：记录册、口语词表、快捷说法 ===== */
+const noteGet=()=>{try{return JSON.parse(localStorage.getItem('pt-notes')||'[]')}catch(e){return []}};
+const _pk=pick;pick=function(v){if(!lock){try{const t=$('vxi').value.trim();if(t.length>1&&Q&&Q[cur]){const R=vguess(t,Q[cur].t+' '+qT(cur)),n=noteGet();n.push({k:K,i:cur,q:Q[cur].t,t:t.slice(0,80),v,l:MT[MODE].a[v-1],h:!!R.h,su:!!R.su,d:Date.now()});localStorage.setItem('pt-notes',JSON.stringify(n.slice(-300)))}}catch(e){}}_pk(v)};
+const NORM=[[/说的就是我|就是我|太像我了|太像了|一模一样|说中了|被你说中/g,'是，非常'],[/太对了|对对对|对啊|没毛病|可不是|那可不|八九不离十|相当对/g,'对，非常'],[/一点都不|根本(?:没有|没|不)|压根(?:没有|没|不)?|才不|才没有|哪有|怎么可能|绝对不|从来没有|没这回事|并没有|不存在|不至于|八竿子/g,'绝对不'],[/几乎不|极少|难得|从没|从未/g,'从不'],[/经常|老是|一直|每次|天天|动不动|时不时/g,'总是'],[/看情况|视情况|分情况|一般般|还行|还好|凑合|马马虎虎|说不上|时好时坏|一半一半|半对半错/g,'不确定'],[/偶尔|有时候|有时|间或/g,'可能会'],[/嗯嗯|嗯|是的|是啊|对的|可以/g,'是'],[/不是的|不对|没有的事|算了吧|拉倒|不行/g,'不'],[/\b(?:yeah|yep|yup|sure|for sure|totally|absolutely|100%)\b/gi,'yes very'],[/\b(?:nope|nah|no way|not really|not at all)\b/gi,'not'],[/\b(?:kinda|sorta|ish|meh)\b/gi,'kind of']];
+const vg3=vguess;vguess=function(t,q){return vg3(NORM.reduce((s,[r,w])=>s.replace(r,w),t),q)};
+AP2.push(['依赖','独立'],['迁就','坚持'],['记仇','大度'],['原谅','报复'],['怨恨','释怀'],['在意评价','不在乎'],['害羞','大方'],['自在','拘谨'],['完美','凑合'],['严格','宽松'],['整齐','凌乱'],['夸张','平淡'],['外露','克制'],['爱出风头','低调'],['优秀','普通'],['特别','平凡'],['谦虚','自负'],['怀疑','相信'],['提防','信任'],['忽冷忽热','稳定'],['空虚','充实'],['冲动','克制'],['愤怒','平和'],['冷淡','热情'],['亲密','疏远'],['迷信','理性'],['奇怪','正常'],['欺骗','诚实'],['撒谎','坦白'],['违规','守法'],['愧疚','无所谓'],['内疚','没感觉'],['操纵','坦诚'],['利用','真诚'],['嘲笑','尊重'],['forgive','grudge'],['trust','suspect'],['honest','lie'],['independent','dependent'],['modest','arrogant']);
+/* ===== 人格原型库 v5：整体匹配，不再拼词 ===== */
+const AX={s:"social",o:"open",t:"tf",c:"con",a:"agr",n:"neu",x:"anx",v:"avo"};
+const ARC=[
+["火种","s+o+c-","走到哪里，哪里就有话题和点子。",["你像一粒火种：想法来得快，热情也来得快，身边的人常被你一句话点着。你需要新鲜感，也需要有人接得住你的兴奋。","别人眼里你很有感染力，只有你自己知道，兴头过去之后，有些事被放在了半路。你不是不负责，是热度和耐力不是同一种燃料。","往前走一步：给每个点子设一个「最小的一步」，先把一件事做完，再点下一把火。"]],
+["灯塔","s+c+n-t+","稳、亮、方向清楚，别人迷路时会想到你。",["你做事有章法，又愿意站到人前。情绪不容易被小事掀翻，所以大家习惯把难题递给你。","你很少说累，别人也就默认你不会累。你的盲点是：一直在照亮别人，却很少让别人看见你也需要被照顾。","往前走一步：允许自己偶尔不当那个最可靠的人，把一部分重量交出去。"]],
+["暖炉","s+a+t-","有你在，场子就暖了。",["你天生会接住人：谁情绪不对，你往往比谁都先察觉。你相信关系是用来互相取暖的，也愿意先伸出手。","代价是，你容易把别人的情绪当成自己的功课，很多说不出口的「不」都存在了心里。","往前走一步：温暖不等于没有边界，能说出自己的需要，才是更长久的暖。"]],
+["深海","s-o+n+t-","表面平静，里面是一整片海。",["你的内心世界很丰富，感受细、想象多，一句话、一个眼神都会在你心里转很多圈。你更愿意对少数人说真话。","外人看你安静，其实你在认真地感受世界。累的时候你需要独处，但独处久了，想法会越转越深，甚至越转越暗。","往前走一步：把心里的画面写下来、画出来，或说给一个可信的人，海才有出口。"]],
+["孤峰","s-t+c+v+","自成体系，靠自己就能走很远。",["你独立、冷静、有标准，习惯自己想清楚再行动。你不爱把脆弱摊给别人，因为你信任的是能力，而不是安慰。","你的距离感让人觉得安全，也让人觉得难靠近。能真正走进你的人不多，但一旦进来，就是长期的。","往前走一步：每周向一个可信的人提一个很小的请求，被帮助也是一种能力。"]],
+["匠心","s-o-c+n-","慢慢来，把一件事做到靠谱。",["你信奉验证过的方法和一步一步的积累，不爱折腾，但交到你手上的事，多半不会出岔子。","你的稳是一种稀缺的品质，但有时也会让你错过「还没被证明过」的机会。","往前走一步：给新事物一个小小的试用期，你会发现自己没有想象中那么不适应变化。"]],
+["旷野","o+c-v+","不想被定义，也不想被圈住。",["你要自由、要空间、要选择权。规则、时间表、被安排好的人生，都会让你本能地想后退。","你不是不认真，只是认真的方式不被常规容纳。你可能反复开始，也反复离开，因为你在找真正属于你的那条路。","往前走一步：自由也需要一点骨架，给最重要的一件事一个固定的时间，其余随意。"]],
+["渡口","a+t-x+n+","总在接别人过河，自己却很少靠岸。",["你对关系很投入，也很敏感，对方一句话的语气都会在你心里转半天。你习惯先照顾别人的感受，再想自己的。","你的不安常藏在体贴后面：为了不被丢下，你愿意多忍一点。时间久了，委屈会一点点积起来。","往前走一步：练习用「事实、感受、请求」三句话说出需要。被爱，不需要靠付出来换。"]],
+["锋刃","t+a-c+","说真话，做对事，不绕弯。",["你看问题快而准，不爱虚的，对不合逻辑的东西忍耐度很低。你尊重能力，也尊重边界。","你的直接是一种诚意，但别人未必都接得住：你以为在讲事实，对方有时听到的是否定。","往前走一步：先肯定一个具体的点，再说问题，你的锋利会变成信任。"]],
+["薄冰","n+c+x+","标准很高，所以每一步都走得很小心。",["你对自己要求苛刻，又很敏感，所以总在检查、总在担心哪里不够好。别人看到的是你的靠谱，你看到的是没做到的部分。","你不是软弱，你是太用力。越想做好，越难允许自己松一口气。","往前走一步：给一件事设一条「够好线」，到点收工，然后看看世界有没有因此塌下来。"]],
+["静湖","n-a+x-v-","稳定、坦诚，让人安心。",["你情绪稳，在关系里有安全感，不需要持续确认，需要时也愿意开口。你让身边的人放松。","你的优势是不内耗；要留意的是，别因为自己不太焦虑，就低估别人的不安。","往前走一步：多问一句「你现在需要什么」，你的稳会更有温度。"]],
+["流云","c-o+n+","想法很多，情绪也跟着天气走。",["你的脑子里总有新的东西，但情绪和精力像天气一样变化，开始一件事常常要先跟自己的心情谈判。","拖延对你不是懒，是情绪占掉了启动的力气。","往前走一步：十分钟启动法，只承诺开始，不承诺做完。"]],
+["回潮","x+v+","想靠近，又怕受伤。",["你渴望亲密，又本能地设防：靠近一步，退两步。你在关系里常常两头拉扯，自己也说不清到底要什么。","这不是你矛盾，是你曾经需要保护自己。","往前走一步：延迟确认加小额求助，一点点积累「靠近也没事」的经验。"]]];
+function arche(V){const S=sigs(V),g=k=>{const z=S.find(y=>y.k===k);return z?z.v:0},xv=k=>Math.max(-1.2,Math.min(1.2,g(k)/30));
+if(!Object.values(AX).some(k=>Math.abs(g(k))>=8))return null;
+return ARC.map(a=>{const m=a[1].match(/[a-z][+-]/g),on=new Set(m.map(z=>AX[z[0]]));let s=m.reduce((q,z)=>q+(z[1]==="+"?1:-1)*xv(AX[z[0]]),0)/Math.sqrt(m.length);Object.values(AX).forEach(k=>{if(!on.has(k))s-=.12*Math.abs(xv(k))});return {a,s}}).sort((p,q)=>q.s-p.s)}
+const comp0=comp;comp=function(V){const o=comp0(V),A=arche(V);if(!A)return o;const sp=sigs(V).filter(x=>x.k[1]===":"&&x.v>=8).sort((a,b)=>b.v-a.v).slice(0,2).map(x=>x.n);
+return {name:A[0].a[0],tags:"主型 "+A[0].a[0]+(A[1].s>=.6*A[0].s&&A[1].s>.35?" · 副型 "+A[1].a[0]:"")+(sp.length?" · "+sp.join(" · "):""),basis:o.basis}};
+story=function(V,c){INX=null;try{INT(V)}catch(e){}const I=INX,out=[],p=t=>out.push("<p>"+t+"</p>"),A=arche(V);
+if(!I||!A){p("你的作答在各个维度上都落在中间地带，没有哪一项特别突出。这样的人最大的优势是适应力：需要外放时能外放，需要收敛时也能收敛。要留意的是，「都可以」有时会让你不太清楚自己真正想要什么。");return out}
+const g=I.g,tn=Object.keys(V).map(k=>TESTS[k].n).join("、"),a=A[0].a,b=A[1].s>=.6*A[0].s&&A[1].s>.35?A[1].a:null;
+p((DEVMODE?"":"把你已回答的 "+c.a+" 道题放在一起看（"+tn+"），"+(c.p>=100?"样本相当完整，这份画像比较稳":c.p>=50?"样本过半，轮廓已经比较清楚":"样本还不多，下面只是初步的轮廓，答得越多越准")+"。")+"综合所有作答，我会把你放在「"+a[0]+"」这一类：<b>"+a[2]+"</b>");
+a[3].forEach(p);
+if(b)p("你身上还有一层「"+b[0]+"」的底色："+b[2]);
+const SPS=sigs(V).filter(x=>x.k[1]===":"&&x.v>=8).sort((a,b)=>b.v-a.v).slice(0,3);
+if(SPS.length)p("再深一层，有"+(SPS.length>1?"几条":"一条")+"线比较突出："+SPS.map(x=>{const d=x.k[0]==="t"?TRD[x.n]:DKD[x.n];return "「"+x.n+"」（"+(50+Math.round(x.v))+"%）——"+((d&&d.h)||"")+(d&&d.w?"；"+d.w:"")}).join("。")+"。这些是倾向，不是诊断：多半是你长期形成的应对方式，在合适的情境里甚至是资源。");
+const NT=DEVMODE?[]:noteGet();if(NT.length>=2){const hg=NT.filter(x=>x.h).length/NT.length,fm=NT.filter(x=>x.su&&!x.h).length/NT.length;p("另外，从你自己的说法里也能看出一些东西：你用自己的话回答过 "+NT.length+" 道题，其中 "+Math.round(hg*100)+"% 带着犹豫，"+Math.round(fm*100)+"% 说得很肯定。"+(hg>=.4?"你习惯给自己留余地，不愿把话说死，这让你不容易走极端，也可能让旁人猜不透你真正想要什么。":fm>=.4?"你表态干脆，立场清楚，要留意别人不一定跟得上你的节奏。":"你的语气有松有紧，会按事情的分量调整。")+"记录册里最近的几条："+NT.slice(-3).map(x=>"「"+x.t.slice(0,24)+"」→"+x.l).join("；")+"。")}
+if(g("neu")>=20||g("t:情绪波动型")>=15)p("提醒：如果这些感受持续两周以上，并影响睡眠、饮食、工作或关系，建议尽早联系专业的心理咨询师或精神科医生。如果你有伤害自己的念头，请立即联系当地的紧急电话，或身边可信任的人。");
+return out};
+/* ===== 对话补丁 v3：数字、更多口语 ===== */
+NORM.push([/同感|我也是|我也一样|同意|赞同|没错/g,"是"],[/不同意|不赞同|不认同|不是我/g,"不"]);
+const vg4=vguess;vguess=function(t,q){const m=t.trim().match(/^([1-5一二三四五])\s*(?:分|星|级)?$/);if(m){const n="一二三四五".indexOf(m[1]),v=n>=0?n+1:+m[1],r=vg4("",q);r.v=v;r.s=Math.sign(v-3);r.h=false;r.su=v===1||v===5;return r}return vg4(t,q)};
+
+/* ===== 积木引擎 v6：各属性独立词库，按答案挑块、连成一段话 ===== */
+const FR={
+"social+":["心里的想法常在说出口的那一刻才真正成形","心情低落时，第一反应是找人说说话","认识新朋友对你不是负担，反而是充电"],
+"social-":["脑子里有一座不太对外开放的小剧场","情绪上来时，先躲回自己的角落慢慢消化","朋友不多，但每一个都经得起时间"],
+"open+":["脑海里随时有新念头在冒泡，常被「如果……会怎样」吸引","对一成不变的日子，会生出隐隐的烦躁","喜欢和观点不同的人交谈，越出乎意料越有意思"],
+"open-":["心里装着一把用熟了的尺子，凡事先量一量再决定","环境稳定时最安心，突如其来的变化会让你绷紧","偏爱可预期的关系，说到做到比花样更打动你"],
+"tf+":["遇事先在心里把前因后果理成一条线","情绪来的时候，你会先问一句「这件事的逻辑是什么」","表达常常直奔重点，关心别人的方式往往是帮对方解决问题"],
+"tf-":["心里有一台敏感的雷达，对别人的情绪起伏格外有感觉","别人难过时，你会比当事人更早红了眼眶","关心别人的方式，是先陪着，再慢慢开口"],
+"con+":["心里有一份清单，没做完的事会在角落里轻轻亮着","事情按计划推进时最踏实，被打乱时会明显焦躁","对承诺很认真，也希望对方同样认真"],
+"con-":["心里更相信「到时候再说」，灵感一来才有劲","被催着做事时会生出抵触，哪怕那件事本来并不讨厌","相处轻松不较真，只是偶尔会让在意时间的人着急"],
+"agr+":["心里总有一个小小的天平，先替别人称一称分量","与人起了冲突，会在心里反复回放，担心伤了对方","愿意让步，也常是身边人倾诉的第一站"],
+"agr-":["心里有条清楚的线，越线的事你不会假装没看见","被冒犯时，不满来得快，也说得直接","说话不绕弯，宁可得罪一时，也不愿委屈自己"],
+"neu+":["心里的雷达开得很灵，风吹草动都会被你捕捉到","压力来时，身体先替你报警：睡不踏实、胸口发紧","对别人语气的变化很敏锐，有时会多想好几层"],
+"neu-":["心里有一块压舱石，风浪来了也不容易翻","情绪来得慢，退得也快，很少被一件小事拖上一整天","别人慌乱的时候，你往往是那个让场面慢下来的人"],
+"anx+":["心里有一只小耳朵，一直在听对方「还在不在」","对方回得慢时，不安会比理由跑得更快","对在意的人投入很深，也容易靠反复确认来换安心"],
+"anx-":["心里对「被爱」这件事有基本的底气","关系里有了小摩擦，你更容易相信「这会过去」","给得起空间，也不需要天天听到保证"],
+"avo+":["心里有一间不轻易开门的房间，那里最安全","关系一靠得太近，你会先想到「我需要一点空气」","需要帮助时常常自己扛，不是不信任，是不习惯被照顾"],
+"avo-":["心里对「靠近」没有太多防备","难过时愿意开口，被安慰也不觉得别扭","愿意把脆弱给信任的人看，也接得住别人的脆弱"]};
+const JN=["；与此同时，","；而在另一层，","，再往里，","；同时，"],OPN=["走进你的内心，","从你的作答里，我先读到的是：","把你的回答放在一起，最先浮现的是这样一幅画面："],WR=["只是要留意：","不过也有一个提醒：","需要提醒你的是："];
+const hashV=V=>{let x=7;for(const ch of JSON.stringify(V))x=(x*31+ch.charCodeAt(0))|0;Object.keys(V).forEach(k=>{const z=prog(k);if(z&&z.A)z.A.forEach(a=>{x=(x*31+(a|0))|0})});return Math.abs(x)};
+function evid(V){const L=[];if(DEVMODE)return L;Object.keys(V).forEach(k=>{const x=prog(k);if(!x||!x.A)return;let Qs;try{Qs=qv(k,x)}catch(e){return}Qs.forEach((q,i)=>{const a=x.A[i];if(a===5||a===1)L.push({t:q.t.replace(/[。！!]$/,""),a})})});return L}
+story=function(V,c){INX=null;try{INT(V)}catch(e){}const I=INX,out=[],p=t=>out.push("<p>"+t+"</p>"),A=arche(V);
+if(!I||!A){p("你的作答在各个维度上都落在中间地带，没有哪一项特别突出。这样的人最大的优势是适应力：需要外放时能外放，需要收敛时也能收敛。要留意的是，「都可以」有时会让你不太清楚自己真正想要什么。");return out}
+const g=I.g,sd=hashV(V),pk=(a,s)=>a[(sd+s*7919)%a.length],ky=k=>k+(g(k)>0?"+":"-"),ax=["social","open","tf","con","agr","neu","anx","avo"].filter(k=>Math.abs(g(k))>=8).sort((a,b)=>Math.abs(g(b))-Math.abs(g(a))),a=A[0].a,b=A[1].s>=.6*A[0].s&&A[1].s>.35?A[1].a:null,sy=k=>SYD[k][g(k)>0?"u":"d"],tn=Object.keys(V).map(k=>TESTS[k].n).join("、");
+p((DEVMODE?"":"把你已回答的 "+c.a+" 道题放在一起看（"+tn+"），"+(c.p>=100?"样本相当完整，这份画像比较稳":c.p>=50?"样本过半，轮廓已经比较清楚":"样本还不多，下面只是初步的轮廓，答得越多越准")+"。")+"综合所有作答，我会把你放在「"+a[0]+"」这一类：<b>"+a[2]+"</b>"+(b?"；你身上还带着「"+b[0]+"」的底色："+b[2]:""));
+const F=ax.map(k=>FR[ky(k)]);
+if(F.length)p(pk(OPN,1)+F[0][0]+(F[1]?pk(JN,2)+F[1][0]:"")+(F[2]?pk(JN,3)+F[2][0]:"")+"。");
+const em=["neu","anx","avo","agr"].filter(k=>ax.includes(k)).slice(0,2),re=["agr","avo","tf","social","open","con"].filter(k=>ax.includes(k)).slice(0,2);
+if(em.length||re.length)p((em.length?"情绪上，"+FR[ky(em[0])][1]+(em[1]?pk(JN,5)+FR[ky(em[1])][1]:"")+"。":"")+(re.length?"落到人与人之间，"+FR[ky(re[0])][2]+(re[1]?pk(JN,6)+FR[ky(re[1])][2]:"")+"。":""));
+const st=ax.slice(0,3).map(k=>SYD[k][g(k)>0?"uw":"dw"]),hn=ax.slice(0,2).map(k=>SYD[k][g(k)>0?"uh":"dh"]);
+if(st.length)p("你的长处在于"+st.join("、")+"。"+pk(WR,4)+hn.join("；")+"。");
+const SPS=sigs(V).filter(x=>x.k[1]===":"&&x.v>=8).sort((x,y)=>y.v-x.v).slice(0,2);
+if(SPS.length)p("再往深处看，"+SPS.map(x=>{const d=x.k[0]==="t"?TRD[x.n]:DKD[x.n];return "「"+x.n+"」这条线（"+(50+Math.round(x.v))+"%）也在发声："+((d&&(d.i||d.s))?"你"+(d.i||d.s)+"，":"")+((d&&d.h)||"")+(d&&d.w?"；"+d.w:"")}).join("。")+"。这些是倾向，不是诊断。");
+const E=evid(V),E5=E.filter(x=>x.a===5),E1=E.filter(x=>x.a===1);
+if(E5.length&&E1.length)p("回看你的作答：你对「"+pk(E5,7).t+"」选了最高的符合度，而对「"+pk(E1,8).t+"」几乎完全不认同——这是你最确定的两件事。");
+else if(E5.length||E1.length){const z=pk(E5.length?E5:E1,7);p("回看你的作答：你对「"+z.t+"」选了"+(z.a===5?"最高的符合度":"完全不符合")+"，这是你最确定的一件事。")}
+const NT=DEVMODE?[]:noteGet();if(NT.length>=2){const hg=NT.filter(x=>x.h).length/NT.length,fm=NT.filter(x=>x.su&&!x.h).length/NT.length;p("你用自己的话回答过 "+NT.length+" 道题，其中 "+Math.round(hg*100)+"% 带着犹豫，"+Math.round(fm*100)+"% 说得很肯定。"+(hg>=.4?"你习惯给自己留余地，不愿把话说死，这让你不容易走极端，也可能让旁人猜不透你真正想要什么。":fm>=.4?"你表态干脆，立场清楚，要留意别人不一定跟得上你的节奏。":"你的语气有松有紧，会按事情的分量调整。")+"记录册里最近的几条："+NT.slice(-3).map(x=>"「"+x.t.slice(0,24)+"」→"+x.l).join("；")+"。")}
+const R=I.PR,Q2=I.RQ,i0=sd%R.length;p("按你的答案挑的两个练习："+[R[i0],R[(i0+1)%R.length]].filter((x,i,ar)=>ar.indexOf(x)===i).map((x,i)=>(i+1)+"）"+x).join(" ")+"也值得安静地问问自己："+Q2[sd%Q2.length]);
+if(g("neu")>=20||g("t:情绪波动型")>=15)p("提醒：如果这些感受持续两周以上，并影响睡眠、饮食、工作或关系，建议尽早联系专业的心理咨询师或精神科医生。如果你有伤害自己的念头，请立即联系当地的紧急电话，或身边可信任的人。");
+return out};
+devPreview=function(){const V={};DEVG.forEach(([k])=>{const vals=DEVPEND[k];if(!vals)return;const fv=valsFin(k,vals);if(fv)V[k]=fv});$("devprev").innerHTML="<p class=dvpt>"+compName(V)+"</p>"+(Object.keys(V).length?story(V,{a:0,t:0,p:100}).join(""):"")};
+
+/* ===== 总和引擎 v7：五个属性各用自己的词库说话，少一个就少一层语言 ===== */
+const LX2={
+mE:"想法常在说出口的那一刻才成形|低落时先去找人说话，聊着聊着就松了|在人群里自然升温，成了热场的那个人",
+mI:"有座不对外开放的小剧场，想清楚才开口|情绪涌上来，先躲回角落慢慢消化|朋友不多，但每一位都经得起时间",
+mS:"心里装着具体的经验，凡事先问一句「有没有依据」|情绪被眼前的事牵着走，事过便翻篇|对人对事讲究实在，说到就做到",
+mN:"脑中总在联想下一步和更远的可能|情绪常被「如果……」放大，一个念头就起浪|爱聊意义与想法，寒暄反而让你累",
+mT:"遇事先把前因后果理成一条线|情绪来了，先问自己一句「逻辑是什么」|关心人的方式，是帮对方把问题解决掉",
+mF:"先掂量这件事对人意味着什么|别人难过，你会比当事人更早红了眼眶|相处时先陪着，再慢慢开口",
+mJ:"心里有份清单，没做完的事会在角落里亮着|计划被打乱，焦躁来得很快|约定和时间对你很重，也希望对方同样认真",
+mP:"心里留着弹性，更相信「到时候再说」|被催着做事，抵触比任务本身来得更早|相处轻松不较真，只是偶尔让在意时间的人着急",
+b0h:"好奇心像细水长流，新念头随时冒泡|平淡的日子会让你隐隐烦躁|愿意和观点不同的人慢慢聊",
+b0l:"更信任用熟的方法，变化来了要先缓一缓|环境稳定时最安心，突变会让你绷紧|偏爱说到做到，胜过花样百出",
+b1h:"心里一直有只表在对时间|事情偏离轨道时，内疚比失望来得更快|答应的事一定做到，也看重对方靠谱",
+b1l:"更靠当下的状态与兴致推动事情|截止日临近才真正点燃干劲，之前总有淡淡的愧疚|相处随意，不爱被时间表绑住",
+b2h:"精力向外流动，独处久了会发闷|开心与难过都想被人看见|话题一开就停不下，把场子聊热",
+b2l:"能量在安静里慢慢回充|热闹之后需要一段长长的静默来复原|话少，但听得很用心",
+b3h:"习惯先替别人称一称分量|冲突之后会反复回放，担心伤到对方|愿意让步，常是身边人倾诉的第一站",
+b3l:"心里有条清楚的线，越线的事不会假装没看见|被冒犯时不满来得快，也说得直接|说话不绕弯，宁可得罪一时",
+b4h:"心里的雷达开得很灵，风吹草动都被捕捉|压力一来，身体先报警：睡不踏实、胸口发紧|别人语气一变，你会多想好几层",
+b4l:"心里有块压舱石，风浪来了也不易翻|情绪来得慢也退得快，很少被小事拖一整天|别人慌乱时，你是让场面慢下来的人",
+a0h:"心里有只小耳朵，一直在听对方「还在不在」|对方回得慢，不安比理由跑得更快|投入很深，也容易靠反复确认来换安心",
+a0l:"心里对「被爱」有基本的底气|关系里起了小摩擦，你相信这会过去|给得起空间，也不需要天天听到保证",
+a1h:"心里有间不轻易开门的房间，那里最安全|关系一贴得太近，先想到的是透口气|有困难常自己扛，不是不信任，是不习惯被照顾",
+a1l:"对「靠近」没有太多防备|难过时愿意开口，被安慰也不觉得别扭|愿意把脆弱给信任的人看，也接得住别人的脆弱",
+权谋:"习惯在心里先摆好棋盘，谁重要、谁有用一目了然|情绪藏得很深，不露底牌才觉得安全|相处里会不自觉地衡量分寸与得失",
+自恋:"心里有一方舞台，渴望被看见、被认可|被忽视或被比下去，刺痛来得又快又深|在人前自信耀眼，却很在意自己在别人心里的位置",
+冷酷:"情绪的开关不容易被拨动，遇事先抽离|别人的泪与怒，往往很快从你心里滑过去|决定干脆，但共情的天线偏短，容易在不经意间伤人",
+施虐:"心里住着个爱看热闹的小恶魔，对出糗与较量有点兴奋|竞争中占上风时快感强烈，示弱让你不甘|玩笑常踩在边界线上，对方未必都接得住",
+依赖型:"心里很需要被陪着、被认可，做决定前先望向别人|独处久了会慌，被扶一把才踏实|总把别人的需要放在前面，不太敢先开口提自己的",
+报复型:"被伤害的事一条条记着，公道在心里不肯放下|被亏待时，怒火会在安静里慢慢烧|对越线的人不动声色，却不再给第二次机会",
+回避型:"心里有把怕被评价的尺子，宁可退后也不冒险|一想到可能被拒绝，胸口就先紧了|对新朋友慢热，只在安全的小圈子里自在",
+强迫型:"心里有套严格的标准，差一点都难放过自己|连休息时也会冒出「浪费时间」的内疚|宁可自己重做，也不太放心把事交给别人",
+表演型:"心里需要有人看着，被注意是一种养分|情绪外露、起伏明显，被冷落会失落|善于点燃气氛，也很在意别人的反馈",
+自恋型:"对自己期待很高，才华被看见才觉得值|一被批评，刺痛久久不散|在团队里渴望被重视，不太愿意被比下去",
+多疑型:"心里有名哨兵，对善意也要先多看一眼|别人一句无心话，会在心里被翻来覆去|信任交得慢，一旦失望便不容易再开",
+情绪波动型:"心里的潮汐很大，一阵一阵没有预告|开心与低落之间，往往只隔一件小事|关系忽冷忽热，亲近了怕失去，疏远了又觉得空",
+疏离型:"内心有一片远方，很少邀请人进来|情感淡淡的，夸奖与批评都不太激起涟漪|相处自给自足，不太追着人要联结",
+奇异型:"感知细腻独特，巧合与细节常带着别人看不见的意义|社交前会无端紧张，需要一段缓冲|说话和想法有自己的路径，容易被误当成古怪",
+反社会型:"规则对你像一圈可以弯一弯的栅栏，冲动一来就想越过去|被约束时烦躁，被刺激时兴奋|行事直接，很少预演后果，信任要靠长期的靠谱来补"};
+const TK={
+mbti:{n:"思维与行事风格",o:["从「16 型」这一层看，你是「{t}」——{p}。","就思维与行事而言，你落在「{t}」，{p}。"],L:["思绪里，","起伏时，","与人相处，"],s:"这套风格的长处：",r:"它的盲点是",a:"不妨这样：",ro:"决定你怎样想事、怎样做决定",m:"四个维度都落在中间，你会随场合切换思维与行事的风格，不被一种模式框住"},
+bf:{n:"性格底色",o:["大五人格这一层，勾勒出的底色是「{t}」，{p}。","稳定的性格底色上，「{t}」最醒目：{p}。"],L:["往深处看，","天气变化时，","落到相处里，"],s:"这份底色带给你的：",r:"需要留意的是",a:"往前一步：",ro:"铺开你日常的性格底色",m:"五个维度都靠近中线，底色平衡，没有哪一端把你拖得太远"},
+at:{n:"亲密关系模式",o:["走进亲密关系，你的姿态是「{t}」，{p}。","在亲近的人面前，你呈现出「{t}」的样子，{p}。"],L:["靠近一个人时，","风向一变，","日常的相处节奏里，"],s:"落到具体的样子上：",r:"容易踩的坑是",a:"落到行动上：",ro:"定下你在亲密关系里的姿态",m:"焦虑与回避都不极端，你在关系里姿态灵活，靠近与独处都能自处"},
+dk:{n:"锋芒与暗面",o:["把目光投向锋芒与暗面，「{t}」最为明显，{p}。","私下的另一面里，「{t}」浮了上来，{p}。"],L:["私下里，","情绪起落间，","对待他人，"],s:"它的优势面：",r:"代价是",a:"收一收：",ro:"决定你在竞争与压力里的锋芒",m:"四种暗面特质都不突出，你的锋芒收得住，也很少被它牵着走"},
+trait:{n:"深层应对方式",o:["更深一层，「{t}」是你最典型的应对方式，{p}。","在深层的应对方式里，「{t}」浮在最上面，{p}。"],L:["再往里，","压力逼近时，","走进人群，"],s:"它大致是这样一回事：",r:"它的风险是",a:"调整的方向：",ro:"塑造你深层的应对方式",m:"十一类倾向都没有明显偏高，你没有被某一种固定的应对方式牵着走"}};
+const sp=t=>{const z=(t||"").replace(/^（恐惧回避型）/,"").split(/[；。]/).map(x=>x.trim()).filter(Boolean);return{a:z[0]||"",b:z.length>2?z[1]:"",c:z.length>1?z[z.length-1]:""}};
+function dimsOf(k,v){const o=[],na=v.na||[];
+if(k==="mbti")v.rows.forEach(([d,p],i)=>{if(na.includes(i)||isNaN(p)||Math.abs(p-50)<8)return;const h=p>=50,L=h?d[0]:d[1];o.push({key:"m"+L,lab:h?d[2]:d[3],pc:h?p:100-p,dev:Math.abs(p-50),tx:PO[L]})});
+else if(k==="bf"||k==="at")v.r.forEach(([g,p],i)=>{if(na.includes(i)||isNaN(p)||Math.abs(p-50)<8)return;const h=p>=50;o.push({key:(k==="bf"?"b":"a")+i+(h?"h":"l"),lab:k==="bf"?BP[i][h?0:1]:g[0]+(h?"偏高":"偏低"),pc:h?p:100-p,dev:Math.abs(p-50),tx:g[h?1:2]})});
+else v.r.forEach(([g,p],i)=>{if(na.includes(i)||isNaN(p)||p<55)return;o.push({key:g[0],lab:g[0],pc:p,dev:p-50,tx:g[1]})});
+return o.sort((x,y)=>y.dev-x.dev)}
+const fx=(d,i)=>(LX2[d.key]||"").split("|")[i]||"";
+const hs=t=>{let h=2166136261;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}h^=h>>>15;h=Math.imul(h,2246822507);h^=h>>>13;h=Math.imul(h,3266489909);h^=h>>>16;return h>>>0};
+const LV={mbti:[["思绪里，","起伏时，","与人相处，"],["想事情的时候，","情绪一来，","和人打交道时，"]],bf:[["往深处看，","天气变化时，","落到相处里，"],["日常里，","心境起落时，","待人接物上，"]],at:[["靠近一个人时，","风向一变，","日常的相处节奏里，"],["刚开始亲近时，","遇到小摩擦，","时间久了，"]],dk:[["私下里，","情绪起落间，","对待他人，"],["没人看见时，","压力逼近时，","面对别人，"]],trait:[["再往里，","压力逼近时，","走进人群，"],["更深处，","遇到风吹草动，","与人相处，"]]};
+function blk(k,v,sd,tag){const K=TK[k],ds=dimsOf(k,v);if(!ds.length)return "<p>"+K.n+"上，"+K.m+"。</p>";
+const a=ds[0],b=ds[1]||a,c=ds[2]||ds[1]||a,S=ds.map(d=>{const z=sp(d.tx);return{st:z.a,rk:z.b||(z.c[0]==="但"?z.c.slice(1):""),ad:z.c&&z.c[0]!=="但"?z.c:""}});
+const rk=S.map(z=>z.rk).find(Boolean);let ad=[S[1],S[0],S[2]].filter(Boolean).map(z=>z.ad).find(Boolean);if(k==="dk"&&!ad&&DKD[a.key])ad=DKD[a.key].w;
+const gd=q=>q>=80?"非常明显":q>=68?"明显":q>=58?"中等":"轻微",tag2=k==="bf"?ds.slice(0,2).map(d=>d.lab).join("·"):tag,pp=ds.slice(0,2).map(d=>d.lab+" "+d.pc+"%（"+gd(d.pc)+"）").join("、"),rest=ds.slice(2).map(d=>d.lab+" "+d.pc+"%（"+gd(d.pc)+"）"),mid=midOf(k,v),op=K.o[sd%K.o.length].replace("{t}",tag2).replace("{p}",pp);
+const Ls=LV[k][(sd>>>3)%2];
+return "<p>"+op+Ls[0]+fx(a,0)+"；"+Ls[1]+fx(b,1)+"；"+Ls[2]+fx(c,2)+"。"+K.s+S[0].st+(rk?"；"+(rk.startsWith("这让你")?"它的另一面：你"+rk.slice(3):K.r+rk):"")+"。"+(ad?K.a+ad+"。":"")+(rest.length?"同时还带着："+rest.join("、")+"。":"")+(mid.length?"接近中线、会随情境切换的有："+mid.join("、")+"。":"")+"</p>"}
+function midOf(k,v){const o=[],na=v.na||[];
+if(k==="mbti")v.rows.forEach(([d,p],i)=>{if(na.includes(i)||isNaN(p)||Math.abs(p-50)>=8)return;o.push((p>=50?d[2]:d[3])+" "+(p>=50?p:100-p)+"%")});
+else if(k==="bf"||k==="at")v.r.forEach(([g,p],i)=>{if(na.includes(i)||isNaN(p)||Math.abs(p-50)>=8)return;o.push(g[0]+" "+p+"%")});
+return o}
+const comp1=comp;comp=function(V){const o=comp1(V),t=Object.keys(TESTS).filter(k=>V[k]).map(k=>origLabel(k,V[k]));return {name:o.name,tags:t.length?t.join(" · "):o.tags,basis:o.basis}};
+const CL=["这是 {n} 个独立属性共同决定的画像：任何一个属性的数值变一变，对应的那一层语言就会改写，整体的重心与语气也随之换一个样子。","每个属性都是一个独立的变量，换掉其中任何一个，整段话的结论就会不同。"];
+story=function(V,c){const ks=Object.keys(TESTS).filter(k=>V[k]),out=[],p=t=>out.push(t.startsWith("<p>")?t:"<p>"+t+"</p>");
+if(!ks.length){p("还没有可以拼装的作答。");return out}
+const sd=hs(JSON.stringify(V)),tg={};ks.forEach(k=>tg[k]=origLabel(k,V[k]));const cp=comp(V);
+p((DEVMODE?"":"把你已回答的 "+c.a+" 道题放在一起看，"+(c.p>=100?"样本相当完整，这份画像比较稳":c.p>=50?"样本过半，轮廓已经比较清楚":"样本还不多，只是初步的轮廓")+"。")+"这次拼入了 "+ks.length+" 个属性（"+ks.map(k=>TESTS[k].n).join("、")+"），每个属性都用自己的语言说话，合在一起，综合落点是「"+cp.name+"」。");
+ks.forEach(k=>p(blk(k,V[k],hs(sd+"/"+k),tg[k])));
+const lb=k=>{const ds=dimsOf(k,V[k]);return ds.length?(k==="bf"?ds.slice(0,2).map(d=>d.lab).join("·"):tg[k]):""};
+p("把这几层叠在一起看："+ks.map(k=>{const l=lb(k);return l?"「"+l+"」"+TK[k].ro:TK[k].n+"上没有哪一端特别突出"}).join("；")+"。");
+const miss=Object.keys(TESTS).filter(k=>!V[k]).map(k=>TESTS[k].n);
+const rd=ks.map(k=>{const v=V[k],na=v.na||[];const a=k==="mbti"?v.rows.map(([d,q],i)=>na.includes(i)||isNaN(q)?"":(q>=50?d[2]+" "+q:d[3]+" "+(100-q))+"%"):v.r.map(([g,q],i)=>na.includes(i)||isNaN(q)?"":g[0]+" "+q+"%");return TESTS[k].n+"："+a.filter(Boolean).join("、")});
+p('<span style="font-size:14px">代入公式的变量：'+rd.join("；")+"。</span>");
+p(CL[hs(sd+"/cl")%2].replace("{n}",ks.length)+(miss.length?"还没拼入的有："+miss.join("、")+"，补上之后，它们各自的语言会加进来，整体画像会长出新的一层。":""));
+const bn=V.bf&&V.bf.r[4]&&V.bf.r[4][1]>=70,te=V.trait&&V.trait.r.some(([g,q])=>g[0]==="情绪波动型"&&q>=65);
+if(bn||te)p("提醒：如果这些感受持续两周以上，并影响睡眠、饮食、工作或关系，建议尽早联系专业的心理咨询师或精神科医生。如果你有伤害自己的念头，请立即联系当地的紧急电话，或身边可信任的人。");
+return out};
+/* ===== 名字也是变量的函数：最强三项依次决定 形容词、形容词、身份词 ===== */
+function nameOf(V){const S=sigs(V).filter(s=>Math.abs(s.v)>=1).sort((a,b)=>Math.abs(b.v)-Math.abs(a.v)||(a.k<b.k?-1:1));
+if(!S.length)return "";
+const lv=s=>{const a=Math.abs(s.v);return a<12?0:a<24?1:2},ad=s=>bank(s).a[lv(s)],ro=s=>{const r=bank(s).r;return r[Math.min(lv(s),r.length-1)]};
+const s1=S[0],s2=S.slice(1).find(s=>ad(s)!==ad(s1)),s3=S.slice(1).find(s=>s!==s2&&ro(s)&&ad(s)!==ad(s1)&&(!s2||ad(s)!==ad(s2)));
+return ad(s1)+(s2?"而"+ad(s2):"")+"的"+ro(s3||s2||s1)}
+const comp2=comp;comp=function(V){const o=comp2(V),n=nameOf(V);return {name:n||o.name,tags:o.tags,basis:o.basis}};
+/* 开发者页：顶部名称与介绍可展开 / 收起 */
+let DEVOPEN=false;
+devPreview=function(){const V={};DEVG.forEach(([k])=>{const vals=DEVPEND[k];if(!vals)return;const fv=valsFin(k,vals);if(fv)V[k]=fv});const n=Object.keys(V).length;
+$("devprev").innerHTML="<p class=dvpt>"+compName(V)+"</p>"+(n?"<p class=dvpd>"+comp(V).tags+"</p>":"")+'<button class="link" id="dvtg" aria-expanded="'+DEVOPEN+'">'+(DEVOPEN?"收起介绍 ▴":"展开介绍 ▾")+"</button>"+(DEVOPEN&&n?'<div class="dvbody">'+story(V,{a:0,t:0,p:100}).join("")+"</div>":"");
+$("dvtg").onclick=()=>{DEVOPEN=!DEVOPEN;devPreview()}};
+</script>
+</body>
+</html>
